@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LocalModelPair
 public import LPS1988.OriginalProof.Section2.SmoothedFundamentalPartition
 
@@ -547,10 +548,10 @@ def dbarL (T : ℂ →L[ℝ] ℂ) : ℂ := (T 1 + Complex.I * T Complex.I) / 2
 theorem dbar_eq_dbarL (f : ℂ → ℂ) (z : ℂ) : dbar f z = dbarL (fderiv ℝ f z) := rfl
 
 theorem dbarL_add (T T' : ℂ →L[ℝ] ℂ) : dbarL (T + T') = dbarL T + dbarL T' := by
-  simp only [dbarL, ContinuousLinearMap.add_apply]; ring
+  simp only [dbarL, _root_.add_apply]; ring
 
 theorem dbarL_smul (c : ℂ) (T : ℂ →L[ℝ] ℂ) : dbarL (c • T) = c * dbarL T := by
-  simp only [dbarL, ContinuousLinearMap.smul_apply, smul_eq_mul]; ring
+  simp only [dbarL, _root_.smul_apply, smul_eq_mul]; ring
 
 theorem dbarL_comp_smul (T : ℂ →L[ℝ] ℂ) (d : ℂ) :
     dbarL (T.comp (d • (1 : ℂ →L[ℝ] ℂ))) = conj d * dbarL T := by
@@ -563,8 +564,8 @@ theorem dbarL_comp_smul (T : ℂ →L[ℝ] ℂ) (d : ℂ) :
     have h2 : T ((w.im : ℂ) * Complex.I) = (w.im : ℂ) * T Complex.I := by
       rw [show ((w.im : ℂ) * Complex.I) = (w.im : ℝ) • Complex.I by simp, T.map_smul]; simp
     rw [h1, h2]
-  simp only [dbarL, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul, mul_one]
+  simp only [dbarL, ContinuousLinearMap.comp_apply, _root_.smul_apply,
+    one_apply_eq_self, smul_eq_mul, mul_one]
   rw [hlin d, hlin (d * Complex.I)]
   apply Complex.ext <;> simp <;> ring
 

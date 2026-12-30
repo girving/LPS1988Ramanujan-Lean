@@ -160,7 +160,7 @@ end Frob
 theorem setOf_pow_eq_eq_rootSet [IsAlgClosed K] {q : ℕ} (hq : 1 < q) :
     {a : K | a ^ q = a} = ((X ^ q - X : K[X]).rootSet K : Set K) := by
   ext a
-  have hne : (X ^ q - X : K[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hq
+  have hne : (X ^ q - X : K[X]) ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hq
   rw [Set.mem_setOf_eq, mem_rootSet_of_ne hne]
   simp [sub_eq_zero]
 
@@ -176,7 +176,7 @@ theorem ncard_setOf_pow_eq [IsAlgClosed K] {q : ℕ} (hq : 1 < q) (hqK : (q : K)
   have hid : (X ^ q - X : K[X]).map (algebraMap K K) = X ^ q - X := by
     rw [Algebra.algebraMap_self, Polynomial.map_id]
   rw [hid, ← (IsAlgClosed.splits (X ^ q - X : K[X])).natDegree_eq_card_roots]
-  exact FiniteField.X_pow_card_sub_X_natDegree_eq K hq
+  exact Polynomial.natDegree_X_pow_sub_X hq
 
 theorem finite_setOf_pow_eq [IsAlgClosed K] {q : ℕ} (hq : 1 < q) : {a : K | a ^ q = a}.Finite := by
   rw [setOf_pow_eq_eq_rootSet hq]

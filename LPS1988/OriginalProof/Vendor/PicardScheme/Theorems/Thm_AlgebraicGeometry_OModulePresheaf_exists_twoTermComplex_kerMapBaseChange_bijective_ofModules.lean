@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_OModulePresheaf_exists_twoTermComp
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoChartCech
@@ -40,4 +39,3 @@ theorem AlgebraicGeometry.OModulePresheaf.exists_twoTermComplex_kerMapBaseChange
         Function.Bijective
           (TwoChartCech.kerMapBaseChange G.d ((OModulePresheaf.ofModules f M).d 𝒰 0) ι0 ι1 comm A) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_twoTermComplex_kerMapBaseChange_bijective_ofModules.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.exists_twoTermComplex_kerMapBaseChange_bijective_ofModules

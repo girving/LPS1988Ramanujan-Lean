@@ -31,4 +31,3 @@ theorem Module.Flat.of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient
     Module.Flat R S := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero.solution
 
 
-#print axioms Module.Flat.of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero

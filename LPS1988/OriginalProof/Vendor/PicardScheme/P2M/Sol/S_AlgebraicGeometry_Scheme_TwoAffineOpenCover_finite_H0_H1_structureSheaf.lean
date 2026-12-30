@@ -3,7 +3,6 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finite_H0_H1_structureSheaf.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff

@@ -16,6 +16,8 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Order.Filter.Ultrafilter.Defs
 public import Mathlib.Data.ENat.Lattice
+public import Mathlib.LinearAlgebra.Dimension.Basic
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -72,4 +74,3 @@ class IsPatchingSystem (R : Type*) (M : ι → Type*) [CommRing R] [TopologicalS
 end PatchingPredicates
 
 
-#print axioms Module.depth

@@ -7,6 +7,7 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.RingTheory.Finiteness.Nakayama
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import Mathlib.RingTheory.DualNumber
@@ -573,4 +574,3 @@ theorem solution
   exact Etale.of_formallyUnramified_of_flat _
 
 
-#print axioms P2MW.S_GoodReductionJacobian_RelativeGroupLaw_etale_endKerStr_endAeval_of_map_maximalIdeal_le_sq.solution

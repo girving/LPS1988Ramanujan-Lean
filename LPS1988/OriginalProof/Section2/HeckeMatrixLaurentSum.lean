@@ -52,7 +52,7 @@ theorem hasSum_qParam_heckeMatrix_smul' (ℓ : ℕ) [NeZero ℓ] (b : ℕ) (A : 
   have e2 : ∀ m : ℤ, Complex.exp (2 * Real.pi * Complex.I * b / ℓ) ^ m
       = Complex.exp (2 * Real.pi * Complex.I * b * m / ℓ) := by
     intro m
-    rw [← Complex.exp_int_mul]
+    rw [← Complex.exp_intCast_mul]
     congr 1
     ring
   have hfg : (fun m : ℤ => (Complex.exp (2 * Real.pi * Complex.I * b * m / ℓ) * A.coeff m) * 𝕢 ℓ (τ : ℂ) ^ m)
@@ -73,5 +73,4 @@ theorem sourceTheorem (ℓ : ℕ) [NeZero ℓ] (b : ℕ) (A : LaurentSeries ℂ)
   ModularCurve.Realized.hasSum_qParam_heckeMatrix_smul' ℓ b A F hA τ
 
 alias _root_.ModularCurve.hasSum_qParam_heckeMatrix_smul := sourceTheorem
-#print axioms _root_.ModularCurve.hasSum_qParam_heckeMatrix_smul
 

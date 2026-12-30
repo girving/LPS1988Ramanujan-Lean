@@ -7,6 +7,7 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.Algebra.Category.Ring.Epi
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
@@ -14,6 +15,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -211,4 +213,3 @@ theorem solution
   Q1AFF.main s t hmono hequiv
 
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.solution

@@ -22,6 +22,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.IsTensorProduct
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_RelCartier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -652,4 +654,3 @@ theorem solution
   InvertibleIdealDescent.isInvertible_of_isInvertible_comap π I h
 
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap.solution

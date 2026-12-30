@@ -186,5 +186,4 @@ theorem sourceTheorem
     simp only [d, mul_inv_cancel_left₀ hci₁]
 
 alias _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_nonunit_smul_eq_of_forall_residue_eq_zero_of_sum_finrank_eq := sourceTheorem
-#print axioms _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_nonunit_smul_eq_of_forall_residue_eq_zero_of_sum_finrank_eq
 

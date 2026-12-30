@@ -3,9 +3,12 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Module_flat_of_comap_maximalIdeal_rTensor_injective
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.Polynomial.Basic
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -907,13 +910,15 @@ local notation "Rb" => (⊥ : Subalgebra R₀ R)
 
 def Tors (E : Subalgebra R₀ R) (t : (↥Rb ⊗[R₀] B₀) ⊗[↥Rb]
     ↥(J p₀ ↥Rb)) : Prop :=
-  ∃ c ∉ P.comap (δ B₀ E.val), c • ξ B₀ p₀ (Subalgebra.inclusion (bot_le : ⊥ ≤ E)) t = 0
+  ∃ c ∉ P.comap (δ B₀ E.val).toRingHom, c • ξ B₀ p₀ (Subalgebra.inclusion (bot_le : ⊥ ≤ E)) t = 0
 
 theorem Tors.mono {E E' : Subalgebra R₀ R} (hle : E ≤ E') {t} (ht : Tors B₀ p₀ P E t) :
     Tors B₀ p₀ P E' t := by
   obtain ⟨c, hc, hct⟩ := ht
   refine ⟨δ B₀ (Subalgebra.inclusion hle) c, ?_, ?_⟩
-  · rwa [Ideal.mem_comap, δ_comp, val_comp_inclusion]
+  · change δ B₀ E'.val (δ B₀ (Subalgebra.inclusion hle) _) ∉ P
+    rw [δ_comp, val_comp_inclusion]
+    first | exact hc | exact hbP
   · have := congrArg (ξ B₀ p₀ (Subalgebra.inclusion hle)) hct
     rwa [map_zero, ξ_smul, ξ_comp, inclusion_comp_inclusion] at this
 
@@ -928,15 +933,18 @@ theorem exists_fg_tors (htop : ∀ x ∈ T B₀ p₀ R, ∃ b ∉ P, b • x = 0
     rw [hz_def, ξ_smul, ξ_comp, val_comp_inclusion, hb]
   obtain ⟨E', hle, hE', hz'⟩ := exists_fg_ξ_eq_zero B₀ p₀ Eb hEb z hz
   refine ⟨E', hE', δ B₀ (Subalgebra.inclusion hle) b', ?_, ?_⟩
-  · rwa [Ideal.mem_comap, δ_comp, val_comp_inclusion]
+  · change δ B₀ E'.val (δ B₀ (Subalgebra.inclusion hle) _) ∉ P
+    rw [δ_comp, val_comp_inclusion]
+    first | exact hc | exact hbP
   · rw [hz_def, ξ_smul, ξ_comp, inclusion_comp_inclusion] at hz'
     exact hz'
 
 theorem Smon_disjoint [p₀.IsPrime] (hP : P.comap (algebraMap R₀ (R ⊗[R₀] B₀)) = p₀)
     (E : Subalgebra R₀ R) {s : ↥E ⊗[R₀] B₀} (hs : s ∈ Smon B₀ p₀ ↥E) :
-    s ∉ P.comap (δ B₀ E.val) := by
+    s ∉ P.comap (δ B₀ E.val).toRingHom := by
   obtain ⟨s₀, hs₀, rfl⟩ := hs
-  rw [Ideal.mem_comap, AlgHom.commutes, ← Ideal.mem_comap, hP]
+  change δ B₀ E.val (algebraMap _ _ s₀) ∉ P
+  rw [AlgHom.commutes, ← Ideal.mem_comap, hP]
   exact hs₀
 
 set_option maxHeartbeats 3200000 in
@@ -946,7 +954,7 @@ theorem exists_fg_T_torsion [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B�
     (hP : P.comap (algebraMap R₀ (R ⊗[R₀] B₀)) = p₀)
     (htop : ∀ x ∈ T B₀ p₀ R, ∃ b ∉ P, b • x = 0) :
     ∃ E : Subalgebra R₀ R, E.FG ∧
-      ∀ x ∈ T B₀ p₀ ↥E, ∃ c ∉ P.comap (δ B₀ E.val), c • x = 0 := by
+      ∀ x ∈ T B₀ p₀ ↥E, ∃ c ∉ P.comap (δ B₀ E.val).toRingHom, c • x = 0 := by
   classical
   haveI : IsNoetherianRing ↥Rb := isNoetherianRing_of_fg Subalgebra.fg_bot
   haveI : IsNoetherianRing (↥Rb ⊗[R₀] B₀) := Algebra.FiniteType.isNoetherianRing ↥Rb _
@@ -974,21 +982,21 @@ theorem exists_fg_T_torsion [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B�
     rw [← htset]; exact Submodule.subset_span
   obtain ⟨E, hE, hgen⟩ := hstage tset htsub
   refine ⟨E, hE, ?_⟩
-  haveI hQ : (P.comap (δ B₀ E.val)).IsPrime := Ideal.comap_isPrime (δ B₀ E.val) P
+  haveI hQ : (P.comap (δ B₀ E.val).toRingHom).IsPrime := Ideal.comap_isPrime P (δ B₀ E.val).toRingHom
 
   have himage : ∀ y ∈ ξ B₀ p₀ (Subalgebra.inclusion (bot_le : ⊥ ≤ E)) '' (T B₀ p₀ ↥Rb : Set _),
-      ∃ c ∉ P.comap (δ B₀ E.val), c • y = 0 := by
+      ∃ c ∉ P.comap (δ B₀ E.val).toRingHom, c • y = 0 := by
     rintro _ ⟨t, ht, rfl⟩
     have ht' : t ∈ Submodule.span (↥Rb ⊗[R₀] B₀) (↑tset : Set _) := by rwa [htset]
     have hmem := map_mem_span_image (δ B₀ (Subalgebra.inclusion (bot_le : ⊥ ≤ E)))
       (ξ B₀ p₀ (Subalgebra.inclusion (bot_le : ⊥ ≤ E)))
       (ξ_smul B₀ p₀ (Subalgebra.inclusion (bot_le : ⊥ ≤ E))) _ ht'
-    refine torsion_of_mem_span (P.comap (δ B₀ E.val)) _ ?_ hmem
+    refine torsion_of_mem_span (P.comap (δ B₀ E.val).toRingHom) _ ?_ hmem
     rintro _ ⟨t, ht, rfl⟩
     exact hgen t ht
   intro x hx
   obtain ⟨s, hs, hsx⟩ := claim B₀ p₀ (Subalgebra.inclusion (bot_le : ⊥ ≤ E)) x hx
-  obtain ⟨c, hc, hcsx⟩ := torsion_of_mem_span (P.comap (δ B₀ E.val)) _ himage hsx
+  obtain ⟨c, hc, hcsx⟩ := torsion_of_mem_span (P.comap (δ B₀ E.val).toRingHom) _ himage hsx
   refine ⟨c * s, hQ.mul_notMem hc (Smon_disjoint B₀ p₀ P hP E hs), ?_⟩
   rw [mul_smul, hcsx]
 
@@ -1153,17 +1161,19 @@ theorem solution
       Module.Flat R₁ (Localization.AtPrime
         (P.comap (Algebra.TensorProduct.map R₁.val (AlgHom.id R₀ B₀)).toRingHom)) := by
   set p₀ := P.comap (algebraMap R₀ (R ⊗[R₀] B₀)) with hp₀
-  haveI : p₀.IsPrime := Ideal.comap_isPrime _ P
+  haveI : p₀.IsPrime := Ideal.comap_isPrime P _
   obtain ⟨E, hE, htorE⟩ := exists_fg_T_torsion B₀ p₀ P rfl (T_top_torsion P p₀)
   refine ⟨E, hE, ?_⟩
   haveI : IsNoetherianRing ↥E := isNoetherianRing_of_fg hE
   haveI : IsNoetherianRing (↥E ⊗[R₀] B₀) := Algebra.FiniteType.isNoetherianRing ↥E _
   set P₁ := P.comap (Algebra.TensorProduct.map E.val (AlgHom.id R₀ B₀)).toRingHom with hP₁
-  have hP₁' : P₁ = P.comap (δ B₀ E.val) := Ideal.ext (fun _ => Iff.rfl)
-  haveI : P₁.IsPrime := Ideal.comap_isPrime _ P
+  have hP₁' : P₁ = P.comap (δ B₀ E.val).toRingHom := Ideal.ext (fun _ => Iff.rfl)
+  haveI : P₁.IsPrime := Ideal.comap_isPrime P _
   have hcontr : P₁.comap (algebraMap R₀ (↥E ⊗[R₀] B₀)) = p₀ := by
     ext r
-    rw [hP₁', Ideal.mem_comap, Ideal.mem_comap, AlgHom.commutes, hp₀, Ideal.mem_comap]
+    rw [hP₁', Ideal.mem_comap]
+    change δ B₀ E.val (algebraMap _ _ r) ∈ P ↔ _
+    rw [AlgHom.commutes, hp₀, Ideal.mem_comap]
   refine flat_localization_of_T_torsion B₀ p₀ (↥E) P₁ hcontr ?_
   rw [hP₁']
   exact htorE

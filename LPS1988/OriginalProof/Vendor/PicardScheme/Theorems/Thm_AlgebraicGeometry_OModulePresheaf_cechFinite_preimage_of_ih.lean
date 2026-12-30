@@ -30,4 +30,3 @@ theorem AlgebraicGeometry.OModulePresheaf.cechFinite_preimage_of_ih
     (hFs : F.SupportedIn Y') :
     F.CechFinite (K.preimage (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_preimage_of_ih.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.cechFinite_preimage_of_ih

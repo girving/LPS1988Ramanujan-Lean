@@ -3,7 +3,6 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_twoAffineOpenCover.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTildePullback
@@ -14,7 +13,6 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_H0
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_baseChange_of_locallyTrivial
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_hom_app_top_unit_toOpen
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_iff_of_isPullback
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -478,4 +476,3 @@ theorem solution
     (IsPullback.of_hasPullback π (Scheme.TwoAffineOpenCover.specMap A A')) F).mpr
     (isIso_baseChangeHom_of_twoAffineOpenCover_aux π A' 𝒱 F htriv hfin hfib)
 
-#print axioms solution

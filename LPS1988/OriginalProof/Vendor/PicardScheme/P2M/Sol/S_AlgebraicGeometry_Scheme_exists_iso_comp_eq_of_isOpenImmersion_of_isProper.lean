@@ -3,11 +3,11 @@ Copyright 2026 Anthropic, PBC. See retained upstream NOTICE and LICENSE.
 From FLT 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
 @[expose] public section
 set_option maxHeartbeats 4000000

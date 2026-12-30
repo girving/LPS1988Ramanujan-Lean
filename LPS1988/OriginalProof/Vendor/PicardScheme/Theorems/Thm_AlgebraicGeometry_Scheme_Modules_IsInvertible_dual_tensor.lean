@@ -33,4 +33,3 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.dual_tensor
     Nonempty (AlgebraicGeometry.Scheme.Modules.dual (L ⊗ M) ≅
       AlgebraicGeometry.Scheme.Modules.dual L ⊗ AlgebraicGeometry.Scheme.Modules.dual M) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_tensor.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.IsInvertible.dual_tensor

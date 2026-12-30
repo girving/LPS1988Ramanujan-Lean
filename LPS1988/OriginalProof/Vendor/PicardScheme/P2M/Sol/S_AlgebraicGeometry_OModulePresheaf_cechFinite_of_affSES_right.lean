@@ -33,4 +33,3 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {V : Scheme.{u}}
     exact Module.Finite.of_ker_le_range_of_isNoetherianRing (S.proj.HSuccMap K i) (δ i) (hS i)
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_right.solution

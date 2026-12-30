@@ -15,6 +15,7 @@ public import LPS1988.OriginalProof.Section2.PlaceCenter
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.Algebra.Polynomial.Lifts
+public import LPS1988.OriginalProof.Section2.PlaceOfHeightOneSpectrum
 
 /-! # Finite fibers of discrete places in finite separable extensions
 

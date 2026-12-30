@@ -31,4 +31,3 @@ theorem Module.flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
     Module.Flat R M := by p2m_exact_reverting @_root_.P2MW.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField.solution
 
 
-#print axioms Module.flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField

@@ -10,6 +10,7 @@ external-audit/adapter-v0.14/weierstrass-torsion-holomorphy/.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LevelNFunctionRing
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import Mathlib.Tactic.LinearCombination
@@ -260,7 +261,7 @@ theorem cexp_two_pi_I_mul_add (a b : ℂ) :
 
 theorem cexp_two_pi_I_mul_nat_mul (c : ℕ) (τ : ℂ) :
     cexp (2 * π * I * (c * τ)) = cexp (2 * π * I * τ) ^ c := by
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   ring_nf
 
 theorem cexp_two_pi_I_mul_neg (z : ℂ) :
@@ -433,14 +434,14 @@ lemma qN_ne_zero (N : ℕ) (τ : ℂ) : qN N τ ≠ 0 := Complex.exp_ne_zero _
 
 lemma qN_pow_self {N : ℕ} (hN : N ≠ 0) (τ : ℂ) : qN N τ ^ N = cexp (2 * π * I * τ) := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  rw [qN, ← Complex.exp_nat_mul]
+  rw [qN, ← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
 lemma cexp_two_pi_I_mul_torsionPt {N : ℕ} (hN : N ≠ 0) (a₁ a₂ : ℕ) (τ : ℂ) :
     cexp (2 * π * I * ((a₁ * τ + a₂) / N)) = zetaN N ^ a₂ * qN N τ ^ a₁ := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  rw [zetaN, qN, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [zetaN, qN, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]
   congr 1
   field_simp
   ring

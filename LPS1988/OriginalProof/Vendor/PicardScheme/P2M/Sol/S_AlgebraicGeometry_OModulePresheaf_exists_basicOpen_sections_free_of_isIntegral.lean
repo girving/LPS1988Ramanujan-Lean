@@ -11,6 +11,8 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.RingTheory.Localization.Free
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -574,4 +576,3 @@ theorem solution
     exact (Finset.sum_smul (x := x')).symm.trans (hc ▸ one_smul _ x')
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_sections_free_of_isIntegral.solution

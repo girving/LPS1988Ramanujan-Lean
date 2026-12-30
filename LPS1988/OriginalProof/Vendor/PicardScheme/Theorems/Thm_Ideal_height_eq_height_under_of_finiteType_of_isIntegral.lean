@@ -25,4 +25,3 @@ theorem Ideal.height_eq_height_under_of_finiteType_of_isIntegral
     q.height = (q.under A).height := by p2m_exact_reverting @_root_.P2MW.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral.solution
 
 
-#print axioms Ideal.height_eq_height_under_of_finiteType_of_isIntegral

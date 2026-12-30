@@ -116,5 +116,3 @@ theorem aeval_rep_eq_zero_of_primary_kernel_bounds
 
 end LPS1988.OriginalProof.Section2.TateAnnihilatorFromKernelBounds
 
-#print axioms LPS1988.OriginalProof.Section2.TateAnnihilatorFromKernelBounds.charpoly_dvd_of_primary_kernel_bounds
-#print axioms LPS1988.OriginalProof.Section2.TateAnnihilatorFromKernelBounds.aeval_rep_eq_zero_of_primary_kernel_bounds

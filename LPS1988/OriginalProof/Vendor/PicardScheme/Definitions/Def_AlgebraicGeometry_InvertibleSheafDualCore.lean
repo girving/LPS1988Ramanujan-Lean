@@ -354,5 +354,3 @@ p2m_reactivate "P2MW.InvertibleSheafDualCore.PresheafOfModules.InvertibleDual.Tr
 p2m_reactivate "P2MW.InvertibleSheafDualCore.PresheafOfModules.InvertibleDual.TrivializationBelow P2MW.InvertibleSheafDualCore.PresheafOfModules.InvertibleDual P2MW.InvertibleSheafDualCore.PresheafOfModules P2MW.InvertibleSheafDualCore.AlgebraicGeometry"
 
 end P2MW.InvertibleSheafDualCore
-#print axioms P2MW.InvertibleSheafDualCore.AlgebraicGeometry.Scheme.Modules.tensorDualSheafIso
-#print axioms P2MW.InvertibleSheafDualCore.AlgebraicGeometry.Scheme.Modules.isInvertible_dualSheaf

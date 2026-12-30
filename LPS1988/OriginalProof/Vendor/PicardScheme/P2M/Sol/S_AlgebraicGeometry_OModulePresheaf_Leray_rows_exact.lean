@@ -185,4 +185,3 @@ theorem solution
       ∀ b : ℕ, Function.Injective (OModulePresheaf.Leray.biAug p πZ K K' b) :=
   ⟨ker_dH_succ_le_range_dH p πZ K K', ker_dH_zero_eq_range_biAug p πZ K K', biAug_injective p πZ K K'⟩
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact.solution

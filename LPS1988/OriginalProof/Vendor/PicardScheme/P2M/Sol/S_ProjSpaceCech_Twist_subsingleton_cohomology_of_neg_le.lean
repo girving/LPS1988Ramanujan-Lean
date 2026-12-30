@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le.l
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCech_Twist_subsingleton_cohomology_of_lt
@@ -255,7 +254,7 @@ theorem Twist.coeff_piSingle {i : ℕ} (s₀ : Idx n i)
       · subst hs
         rw [Pi.single_eq_same, Finsupp.single_apply, if_neg]
         intro heq
-        exact hsa ⟨rfl, (Subtype.ext_iff.mp heq : b₀.1 = a).symm⟩
+        exact hsa ⟨rfl, (Subtype.ext_iff.mp heq : a = b₀.1)⟩
       · rw [Pi.single_eq_of_ne hs, Finsupp.zero_apply]
     · rfl
 
@@ -764,4 +763,3 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) {d : ℤ} (hd : -(n : ℤ) 
 
 end
 
-#print axioms P2MW.S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le.solution

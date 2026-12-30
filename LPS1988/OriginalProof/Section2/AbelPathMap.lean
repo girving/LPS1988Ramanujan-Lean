@@ -10,6 +10,7 @@ general positive-determinant covariance are assembled here.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.PeriodPathGeneration
 public import LPS1988.OriginalProof.Section2.PeriodIntegralHecke
 public import Mathlib.GroupTheory.QuotientGroup.Defs
@@ -66,20 +67,20 @@ variable (Γ : Subgroup SL(2, ℤ))
 
 /-- The finite integer sum of original integrals from the standard point `I`. -/
 def aj : (ℍ →₀ ℤ) →+ Module.Dual ℂ (CuspForm Γ 2) :=
-  Finsupp.liftAddHom fun τ => zmultiplesHom _ (ModularCurve.periodAlongOf Γ I τ)
+  Finsupp.liftAddHom fun τ => zmultiplesHom _ (ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ)
 
 theorem aj_apply (c : ℍ →₀ ℤ) :
-    aj Γ c = c.sum fun τ n => n • ModularCurve.periodAlongOf Γ I τ := by
+    aj Γ c = c.sum fun τ n => n • ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ := by
   simp only [aj, Finsupp.liftAddHom_apply]
   rfl
 
 @[simp] theorem aj_single (τ : ℍ) (n : ℤ) :
-    aj Γ (Finsupp.single τ n) = n • ModularCurve.periodAlongOf Γ I τ := by
+    aj Γ (Finsupp.single τ n) = n • ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ := by
   simp [aj_apply]
 
 theorem aj_mapDomain (g : ℍ → ℍ) (c : ℍ →₀ ℤ) :
     aj Γ (Finsupp.mapDomain g c) =
-      c.sum fun τ n => n • ModularCurve.periodAlongOf Γ I (g τ) := by
+      c.sum fun τ n => n • ModularCurve.periodAlongOf Γ UpperHalfPlane.I (g τ) := by
   classical
   induction c using Finsupp.induction with
   | zero => simp
@@ -111,7 +112,7 @@ variable [Γ.FiniteIndex]
 
 theorem periodAlongOf_eq_sub (τ₀ τ₁ : ℍ) :
     ModularCurve.periodAlongOf Γ τ₀ τ₁ =
-      ModularCurve.periodAlongOf Γ I τ₁ - ModularCurve.periodAlongOf Γ I τ₀ := by
+      ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ₁ - ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ₀ := by
   ext f
   simp only [LinearMap.sub_apply, PeriodPathGeneration.periodAlongOf_eq_prim_sub]
   ring
@@ -168,10 +169,10 @@ theorem periodAlongOf_slash (A : GL (Fin 2) ℝ) (hA : 0 < A.val.det)
 theorem periodAlongOf_smul_sub (A : GL (Fin 2) ℝ) (hA : 0 < A.val.det)
     (f f' : CuspForm Γ 2)
     (h : (f' : ℍ → ℂ) = (f : ℍ → ℂ) ∣[(2 : ℤ)] A) (τ : ℍ) :
-    ModularCurve.periodAlongOf Γ I (A • τ) f -
-        ModularCurve.periodAlongOf Γ I τ f' =
-      ModularCurve.periodAlongOf Γ I (A • I) f := by
-  rw [periodAlongOf_slash Γ A hA f f' h I τ, periodAlongOf_eq_sub Γ (A • I) (A • τ),
+    ModularCurve.periodAlongOf Γ UpperHalfPlane.I (A • τ) f -
+        ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ f' =
+      ModularCurve.periodAlongOf Γ UpperHalfPlane.I (A • UpperHalfPlane.I) f := by
+  rw [periodAlongOf_slash Γ A hA f f' h UpperHalfPlane.I τ, periodAlongOf_eq_sub Γ (A • UpperHalfPlane.I) (A • τ),
     LinearMap.sub_apply]
   ring
 
@@ -182,8 +183,8 @@ theorem aj_mapDomain_smul_apply (A : GL (Fin 2) ℝ) (hA : 0 < A.val.det)
     (c : ℍ →₀ ℤ) (hc : (c.sum fun _ n => n) = 0) :
     aj Γ (Finsupp.mapDomain (fun τ => A • τ) c) f = aj Γ c f' := by
   classical
-  have key (τ : ℍ) : ModularCurve.periodAlongOf Γ I (A • τ) f =
-      ModularCurve.periodAlongOf Γ I τ f' + ModularCurve.periodAlongOf Γ I (A • I) f := by
+  have key (τ : ℍ) : ModularCurve.periodAlongOf Γ UpperHalfPlane.I (A • τ) f =
+      ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ f' + ModularCurve.periodAlongOf Γ UpperHalfPlane.I (A • UpperHalfPlane.I) f := by
     have := periodAlongOf_smul_sub Γ A hA f f' h τ
     rw [sub_eq_iff_eq_add] at this
     rw [this, add_comm]
@@ -236,33 +237,33 @@ theorem aj_sum_mapDomain_eq {ι : Type*} [Fintype ι]
   have hc' : (∑ τ ∈ c.support, c τ) = 0 := hc
   have hterm (i : ι) :
       aj Γ (Finsupp.mapDomain (fun τ => A i • τ) c) f =
-        c.sum (fun τ n => n • ModularCurve.periodAlongOf Γ (A i • I) (A i • τ) f) := by
+        c.sum (fun τ n => n • ModularCurve.periodAlongOf Γ (A i • UpperHalfPlane.I) (A i • τ) f) := by
     rw [aj_mapDomain]
     simp only [Finsupp.sum, LinearMap.sum_apply, LinearMap.smul_apply]
     have hsum :
-        (∑ τ ∈ c.support, c τ • ModularCurve.periodAlongOf Γ (A i • I) (A i • τ) f) =
+        (∑ τ ∈ c.support, c τ • ModularCurve.periodAlongOf Γ (A i • UpperHalfPlane.I) (A i • τ) f) =
           ∑ τ ∈ c.support, c τ •
-            (ModularCurve.periodAlongOf Γ I (A i • τ) f -
-              ModularCurve.periodAlongOf Γ I (A i • I) f) := by
+            (ModularCurve.periodAlongOf Γ UpperHalfPlane.I (A i • τ) f -
+              ModularCurve.periodAlongOf Γ UpperHalfPlane.I (A i • UpperHalfPlane.I) f) := by
       apply Finset.sum_congr rfl
       intro τ _
-      rw [periodAlongOf_eq_sub Γ (A i • I) (A i • τ), LinearMap.sub_apply]
+      rw [periodAlongOf_eq_sub Γ (A i • UpperHalfPlane.I) (A i • τ), LinearMap.sub_apply]
     rw [hsum]
     simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hc', zero_smul, sub_zero]
   calc
     (aj Γ (∑ i, Finsupp.mapDomain (fun τ => A i • τ) c)) f =
         ∑ i, aj Γ (Finsupp.mapDomain (fun τ => A i • τ) c) f := by
       rw [map_sum, LinearMap.sum_apply]
-    _ = ∑ i, c.sum (fun τ n => n • ModularCurve.periodAlongOf Γ (A i • I) (A i • τ) f) :=
+    _ = ∑ i, c.sum (fun τ n => n • ModularCurve.periodAlongOf Γ (A i • UpperHalfPlane.I) (A i • τ) f) :=
       Finset.sum_congr rfl (fun i _ => hterm i)
-    _ = c.sum (fun τ n => n • ∑ i, ModularCurve.periodAlongOf Γ (A i • I) (A i • τ) f) := by
+    _ = c.sum (fun τ n => n • ∑ i, ModularCurve.periodAlongOf Γ (A i • UpperHalfPlane.I) (A i • τ) f) := by
       simp only [Finsupp.sum, Finset.smul_sum]
       rw [Finset.sum_comm]
-    _ = c.sum (fun τ n => n • ModularCurve.periodAlongOf Γ I τ (T f)) := by
+    _ = c.sum (fun τ n => n • ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ (T f)) := by
       apply Finset.sum_congr rfl
       intro τ _
       exact congrArg (fun z : ℂ => c τ • z)
-        (periodAlongOf_apply_eq_sum Γ A hA T hT I τ f).symm
+        (periodAlongOf_apply_eq_sum Γ A hA T hT UpperHalfPlane.I τ f).symm
     _ = aj Γ c (T f) := by
       rw [aj_apply]
       simp only [Finsupp.sum, LinearMap.sum_apply, LinearMap.smul_apply]
@@ -278,7 +279,7 @@ theorem ajDegreeZero_orbit (γ : Γ) (τ : ℍ) :
       Γ f hF.1,
     ModularCurve.periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf Γ f hF]
   exact (hF.2.2.1.sub_eq_period γ τ).trans
-    (hF.2.2.1.sub_eq_period γ I).symm
+    (hF.2.2.1.sub_eq_period γ UpperHalfPlane.I).symm
 
 theorem classMap_orbit (γ : Γ) (τ : ℍ) :
     classMap Γ (twoPoint τ ((γ : SL(2, ℤ)) • τ)) = 0 := by

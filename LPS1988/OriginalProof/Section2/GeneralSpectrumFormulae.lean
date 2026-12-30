@@ -60,4 +60,3 @@ theorem odd_representation_number (a : Parameters p) (k : ℕ) (hk : Odd k) :
 
 end GeneralPGL
 end LPS1988.OriginalProof.Section2
-#print axioms LPS1988.OriginalProof.Section2.LabelledHecke.spectral_sum_eq_representation

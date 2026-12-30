@@ -87,5 +87,3 @@ theorem cuspHeckeEigenvalueBound_of_actual_pure_tate_annihilator
     (ActualCuspHeckePolynomial.polynomial_map M p hM hpM).symm hpure
 
 end LPS1988.OriginalProof.Section2.LPS
-#print axioms LPS1988.OriginalProof.Section2.LPS.actualJHTate_hecke_charpoly
-#print axioms LPS1988.OriginalProof.Section2.LPS.cuspHeckeEigenvalueBound_of_actual_pure_tate_annihilator

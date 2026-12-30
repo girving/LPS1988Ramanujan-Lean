@@ -143,7 +143,7 @@ theorem natCast_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
 
 theorem qParam_one_eq_pow (τ : ℍ) : Periodic.qParam 1 τ = Periodic.qParam N τ ^ N := by
   simp only [Periodic.qParam]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   push_cast
@@ -301,7 +301,8 @@ theorem map_P4 : P4.map (Int.castRingHom ℂ) = qExpansion 1 (E₄ : ℍ → ℂ
   split_ifs with h
   · simp
   · rw [show _root_.bernoulli 4 = -1 / 30 by
-      rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]]
+      rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]
+      norm_num]
     push_cast
     ring
 
@@ -309,9 +310,6 @@ theorem bernoulli'_six : bernoulli' 6 = 1 / 42 := by
   rw [bernoulli'_def]
   norm_num [Finset.sum_range_succ, bernoulli'_zero, bernoulli'_one, bernoulli'_two, bernoulli'_three,
     bernoulli'_four, Nat.choose]
-  have h5 : bernoulli' 5 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
-  rw [h5]
-  norm_num
 
 theorem map_P6 : P6.map (Int.castRingHom ℂ) = qExpansion 1 (E₆ : ℍ → ℂ) := by
   ext n

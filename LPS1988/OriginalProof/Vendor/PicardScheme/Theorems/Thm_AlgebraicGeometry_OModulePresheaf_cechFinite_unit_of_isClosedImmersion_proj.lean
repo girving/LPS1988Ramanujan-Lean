@@ -27,4 +27,3 @@ theorem AlgebraicGeometry.OModulePresheaf.cechFinite_unit_of_isClosedImmersion_p
     (ι : W ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι] :
     (OModulePresheaf.unit (ι ≫ ProjSpace.π A n)).CechFinite (ProjSpace.stdCoverPullback ι) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isClosedImmersion_proj.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.cechFinite_unit_of_isClosedImmersion_proj

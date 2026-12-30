@@ -324,7 +324,5 @@ open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.ModularPolynomial
 theorem sourceTheorem {K : Type*} [Field K] [Algebra ℚ K] (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ) [IsGalois ℚ K] [FiniteDimensional ℚ K] (hζ : IsPrimitiveRoot (ζ : K) ℓ) : ∃ c : ℕ → LaurentSeries ℚ, PhiGenDescends ℓ ζ c :=
   ModularCurve.PhiGen.exists_phiGenDescends ℓ ζ hζ
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.exists_phiGenDescends := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.exists_phiGenDescends

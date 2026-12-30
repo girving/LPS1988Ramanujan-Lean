@@ -17,6 +17,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Discrete places and their normalized orders

@@ -5,12 +5,12 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModule
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -80,4 +80,3 @@ theorem solution
 
 end cechflat
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModules_of_locallyTrivial.solution

@@ -177,4 +177,3 @@ theorem agree_on_generator (hℓM : ¬ ℓ ∣ M)
 
 end ModularCurve.HeckeReduction
 
-#print axioms ModularCurve.HeckeReduction.agree_on_generator

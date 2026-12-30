@@ -5,13 +5,14 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_Leray_isCoherent_relH
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isClosedImmersion_proj
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.QuasiAffine
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -271,4 +272,3 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R]
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_isCoherent_relHPresheaf_chow.solution

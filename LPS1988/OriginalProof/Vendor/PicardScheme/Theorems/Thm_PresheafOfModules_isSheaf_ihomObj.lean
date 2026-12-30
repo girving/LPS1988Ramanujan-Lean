@@ -26,4 +26,3 @@ theorem PresheafOfModules.isSheaf_ihomObj {C : Type u} [Category.{u} C]
     {J : GrothendieckTopology C} (hN : Presheaf.IsSheaf J N.presheaf) :
     Presheaf.IsSheaf J (PresheafOfModules.ihomObj F N).presheaf := by p2m_exact_reverting @_root_.P2MW.S_PresheafOfModules_isSheaf_ihomObj.solution
 
-#print axioms PresheafOfModules.isSheaf_ihomObj

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.QExpansionPicardAbelMap
 public import LPS1988.OriginalProof.Section2.QExpansionAbelSufficiency
 
@@ -43,7 +44,7 @@ theorem ker_abel_le_ker_toPic0 :
     (AnalyticOrbitDivisors.abel ΓH).ker ≤ (toPic0 M H D).ker := by
   intro c hc
   obtain ⟨a, rfl⟩ := AnalyticOrbitDivisors.projectDegreeZero_surjective ΓH c
-  have hΛ : (a.val.sum fun τ n => n • periodAlongOf ΓH I τ) ∈ periodLatticeOf ΓH := by
+  have hΛ : (a.val.sum fun τ n => n • periodAlongOf ΓH UpperHalfPlane.I τ) ∈ periodLatticeOf ΓH := by
     change AnalyticOrbitDivisors.abel ΓH (AnalyticOrbitDivisors.projectDegreeZero ΓH a) = 0 at hc
     rw [AnalyticOrbitDivisors.abel_projectDegreeZero, AbelPathMap.classMap_apply,
       Submodule.Quotient.mk_eq_zero, AbelPathMap.aj_apply] at hc

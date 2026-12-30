@@ -3,7 +3,6 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source Theorems/Thm_Module_flat_of_comap_maximalIdeal_rTensor_injective.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Module_flat_of_comap_maximalIdeal_rTensor_injective
 

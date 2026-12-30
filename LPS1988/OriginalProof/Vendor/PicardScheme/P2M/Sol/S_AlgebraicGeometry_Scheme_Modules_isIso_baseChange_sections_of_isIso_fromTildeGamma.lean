@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTildePullback
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_unit
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -208,4 +210,3 @@ theorem solution
   haveI := hM
   exact AffineBC.isIso_baseChangeΓ φ M (fun N => AlgebraicGeometry.tilde.pullbackSpecIso_unit φ N)
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma.solution

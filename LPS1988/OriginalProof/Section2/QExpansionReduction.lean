@@ -232,9 +232,9 @@ theorem IsLaurentPlaceReduction.eq_or_const_of_agree
   have hr₁const : ∀ Q, r₁ Q = r₁ P₀ := by
     intro Q
     have h := congrArg (fun E => E (r₁ P₀)) (hconst Q P₀)
-    simp only [Finsupp.sub_apply, Finsupp.single_apply, if_neg (Ne.symm hP₀)] at h
+    simp only [Finsupp.sub_apply, Finsupp.single_apply, if_neg hP₀] at h
     by_contra hQ
-    rw [if_neg hQ] at h
+    rw [if_neg (Ne.symm hQ)] at h
     split_ifs at h <;> omega
   exact fun P Q => (hr₁const P).trans (hr₁const Q).symm
 

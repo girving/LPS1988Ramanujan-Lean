@@ -29,4 +29,3 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.isIntegral_of_field
     (hJ : AbelianSchemePropertyBundle k f) : IsIntegral J := by p2m_exact_reverting @_root_.P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field.solution
 
 
-#print axioms GoodReductionJacobian.AbelianSchemePropertyBundle.isIntegral_of_field

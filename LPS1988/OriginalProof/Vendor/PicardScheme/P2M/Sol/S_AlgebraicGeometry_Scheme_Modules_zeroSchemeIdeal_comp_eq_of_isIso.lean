@@ -29,4 +29,3 @@ theorem solution
   have h := Scheme.Modules.zeroSchemeIdeal_comp_le (s ≫ f) (inv f)
   rwa [Category.assoc, IsIso.hom_inv_id, Category.comp_id] at h
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso.solution

@@ -13,4 +13,3 @@ theorem solution
   P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim.Ws14Port.No4PatchingCore.free_of_depth_eq_ringKrullDim_unconditional R M H
 
 end P2MW.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
-#print axioms P2MW.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.solution

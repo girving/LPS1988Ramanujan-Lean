@@ -14,6 +14,7 @@ public import LPS1988.OriginalProof.Section2.AlgebraicCurvePlaces
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linter.Style
 
 /-!
 # A genuine discrete place from an integer order map

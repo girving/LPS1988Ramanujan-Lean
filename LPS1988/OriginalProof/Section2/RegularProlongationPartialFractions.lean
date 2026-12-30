@@ -252,5 +252,4 @@ theorem sourceTheorem
   H1Sol.main R hR f hf htrL hfd htr heq
 
 alias _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_forall_mul_eq_sum_add_sum_inv_pow_mul_of_sum_finrank_eq := sourceTheorem
-#print axioms _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_forall_mul_eq_sum_add_sum_inv_pow_mul_of_sum_finrank_eq
 

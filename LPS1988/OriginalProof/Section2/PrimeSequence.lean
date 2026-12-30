@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LPS1988.Spectral.PrimeParameters
-public import LPS1988.OriginalProof.Vendor.Mathlib.APPrimeNumberTheorem
+public import Mathlib.NumberTheory.LSeries.WeakPNT
 
 /-!
 # Original proof, Section 2: smooth prime parameters

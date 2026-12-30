@@ -391,4 +391,3 @@ theorem ramificationIndex_eq_one_of_forall_dvd_ord_of_isSeparable {K F L : Type*
 end AlgebraicCurve.Place
 end LPS1988.OriginalProof.Section2
 
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.Place.ramificationIndex_eq_one_of_forall_dvd_ord_of_isSeparable

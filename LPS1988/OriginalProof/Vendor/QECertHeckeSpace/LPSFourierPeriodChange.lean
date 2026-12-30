@@ -38,7 +38,7 @@ lemma lpsQParam_integerWidth_pow (m : ℕ) (hm : 0 < m) (z : ℍ) :
     Function.Periodic.qParam (m:ℝ) (z:ℂ)^m=Function.Periodic.qParam 1 (z:ℂ) := by
   have hmC : (m:ℂ)≠0 := by exact_mod_cast hm.ne'
   simp only [Function.Periodic.qParam,Complex.ofReal_natCast,Complex.ofReal_one,div_one]
-  rw [←Complex.exp_nat_mul]
+  rw [←Complex.exp_natCast_mul]
   congr 1
   field_simp
 

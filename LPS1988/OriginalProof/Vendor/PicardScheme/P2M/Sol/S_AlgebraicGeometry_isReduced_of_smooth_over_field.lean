@@ -15,6 +15,8 @@ public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Smooth.Flat
 public import Mathlib.RingTheory.Flat.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -93,4 +95,3 @@ theorem solution {k : Type u} [Field k]
 
 end SchemeLevel
 
-#print axioms solution

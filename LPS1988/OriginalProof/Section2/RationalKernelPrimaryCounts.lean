@@ -57,4 +57,3 @@ theorem finite_and_card_eq_of_rational_kernel_counts
 
 end LPS1988.OriginalProof.Section2.RationalKernelPrimaryCounts
 
-#print axioms LPS1988.OriginalProof.Section2.RationalKernelPrimaryCounts.finite_and_card_eq_of_rational_kernel_counts

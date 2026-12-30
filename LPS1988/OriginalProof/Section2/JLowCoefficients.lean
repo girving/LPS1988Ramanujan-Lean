@@ -253,5 +253,4 @@ theorem sourceTheorem :
   ModularCurve.coeff_jNum_le_six'
 
 alias _root_.ModularCurve.coeff_jNum_le_six := sourceTheorem
-#print axioms _root_.ModularCurve.coeff_jNum_le_six
 

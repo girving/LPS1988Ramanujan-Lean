@@ -210,4 +210,3 @@ theorem relativeGroupLaw_pointwise_eq_of_isIso {R : Type u} [CommRing R] {A : Sc
 end GoodReductionJacobian
 
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.one_natural

@@ -5,6 +5,7 @@ Git blob identity are retained in verification/resume-work/arithmetic/upstream.
 -/
 module
 
+public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 public import Mathlib.Tactic
@@ -411,5 +412,4 @@ theorem sourceTheorem (σ : ℂ) (hσ : 0 < σ.im) :
   ⟨A2HexPoisson.summable_hexThetaTerm hσ, A2HexPoisson.hexTheta_fricke hσ⟩
 
 alias _root_.HexagonalLattice.summable_thetaTerm_and_tsum_neg_inv_three_mul := sourceTheorem
-#print axioms _root_.HexagonalLattice.summable_thetaTerm_and_tsum_neg_inv_three_mul
 

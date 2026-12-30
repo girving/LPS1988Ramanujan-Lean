@@ -3,7 +3,6 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source Theorems/Thm_AlgebraicGeometry_Scheme_Opens_isAffineOpen_and_finite_aeval_of_twoChart_right.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_CurveModel
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util

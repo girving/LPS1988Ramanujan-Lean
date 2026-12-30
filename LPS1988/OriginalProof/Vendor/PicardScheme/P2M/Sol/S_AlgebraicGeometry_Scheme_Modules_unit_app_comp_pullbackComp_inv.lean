@@ -35,4 +35,3 @@ theorem solution
   erw [Category.comp_id] at h'
   exact h'.symm
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv.solution

@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.Algebra.Module.Projective
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 4000000

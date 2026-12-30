@@ -27,4 +27,3 @@ theorem isFinite_and_flat_schemeNsmul_of_isUnit {K : Type u} [Field K] {A : Sche
 
 end LPS1988.OriginalProof.Vendor.PicardScheme.FieldNsmul
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.FieldNsmul.isFinite_and_flat_schemeNsmul_of_isUnit

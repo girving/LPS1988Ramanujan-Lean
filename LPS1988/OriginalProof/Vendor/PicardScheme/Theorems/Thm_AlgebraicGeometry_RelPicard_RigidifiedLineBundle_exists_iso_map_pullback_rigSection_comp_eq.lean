@@ -32,4 +32,3 @@ theorem AlgebraicGeometry.RelPicard.RigidifiedLineBundle.exists_iso_map_pullback
     (φ : M.L ≅ M'.L) :
     ∃ φ' : M.L ≅ M'.L, (Scheme.Modules.pullback (rigSection c t ε)).mapIso φ' ≪≫ α' = α := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq.solution
 
-#print axioms AlgebraicGeometry.RelPicard.RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq

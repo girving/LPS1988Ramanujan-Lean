@@ -33,4 +33,3 @@ theorem solution
   fun U f => Scheme.Modules.isLocalization_basicOpen_of_locallyTrivial M htriv U f
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial.solution

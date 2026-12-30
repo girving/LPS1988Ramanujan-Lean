@@ -5,9 +5,10 @@ Pinned source: P2M/Sol/S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_heigh
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -51,4 +52,3 @@ theorem solution
     Ideal.mem_span_singleton]
   exact ⟨r, hsa⟩
 
-#print axioms P2MW.S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one.solution

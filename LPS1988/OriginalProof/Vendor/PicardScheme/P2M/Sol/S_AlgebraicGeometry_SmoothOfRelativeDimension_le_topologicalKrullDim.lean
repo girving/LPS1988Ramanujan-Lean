@@ -5,9 +5,14 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologi
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.Tactic.Basify
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -111,4 +116,3 @@ theorem solution
     (n : WithBot ℕ∞) ≤ topologicalKrullDim X :=
   P2mSmoothDimGe.le_topologicalKrullDim f n
 
-#print axioms P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim.solution

@@ -69,5 +69,3 @@ theorem gammaZero_two_le_ord_j_sub (h2 : (2 : K) ≠ 0)
   Int.le_of_dvd hpos (gammaZero_two_dvd_ord_j_sub K N h4N h2 j hj P hpos)
 
 end ModularCurve.LevelFour
-#print axioms ModularCurve.LevelFour.gammaZero_three_dvd_ord_j
-#print axioms ModularCurve.LevelFour.gammaZero_two_dvd_ord_j_sub

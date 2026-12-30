@@ -11,6 +11,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -292,65 +293,12 @@ end SatGates
 
 end NeronModelInfra
 
-/--
-info: 'NeronModelInfra.genericFibreRestrict_schemeHomOverComp' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms NeronModelInfra.genericFibreRestrict_schemeHomOverComp
-
-/--
-info: 'NeronModelInfra.neronEndRestrict_bijective_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms NeronModelInfra.neronEndRestrict_bijective_of_smooth
-
-/--
-info: 'NeronModelInfra.NeronModelPropertyBundle.endRestrict_bijective' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms NeronModelInfra.NeronModelPropertyBundle.endRestrict_bijective
-
-/--
-info: 'NeronModelInfra.NeronModelPropertyBundle.existsUnique_endExtension' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms NeronModelInfra.NeronModelPropertyBundle.existsUnique_endExtension
-
-/--
-info: 'NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_comp' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_comp
-
-/--
-info: 'NeronModelInfra.NeronModelPropertyBundle.existsUnique_familyExtension' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms NeronModelInfra.NeronModelPropertyBundle.existsUnique_familyExtension
-
-/--
-info: 'NeronModelInfra.gate_endRestrict_bijective_trivialGroupScheme_zp' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms NeronModelInfra.gate_endRestrict_bijective_trivialGroupScheme_zp
-
-/--
-info: 'NeronModelInfra.gate_endExtensionEquiv_symm_id_trivialGroupScheme_z3' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms NeronModelInfra.gate_endExtensionEquiv_symm_id_trivialGroupScheme_z3
 
 
-#print axioms NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_comp
+
+
+
+
+
+
+

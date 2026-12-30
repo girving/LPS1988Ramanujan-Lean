@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_Ideal_exists_mem_and_mem_and_radical_span_singleton_
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
 
@@ -23,4 +22,3 @@ theorem Ideal.exists_mem_and_mem_and_radical_span_singleton_isPrime
     (m₀ m₁ : Ideal A) [m₀.IsMaximal] [m₁.IsMaximal] (hne : m₀ ≠ m₁) :
     ∃ f : A, f ∈ m₀ ∧ f ∈ m₁ ∧ f ≠ 0 ∧ (Ideal.span {f}).radical.IsPrime := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.solution
 
-#print axioms Ideal.exists_mem_and_mem_and_radical_span_singleton_isPrime

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LPSCuspHeckeBound
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 

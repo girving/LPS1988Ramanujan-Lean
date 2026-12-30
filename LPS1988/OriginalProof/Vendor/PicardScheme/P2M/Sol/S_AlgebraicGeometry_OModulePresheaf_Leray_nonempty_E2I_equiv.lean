@@ -8,6 +8,8 @@ module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
 public import Mathlib.LinearAlgebra.Quotient.Pi
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -178,4 +180,3 @@ theorem solution
         ≃ₗ[R] (OModulePresheaf.Leray.relHPresheaf p πZ K' b).HSucc K a) :=
   ⟨fun b => ⟨E2I_zero_equiv p πZ K K' b⟩, fun a b => ⟨E2I_succ_equiv p πZ K K' a b⟩⟩
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv.solution

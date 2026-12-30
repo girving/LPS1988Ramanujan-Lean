@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_Scheme_Modules_isClosed_setOf_le_f
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isClosed_setOf_le_finrank_sections_pullback_residueField
@@ -39,4 +38,3 @@ theorem AlgebraicGeometry.Scheme.Modules.isClosed_setOf_le_finrank_sections_pull
         Γ((Scheme.Modules.pullback
           (Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R 𝔭.asIdeal.ResidueField))).obj M, ⊤)} := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_isClosed_setOf_le_finrank_sections_pullback_residueField.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.isClosed_setOf_le_finrank_sections_pullback_residueField

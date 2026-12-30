@@ -3,10 +3,8 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source Theorems/Thm_AlgebraicGeometry_RelPicard_LFP_exists_fg_nonempty_iso_pullbackAlong.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_AffineLimit
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelPicardStageHom
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_RelPicard_LFP_exists_fg_nonempty_iso_pullbackAlong

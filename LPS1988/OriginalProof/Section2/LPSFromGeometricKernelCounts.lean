@@ -75,5 +75,3 @@ theorem cayley_spectral_and_generation_of_geometric_kernel_counts
 
 end LPS1988.OriginalProof.Section2.LPS
 
-#print axioms LPS1988.OriginalProof.Section2.LPS.cuspHeckeEigenvalueBound_of_geometric_kernel_counts
-#print axioms LPS1988.OriginalProof.Section2.LPS.cayley_spectral_and_generation_of_geometric_kernel_counts

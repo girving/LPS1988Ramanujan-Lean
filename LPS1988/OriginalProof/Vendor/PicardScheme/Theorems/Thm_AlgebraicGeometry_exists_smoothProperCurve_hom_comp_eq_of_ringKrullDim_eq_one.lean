@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one
 
@@ -30,4 +29,3 @@ theorem AlgebraicGeometry.exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_e
         a ≫ Spec.map (CommRingCat.ofHom (algebraMap k A)) = 𝟙 _ →
         ∃ p : Spec (CommRingCat.of k) ⟶ C, p ≫ c = 𝟙 _ ∧ p ≫ ψ = a ≫ φ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one.solution
 
-#print axioms AlgebraicGeometry.exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one

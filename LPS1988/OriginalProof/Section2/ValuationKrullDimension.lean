@@ -40,9 +40,10 @@ open AbhFinSol in
 theorem ValuationSubring.finite_primeSpectrum_of_ringKrullDim_lt_top {L : Type*} [Field L] (A : ValuationSubring L) (h : ringKrullDim A < ⊤) :
     Finite (PrimeSpectrum A) := by
   have e := ValuationSubring.primeSpectrumOrderEquiv A
-  have hdim : Order.krullDim {S // A ≤ S} < ⊤ := by
+  have hdim : Order.krullDim (Set.Ici A) < ⊤ := by
     rw [← Order.krullDim_eq_of_orderIso e, Order.krullDim_orderDual]; exact h
-  have hfin : Finite {S // A ≤ S} := finite_of_krullDim_lt_top _ hdim
+  let := A.linearOrderOverring
+  have hfin : Finite (Set.Ici A) := finite_of_krullDim_lt_top _ hdim
   exact Finite.of_equiv _ e.toEquiv.symm
 
 
@@ -157,7 +158,7 @@ lemma zpow_eq_one_imp {γ : Γ₀} (h1 : γ < 1) {m : ℤ} (hm : γ ^ m = 1) : m
     intro n hn
     by_contra hne
     rw [zpow_natCast] at hn
-    exact absurd hn (pow_lt_one₀ (zero_le') h1 hne).ne
+    exact absurd hn (pow_lt_one₀ (zero_le) h1 hne).ne
   rcases le_or_gt 0 m with hpos | hneg
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hpos
     have := key n hm

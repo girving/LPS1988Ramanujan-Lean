@@ -12,6 +12,7 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
+public import Mathlib.Tactic.Monotonicity.Lemmas
 
 
 @[expose] public section

@@ -3,7 +3,6 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finiteType_algebraOfHom.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesPushforwardRestrict
@@ -11,6 +10,9 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_iso
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -175,4 +177,3 @@ theorem solution
     Algebra.FiniteType R Γ(T, W) :=
   finiteType_algebraOfHom_aux t W hW
 
-#print axioms solution

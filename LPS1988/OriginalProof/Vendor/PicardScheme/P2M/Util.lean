@@ -1,6 +1,9 @@
 module
 public meta import Lean
 public meta import Lean.Elab.Tactic.ElabTerm
+public meta import Lean.Elab.Command
+public import Lean.ScopedEnvExtension
+public meta import Std.Do.Triple.SpecLemmas
 public meta section
 
 open Lean Elab Tactic Meta in

@@ -93,7 +93,7 @@ theorem exists_gammaH_coe_eq_sum_of_forall_slash_eq
   have hGcoe : ∀ t, (⇑(G t) : UpperHalfPlane → ℂ) =
       ∑ h : H, (⇑(F (t * ((h : (ZMod M)ˣ) : ZMod M))) : UpperHalfPlane → ℂ) := by
     intro t
-    show FunLike.coeAddMonoidHom _ UpperHalfPlane ℂ (G t) = _
+    show FunLike.coeAddMonoidHom _ UpperHalfPlane (fun _ ↦ ℂ) (G t) = _
     simp only [G, map_sum]
     rfl
 

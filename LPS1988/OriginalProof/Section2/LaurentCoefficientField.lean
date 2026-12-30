@@ -127,8 +127,8 @@ theorem mem_laurentBaseChange_iff {x : LaurentSeries L} :
     x ∈ laurentBaseChange L F₀ ↔
       x ∈ Subfield.closure
         (Set.range (algebraMap L (LaurentSeries L)) ∪
-          (⇑(coeffEmb L) '' (F₀ : Set (LaurentSeries ℚ)))) :=
-  Iff.rfl
+          (⇑(coeffEmb L) '' (F₀ : Set (LaurentSeries ℚ)))) := by
+  rw [laurentBaseChange, ← IntermediateField.mem_toSubfield, IntermediateField.adjoin_toSubfield]
 
 variable {L F₀} in
 

@@ -11,6 +11,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -94,4 +95,3 @@ theorem solution
   exact congrArg Subtype.val hx
 
 
-#print axioms P2MW.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_forall_sqZero.solution

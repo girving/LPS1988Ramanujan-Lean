@@ -9,6 +9,7 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -60,4 +61,3 @@ theorem solution {𝒞 S : Scheme.{u}} (f : 𝒞 ⟶ S) [IsSeparated f] {T T' : 
       f a ha φ hφ).isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso]
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint.solution

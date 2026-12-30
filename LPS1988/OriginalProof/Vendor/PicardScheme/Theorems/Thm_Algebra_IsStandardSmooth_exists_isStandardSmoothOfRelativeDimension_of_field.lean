@@ -24,4 +24,3 @@ theorem Algebra.IsStandardSmooth.exists_isStandardSmoothOfRelativeDimension_of_f
     ∃ n, Algebra.IsStandardSmoothOfRelativeDimension n k B := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsStandardSmooth_exists_isStandardSmoothOfRelativeDimension_of_field.solution
 
 
-#print axioms Algebra.IsStandardSmooth.exists_isStandardSmoothOfRelativeDimension_of_field

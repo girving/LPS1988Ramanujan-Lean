@@ -19,6 +19,12 @@ public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_CurveModel
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_AdelicIndex
+public import LPS1988.OriginalProof.Section2.DivisorFunctionSpace
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 
 @[expose] public section
 set_option maxHeartbeats 1200000

@@ -54,4 +54,3 @@ theorem solution
       (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal) (X.presheaf.stalk x)).toRingEquiv
 
 
-#print axioms P2MW.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk.solution

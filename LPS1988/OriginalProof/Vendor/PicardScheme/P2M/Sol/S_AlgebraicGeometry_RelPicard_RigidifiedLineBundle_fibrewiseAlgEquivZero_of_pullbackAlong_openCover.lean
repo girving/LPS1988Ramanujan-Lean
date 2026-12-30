@@ -12,6 +12,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000

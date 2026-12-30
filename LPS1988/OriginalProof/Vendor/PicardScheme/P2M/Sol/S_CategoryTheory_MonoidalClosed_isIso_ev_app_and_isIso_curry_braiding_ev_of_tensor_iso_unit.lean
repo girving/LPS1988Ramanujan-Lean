@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000

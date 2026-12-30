@@ -15,6 +15,35 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_RelCartier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+public import Mathlib.Tactic.Measurability.Init
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -55,9 +84,9 @@ theorem exists_ker_map_eq_span {A E : Type*} [CommRing A] [CommRing E] [Algebra 
     (σ : E →ₐ[A] A) (h : E) (hh : σ h = 0)
     [Algebra.FormallyUnramified A (E ⧸ Ideal.span {h})]
     [Algebra.EssFiniteType A (E ⧸ Ideal.span {h})]
-    (P : Ideal E) [P.IsPrime] (hP : RingHom.ker σ ≤ P) :
+    (P : Ideal E) [P.IsPrime] (hP : RingHom.ker (σ : E →+* A) ≤ P) :
     ∃ u ∉ P, ∀ (L : Type*) [CommRing L] [Algebra E L] [IsLocalization.Away u L],
-      (RingHom.ker σ).map (algebraMap E L) = Ideal.span {algebraMap E L h} := by
+      (RingHom.ker (σ : E →+* A)).map (algebraMap E L) = Ideal.span {algebraMap E L h} := by
 
   let σ' : (E ⧸ Ideal.span {h}) →ₐ[A] A := Ideal.Quotient.liftₐ (Ideal.span {h}) σ (by
     intro a ha
@@ -264,7 +293,7 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
     letI : Algebra Γ(T, T.basicOpen b) Γ(X, U₂) := ρ.toAlgebra
     let σₐ : Γ(X, U₂) →ₐ[Γ(T, T.basicOpen b)] Γ(T, T.basicOpen b) :=
       { σ with commutes' := hσρ }
-    have hker : G.ker.ideal ⟨U₂, hU₂⟩ = RingHom.ker σₐ := by
+    have hker : G.ker.ideal ⟨U₂, hU₂⟩ = RingHom.ker σₐ.toRingHom := by
       rw [Scheme.Hom.ker_apply]
       ext s
       simp only [RingHom.mem_ker]
@@ -344,7 +373,7 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
         G.base t₁ ∈ X.basicOpen s ↔ s ∉ 𝔭.asIdeal := fun s => by
       rw [← PrimeSpectrum.mem_basicOpen, ← h𝔭x, ← hU₂.fromSpec_preimage_basicOpen s]
       rfl
-    have h𝔭 : RingHom.ker σₐ ≤ 𝔭.asIdeal := fun s hs => by
+    have h𝔭 : RingHom.ker σₐ.toRingHom ≤ 𝔭.asIdeal := fun s hs => by
       by_contra hs'
       have hx' : t₁ ∈ G ⁻¹ᵁ X.basicOpen s := (hmem s).mpr hs'
       have h0 : (G.app U₂).hom s = 0 := by

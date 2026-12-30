@@ -9,6 +9,7 @@ The exact source and adaptation checks are retained in verification/resume-work/
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LevelNExactDegree
 public import LPS1988.OriginalProof.Section2.FixedFraction
 

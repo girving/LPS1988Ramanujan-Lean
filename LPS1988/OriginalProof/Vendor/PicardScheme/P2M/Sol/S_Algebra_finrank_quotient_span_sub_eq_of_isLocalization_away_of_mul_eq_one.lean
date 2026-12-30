@@ -3,8 +3,60 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Algebra.AffineMonoid.UniqueSums
+public import Mathlib.Algebra.Order.Floor.Extended
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Algebra.Order.Interval.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.Normed.Unbundled.GelfandRadiusNorm
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+public import Mathlib.Data.NNRat.Floor
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Euclidean.Volume.Basic
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.NumberTheory.LucasLehmer
+public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Radical.NatInt
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Topology.Sheaves.Init
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -48,7 +100,7 @@ theorem fwd_rel : fwd R A S ((1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)) = 0 := b
 noncomputable def fwdQ : (S ⊗[R] A ⧸ lsIdeal R A S f s) →ₐ[S] S ⊗[R[X]] A :=
   Ideal.Quotient.liftₐ (lsIdeal R A S f s) (fwd R A S) (by
     intro a ha
-    rw [← RingHom.mem_ker]
+    change a ∈ RingHom.ker (fwd R A S).toRingHom
     refine (Ideal.span_le.mpr ?_) ha
     rintro _ rfl
     exact fwd_rel R A S f s hf hs)
@@ -76,7 +128,7 @@ theorem bwdA₀_comp :
   exact Ideal.subset_span rfl
 
 noncomputable def bwdA : A →ₐ[R[X]] (S ⊗[R] A ⧸ lsIdeal R A S f s) :=
-  { bwdA₀ R A S f s with
+  { (bwdA₀ R A S f s).toRingHom with
     commutes' := fun p => by
       have := congrArg (fun φ : R[X] →ₐ[R] _ => φ p) (bwdA₀_comp R A S f s hf hs)
       simpa using this }
@@ -269,9 +321,10 @@ theorem main {K : Type u} [Field K] {D E O : Type u} [CommRing D] [CommRing E] [
       have e1 : algebraMap K[X] (LaurentPolynomial K) (Polynomial.C k) = LaurentPolynomial.C k := by
         rw [LaurentPolynomial.algebraMap_eq_toLaurent, Polynomial.toLaurent_C]
       simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-        AlgEquiv.coe_ringEquiv, e1, LaurentPolynomial.invert_C,
+        AlgEquiv.coe_toRingEquiv, e1, LaurentPolynomial.invert_C,
         RingEquiv.refl_apply]
-      rw [← e1, IsLocalization.Away.lift_eq, IsLocalization.Away.lift_eq]
+      change α₂ (LaurentPolynomial.invert (LaurentPolynomial.C k)) = α₁ (LaurentPolynomial.C k)
+      rw [LaurentPolynomial.invert_C, ← e1, IsLocalization.Away.lift_eq, IsLocalization.Away.lift_eq]
       show ψ ((Polynomial.aeval b : K[X] →ₐ[K] E) (Polynomial.C k)) =
         φ ((Polynomial.aeval a : K[X] →ₐ[K] D) (Polynomial.C k))
       rw [Polynomial.aeval_C, Polynomial.aeval_C, AlgHom.commutes, AlgHom.commutes]
@@ -291,9 +344,10 @@ theorem main {K : Type u} [Field K] {D E O : Type u} [CommRing D] [CommRing E] [
               rw [mul_comm (ψ b), hab, mul_one]
           _ = φ a := by rw [← mul_assoc, hprod, one_mul]
       simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-        AlgEquiv.coe_ringEquiv, eX, LaurentPolynomial.invert_T,
+        AlgEquiv.coe_toRingEquiv, eX, LaurentPolynomial.invert_T,
         RingEquiv.refl_apply]
-      rw [hα₂inv, hα₁X]
+      change α₂ (LaurentPolynomial.invert (LaurentPolynomial.T 1)) = α₁ (LaurentPolynomial.T 1)
+      rw [LaurentPolynomial.invert_T, hα₂inv, hα₁X]
   exact @Algebra.finrank_eq_of_equiv_equiv (LaurentPolynomial K) O _ _ α₁.toAlgebra
     (LaurentPolynomial K) O _ _ α₂.toAlgebra (LaurentPolynomial.invert (R := K)).toRingEquiv
     (RingEquiv.refl O) hc

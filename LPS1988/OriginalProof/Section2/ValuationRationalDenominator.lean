@@ -269,7 +269,7 @@ theorem acoeff_of_mul_isPrim {r q g : L[X]} (hq : IsPrim A q) (hg : ACoeff A g)
     rw [← A.valuation_le_one_iff]
     by_cases hj : j ∈ r.support
     · exact (hkmax j hj).trans hle
-    · rw [notMem_support_iff.mp hj, map_zero]; exact zero_le'
+    · rw [notMem_support_iff.mp hj, map_zero]; exact zero_le
 
   have hr₀ : IsPrim A (Polynomial.C c⁻¹ * r) := by
     refine ⟨fun j => ?_, k, ?_⟩
@@ -278,7 +278,7 @@ theorem acoeff_of_mul_isPrim {r q g : L[X]} (hq : IsPrim A q) (hg : ACoeff A g)
       · calc (A.valuation c)⁻¹ * A.valuation (r.coeff j)
             ≤ (A.valuation c)⁻¹ * A.valuation c := by gcongr; exact hkmax j hj
           _ = 1 := inv_mul_cancel₀ (by rw [ne_eq, map_eq_zero]; exact hc0)
-      · rw [notMem_support_iff.mp hj, map_zero, mul_zero]; exact zero_le'
+      · rw [notMem_support_iff.mp hj, map_zero, mul_zero]; exact zero_le
     · rw [coeff_C_mul, ← hc, inv_mul_cancel₀ hc0, map_one]
   obtain ⟨d, hd⟩ := (IsPrim.mul A hr₀ hq).2
   have hd' : A.valuation (g.coeff d) = A.valuation c := by
@@ -302,7 +302,7 @@ theorem isPrim_one_sub_X_sub_C_mul {α : L} (hα : A.valuation α ≤ 1) {C₀ :
   by_cases hall : ∀ j, A.valuation (C₀.coeff j) < 1
   ·
     refine ⟨0, ?_⟩
-    rw [coeff_sub, coeff_one_zero, mul_coeff_zero, coeff_sub, coeff_X_zero, coeff_C_zero, zero_sub,
+    rw [coeff_sub, Polynomial.coeff_one_zero, mul_coeff_zero, coeff_sub, coeff_X_zero, coeff_C_zero, zero_sub,
       neg_mul, sub_neg_eq_add]
     rw [Valuation.map_add_eq_of_lt_left]
     · simp
@@ -454,7 +454,7 @@ theorem ZfSol.caseB
     C_leadingCoeff_mul_prod_multiset_X_sub_C IsAlgClosed.card_roots_eq_natDegree
   have hroots0 : ∀ ρ ∈ D.roots, ρ ≠ 0 := by
     intro ρ hρ h; have := hroots ρ hρ; rw [h, map_zero] at this
-    exact absurd this (not_lt.mpr zero_le')
+    exact absurd this (not_lt.mpr zero_le)
   set cs : Multiset L := D.roots.map fun ρ => ρ⁻¹ with hcs
   have hcs1 : ∀ c ∈ cs, A.valuation c < 1 := by
     intro c hc
@@ -554,13 +554,13 @@ theorem ZfSol.caseA
       intro h0
       have h1 := hmax i₁ (Finset.mem_univ _)
       rw [h0, map_zero] at h1
-      exact hi₁ ((map_eq_zero A.valuation).mp (le_antisymm h1 zero_le'))
+      exact hi₁ ((map_eq_zero A.valuation).mp (le_antisymm h1 zero_le))
     set μ : ι → L := fun i => e i / c with hμ
     have hμle : ∀ i, A.valuation (μ i) ≤ 1 := by
       intro i
       rw [hμ]
       simp only [map_div₀]
-      exact div_le_one_of_le₀ (hmax i (Finset.mem_univ _)) zero_le'
+      exact div_le_one_of_le₀ (hmax i (Finset.mem_univ _)) zero_le
     have hμ0 : μ i₀ = 1 := by rw [hμ]; exact div_self hc0
 
     set y' : F := algebraMap L F c⁻¹ * y with hy'
@@ -725,5 +725,4 @@ theorem sourceTheorem
 
 
 alias _root_.ValuationSubring.exists_eq_aeval_div_of_forall_valuationSubring_mem_of_eq_sum_mul := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_eq_aeval_div_of_forall_valuationSubring_mem_of_eq_sum_mul
 

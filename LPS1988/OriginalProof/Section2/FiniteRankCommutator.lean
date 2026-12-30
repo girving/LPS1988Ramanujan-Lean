@@ -11,6 +11,9 @@ module
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Tactic.TypeStar
 
 /-! # Trace calculus for finite-rank endomorphisms
 

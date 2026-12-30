@@ -177,7 +177,8 @@ private theorem firstColumnClass_eq_iff (A B : SpecialLinearGroup (Fin 2) R) :
     show (A⁻¹ * B).1 1 0 = 0
     rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.SL2_inv_expl A,
       (Matrix.two_mul_expl _ B.1).2.2.1]
-    simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
+    try simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
+    show -(A.1 1 0) * B.1 0 0 + A.1 0 0 * B.1 1 0 = 0
     rw [← h1', ← h2']; ring
   · intro hAB
     have hB : B = A * (A⁻¹ * B) := (mul_inv_cancel_left A B).symm

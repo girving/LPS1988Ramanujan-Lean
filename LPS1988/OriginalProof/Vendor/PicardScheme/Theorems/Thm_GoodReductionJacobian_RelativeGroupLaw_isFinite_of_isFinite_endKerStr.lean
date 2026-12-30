@@ -39,4 +39,3 @@ theorem GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr
     IsFinite β.1 := by p2m_exact_reverting @_root_.P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.solution
 
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr

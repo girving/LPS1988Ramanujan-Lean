@@ -110,7 +110,7 @@ theorem sum_ne_zero (hV : V.comap (algebraMap F F') = O) (hW : W.comap (algebraM
       have hjk : j + 1 ≤ k := (Finset.mem_Ico.mp hk).1
       rw [map_mul, map_pow]
       refine mul_lt_one_aux (le_one hV (hc k)) ?_
-      exact pow_lt_one₀ zero_le' hyV (by omega)
+      exact pow_lt_one₀ zero_le hyV (by omega)
     have hcj : V.valuation (algebraMap F F' (c j)) = 1 := (eq_one_iff hV _).mpr hj
     rw [Valuation.map_add_eq_of_lt_left V.valuation (lt_of_lt_of_eq hrest hcj.symm), hcj]
   have hHW : W.valuation (y ^ j * H) = 1 := by
@@ -170,7 +170,7 @@ theorem eq_of_le [Algebra.IsAlgebraic F F'] (hV : V.comap (algebraMap F F') = O)
             mul_le_mul' le_rfl (hmax k hk)
         _ = 1 := inv_mul_cancel₀ hv0
     · rw [Polynomial.notMem_support_iff.mp hk, map_zero, mul_zero]
-      exact zero_le'
+      exact zero_le
   have hck0 : O.valuation (c k0) = 1 := by
     simp only [hc, map_mul, map_inv₀]
     exact inv_mul_cancel₀ hv0
@@ -292,7 +292,7 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
     rcases lt_or_eq_of_le (((R j).valuation_le_one_iff x).mpr hxj) with hlt | heq
     · have h1 : (R j).valuation (x ^ m - x) < 1 := by
         apply Valuation.map_sub_lt
-        · rw [map_pow]; exact pow_lt_one₀ zero_le' hlt (by omega)
+        · rw [map_pow]; exact pow_lt_one₀ zero_le hlt (by omega)
         · exact hlt
       have : P = 1 + (x ^ m - x) := by rw [hP]; ring
       rw [this]
@@ -324,8 +324,8 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
     have hQv : (R j).valuation Q = 1 := by
       apply Valuation.map_one_add_of_lt
       apply Valuation.map_sub_lt
-      · rw [map_pow]; exact pow_lt_one₀ zero_le' hylt (by omega)
-      · rw [map_pow]; exact pow_lt_one₀ zero_le' hylt (by omega)
+      · rw [map_pow]; exact pow_lt_one₀ zero_le hylt (by omega)
+      · rw [map_pow]; exact pow_lt_one₀ zero_le hylt (by omega)
     have h1 : x ^ (n + 2) * x⁻¹ ^ (n + 2) = 1 := by
       rw [← mul_pow, mul_inv_cancel₀ hx0, one_pow]
     have h2 : x ^ (n + 2) * x⁻¹ ^ (n + 1) = x := by
@@ -342,9 +342,9 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
       rw [ht, mul_right_comm, h3]
     refine ⟨?_, ?_⟩
     · rw [ht, map_mul, map_inv₀, hQv, inv_one, mul_one, map_pow]
-      exact pow_lt_one₀ zero_le' hylt (by omega)
+      exact pow_lt_one₀ zero_le hylt (by omega)
     · rw [htx, map_mul, map_inv₀, hQv, inv_one, mul_one, map_pow]
-      exact pow_lt_one₀ zero_le' hylt (by omega)
+      exact pow_lt_one₀ zero_le hylt (by omega)
   refine ⟨P⁻¹, fun j => ?_, fun j => ?_, fun j hxj => ?_⟩
   · by_cases hxj : x ∈ R j
     · rw [← (R j).valuation_le_one_iff, map_inv₀, hA j hxj, inv_one]
@@ -424,7 +424,7 @@ def locAt (A : ValuationSubring K) (D : Set K) : ValuationSubring K where
       have : A.valuation (d * z ^ n) < 1 := by
         rw [map_mul, map_pow]
         calc A.valuation d * A.valuation z ^ n ≤ A.valuation d * 1 := by
-              gcongr; exact pow_le_one₀ zero_le' hz
+              gcongr; exact pow_le_one₀ zero_le hz
           _ < 1 := by rw [mul_one]; exact hd
       exact (lt_irrefl _) (lt_of_le_of_lt hn this)
     have hx1 := one_lt d x n hd hn
@@ -448,7 +448,7 @@ theorem le_locAt (A : ValuationSubring K) (D : Set K) : A ≤ locAt A D := by
   rw [map_mul, map_pow]
   calc A.valuation d * A.valuation x ^ n ≤ A.valuation d * 1 := by
         gcongr
-        exact pow_le_one₀ zero_le' ((A.valuation_le_one_iff x).mpr hx)
+        exact pow_le_one₀ zero_le ((A.valuation_le_one_iff x).mpr hx)
     _ < 1 := by rw [mul_one]; exact hd
 
 theorem inv_not_mem_locAt (A : ValuationSubring K) {D : Set K} {d : K} (hdD : d ∈ D)
@@ -481,7 +481,7 @@ theorem exists_le_and_one_le (P₀ P : ValuationSubring K) (hsup : P₀ ⊔ P = 
       _ = P₀.valuation d := by
           rw [map_mul, mul_comm, mul_assoc, mul_inv_cancel₀ hwn, mul_one]
   · rw [map_inv₀, map_pow]
-    have h1 : P.valuation w ^ n ≤ 1 := pow_le_one₀ zero_le' ((P.valuation_le_one_iff w).mpr hwP)
+    have h1 : P.valuation w ^ n ≤ 1 := pow_le_one₀ zero_le ((P.valuation_le_one_iff w).mpr hwP)
     have h0 : P.valuation w ^ n ≠ 0 := pow_ne_zero n ((Valuation.ne_zero_iff _).mpr hw0)
     exact (one_le_inv₀ (zero_lt_iff.mpr h0)).mpr h1
 
@@ -690,7 +690,7 @@ theorem exists_valuation_mul_eq_one_of_forall_sup_eq_top
     rw [← Q.valuation_le_one_iff, hfdef]
     dsimp only
     rw [map_div₀]
-    exact div_le_one_of_le₀ (hiM i (Finset.mem_univ _)) zero_le'
+    exact div_le_one_of_le₀ (hiM i (Finset.mem_univ _)) zero_le
   have hfM : f iM = 1 := div_self heM
   have hfle : ∀ i, Q.valuation (f i) ≤ 1 := fun i => (Q.valuation_le_one_iff _).mpr (hfQ i)
   have hfrel : ∑ i, f i • vec i = 0 := by
@@ -830,7 +830,7 @@ theorem exists_valuation_mul_eq_one_of_forall_sup_eq_top
           rw [ha''app]
           split_ifs with hs
           · rw [← Q.valuation_le_one_iff, map_div₀]
-            exact div_le_one_of_le₀ (hsM s (by simp [hs])) zero_le'
+            exact div_le_one_of_le₀ (hsM s (by simp [hs])) zero_le
           · exact zero_mem _
         have hX1 : P₀.valuation (∑ s, algebraMap F F' (a'' s) * ω' s) = 1 := by
           refine htrans P₀ hP₀ a'' ha''Q (fun s hs => by rw [ha''app, if_neg hs]) ⟨sM, ?_⟩
@@ -887,5 +887,4 @@ theorem sourceTheorem
     hind hcard P₀ hP₀ hindep g hg
 
 alias _root_.ValuationSubring.exists_valuation_mul_eq_one_of_forall_sup_eq_top := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_valuation_mul_eq_one_of_forall_sup_eq_top
 

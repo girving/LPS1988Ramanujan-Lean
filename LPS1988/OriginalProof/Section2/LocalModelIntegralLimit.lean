@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.InvariantLocalModel
 public import LPS1988.OriginalProof.Section2.SmoothedTranslateLimit
 public import LPS1988.OriginalProof.Section2.PeriodPrimitiveIdentities
@@ -172,7 +173,7 @@ theorem main {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] (hneg : (-1 : SL(2, ℤ
   have hlim : Tendsto (fun T : ℝ => 2 / Real.pi * ∫ z : ℂ, g (ofComplex z) * h T z * dV z) atTop
       (𝓝 (2 / Real.pi * ∑ s ∈ S, (m s : ℂ) / 2 * ∫ z : ℂ, g (ofComplex z) * F s z)) := by
     simp_rw [heq]
-    exact (tendsto_finset_sum _ fun s hs => ((hunf g s hs).2).const_mul _).const_mul _
+    exact (tendsto_finsetSum _ fun s hs => ((hunf g s hs).2).const_mul _).const_mul _
 
   have hpair : ∀ s ∈ S, ∫ z : ℂ, g (ofComplex z) * F s z = Real.pi * (Eg Γ g s - Eg Γ g b) := by
     intro s hs

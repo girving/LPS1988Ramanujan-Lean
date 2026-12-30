@@ -186,4 +186,3 @@ theorem solution
   AlgebraicGeometry.RelEffCartierDiv.SameDivisorScheme.main f r
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_sameDivisorScheme.solution

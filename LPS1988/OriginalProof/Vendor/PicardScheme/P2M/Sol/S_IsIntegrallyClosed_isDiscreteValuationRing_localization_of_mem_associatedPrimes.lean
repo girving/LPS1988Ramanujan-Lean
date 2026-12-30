@@ -5,9 +5,10 @@ Pinned source: P2M/Sol/S_IsIntegrallyClosed_isDiscreteValuationRing_localization
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -101,4 +102,3 @@ theorem solution
     IsDiscreteValuationRing (Localization.AtPrime P) :=
   Ws10Flat.isDiscreteValuationRing_localization_of_mem_associatedPrimes hx P hP
 
-#print axioms P2MW.S_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes.solution

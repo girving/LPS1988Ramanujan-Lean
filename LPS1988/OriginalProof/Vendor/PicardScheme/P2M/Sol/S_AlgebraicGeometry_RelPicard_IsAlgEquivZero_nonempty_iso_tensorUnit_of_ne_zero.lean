@@ -6,7 +6,6 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_RelPicard_IsAlgEquivZero_nonempty_iso
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
@@ -23,6 +22,8 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_ev_app_tensorUnit
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.CategoryTheory.EffectiveEpi.Comp
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -178,4 +179,3 @@ theorem solution
   exact ⟨AlgZeroTrivGlue.isoPullbackInvPullbackObj (pullback.fst x (𝟙 _)) L ≪≫ (Scheme.Modules.pullback _).mapIso e ≪≫
     Scheme.Modules.pullbackUnitIso _⟩
 
-#print axioms solution

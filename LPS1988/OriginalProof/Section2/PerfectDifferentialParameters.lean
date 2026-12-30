@@ -88,4 +88,3 @@ theorem parameter_coefficient_orders_eq (P : Place K F)
 
 end LPS1988.OriginalProof.Section2.AlgebraicCurve.PerfectDifferentialParameters
 
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.PerfectDifferentialParameters.ordDifferential_D_of_ord_one

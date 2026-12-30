@@ -1,6 +1,7 @@
 /- Original Riemann--Roch propositions on the identical native field, divisor and genus. -/
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import LPS1988.OriginalProof.Section2.FunctionFieldCanonicalDegree
 @[expose] public section
 
 set_option autoImplicit false

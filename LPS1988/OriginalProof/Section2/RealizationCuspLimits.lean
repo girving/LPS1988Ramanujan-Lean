@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.QExpansionCuspLimits
 
 @[expose] public section
@@ -232,7 +233,7 @@ theorem qExpansion_slash_ne_zero
 theorem qParam_one_eq_pow (N : ℕ) [NeZero N] (z : ℂ) :
     Periodic.qParam 1 z = Periodic.qParam N z ^ (N : ℕ) := by
   unfold Periodic.qParam
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   push_cast
@@ -272,7 +273,7 @@ theorem qExpansion_natCast_coeff {F : ℍ → ℂ} (N : ℕ) [NeZero N]
   have hA : AnalyticAt ℂ (cuspFunction (N : ℝ) F) 0 :=
     analyticAt_cuspFunction_zero hN pN dF bF
   letI : FunLike (ℍ → ℂ) ℍ ℂ := ⟨id, fun _ _ hfg => hfg⟩
-  exact (qExpansion_coeff_unique F hN hA key n).symm
+  exact (qExpansion_coeff_unique hN hA key n).symm
 
 end S3CuspLimit
 

@@ -14,6 +14,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCu
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 set_option maxHeartbeats 1200000

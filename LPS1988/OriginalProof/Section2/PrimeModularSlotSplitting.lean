@@ -615,8 +615,6 @@ open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.PrimeModularSlotS
 theorem sourceTheorem {K : Type*} [Field K] (p : ℕ) [hp : Fact (Nat.Prime p)] (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) p) (data : ModularPolynomialData p) (e : ℕ) [NeZero e] (u : Kˣ) : data.Φ.map (Polynomial.eval₂RingHom (Int.castRingHom (LaurentSeries K)) (qExpand K (p * e) (qTwist (u ^ p) (jqModC K)))) = (Polynomial.X - Polynomial.C (qExpand K (p * (p * e)) (qTwist (u ^ (p * p)) (jqModC K)))) * ∏ b ∈ Finset.range p, (Polynomial.X - Polynomial.C (qExpand K e (qTwist (u * ζ ^ b) (jqModC K)))) :=
   ModularCurve.PhiGen.splits_prime_at_slot_of_isPrimitiveRoot p ζ hζ data e u
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.splits_prime_at_slot_of_isPrimitiveRoot := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.splits_prime_at_slot_of_isPrimitiveRoot
 

@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_LinearMap_exists_ker_linearEquiv_and_quotient_linear
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_LinearMap_exists_ker_linearEquiv_and_quotient_linearEquiv_of_surjective_of_forall_exact
 
@@ -34,4 +33,3 @@ theorem LinearMap.exists_ker_linearEquiv_and_quotient_linearEquiv_of_surjective_
       ∀ (x : LinearMap.ker (dC (n + 1))) (y : LinearMap.ker (dD (n + 1))), (y : D (n + 1)) = f (n + 1) x →
         e (Submodule.Quotient.mk x) = Submodule.Quotient.mk y := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_exists_ker_linearEquiv_and_quotient_linearEquiv_of_surjective_of_forall_exact.solution
 
-#print axioms LinearMap.exists_ker_linearEquiv_and_quotient_linearEquiv_of_surjective_of_forall_exact

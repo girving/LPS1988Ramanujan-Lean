@@ -152,12 +152,8 @@ lemma lpsEffectiveFundamentalDomain :
     exact ⟨(MulAction.toPermHom SL(2,ℤ) ℍ).rangeRestrict h,hh⟩
   · intro g hg
     have ha : g • ModularGroup.fd =ᵐ[volume] g • ModularGroup.fdo := by
-      have := (lpsEffectiveMeasurePreserving g⁻¹).quasiMeasurePreserving.ae_eq lpsFdAeFdo
-      change (fun x => x ∈ g • ModularGroup.fd) =ᵐ[volume] (fun x => x ∈ g • ModularGroup.fdo)
-      filter_upwards [this] with x hx
-      simp only [mem_smul_set_iff_inv_smul_mem]
-      change ModularGroup.fd (g⁻¹ • x) = ModularGroup.fdo (g⁻¹ • x)
-      exact hx
+      have := (lpsEffectiveMeasurePreserving g⁻¹).quasiMeasurePreserving.preimage_ae_eq lpsFdAeFdo
+      simpa only [Set.preimage_smul, inv_inv] using this
     exact (lpsEffectiveDisjoint g hg).aedisjoint.congr ha lpsFdAeFdo
   · intro g
     exact (lpsEffectiveMeasurePreserving g).quasiMeasurePreserving

@@ -5,8 +5,65 @@ Pinned source: P2M/Sol/S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
-public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Algebra.Module.SpanRankOperations
+public import Mathlib.Algebra.Order.Floor.Extended
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Algebra.Order.Interval.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.Normed.Unbundled.GelfandRadiusNorm
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+public import Mathlib.Data.NNRat.Floor
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Euclidean.Volume.Basic
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.NumberTheory.LucasLehmer
+public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.KrullDimension.Regular
+public import Mathlib.RingTheory.Radical.NatInt
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.Topology.Sheaves.Init
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -173,7 +230,7 @@ theorem exists_parameter_notMem_minimalPrimes
         (IsLocalRing.maximalIdeal_le_jacobson _))
       rwa [Ideal.smul_eq_mul, ← pow_two]
     ·
-      have hp_prime : I.IsPrime := Ideal.minimalPrimes_isPrime hI
+      have hp_prime : I.IsPrime := Ideal.IsMinimalPrime.isPrime hI
       have heq : I = maximalIdeal R :=
         (IsLocalRing.le_maximalIdeal hp_prime.ne_top).antisymm hle
       rw [heq] at hI
@@ -188,7 +245,7 @@ theorem exists_parameter_notMem_minimalPrimes
     rw [Set.Finite.mem_toFinset, Set.mem_insert_iff] at hIs
     rcases hIs with rfl | hI
     · exact absurd rfl hI₁
-    · exact Ideal.minimalPrimes_isPrime hI
+    · exact Ideal.IsMinimalPrime.isPrime hI
 
   rw [hfin.coe_toFinset] at havoid
   obtain ⟨x, hxm, hxout⟩ := Set.not_subset.mp havoid
@@ -364,7 +421,7 @@ theorem isDomain_of_isRegularLocalRing_aux :
     haveI := hprime
     obtain ⟨p, hp_min, hp_le⟩ :=
       Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal R)) (J := Ideal.span {x}) bot_le
-    have hp_prime : p.IsPrime := Ideal.minimalPrimes_isPrime hp_min
+    have hp_prime : p.IsPrime := Ideal.IsMinimalPrime.isPrime hp_min
     have hxp : x ∉ p := hx_min p hp_min
 
     have hple : p ≤ (maximalIdeal R) • p := by
@@ -405,4 +462,3 @@ theorem solution
       (maximalIdeal (R ⧸ Ideal.span {x})).spanFinrank + 1 = (maximalIdeal R).spanFinrank :=
   W2RLR.No4PatchingCore.isRegularLocalRing_quotient_span_singleton_of_forall_notMem_minimalPrimes R hx hx2 hxmin
 
-#print axioms P2MW.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem.solution

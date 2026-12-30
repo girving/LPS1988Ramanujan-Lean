@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
+public import Mathlib.Tactic.Monotonicity.Lemmas
 
 
 @[expose] public section

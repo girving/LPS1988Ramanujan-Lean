@@ -462,8 +462,6 @@ theorem sourceTheorem {K : Type*} [Field K] {ℓ : ℕ} [Fact ℓ.Prime]
     jqNModC K p ∉ IntermediateField.adjoin K ({jqModC K} : Set (LaurentSeries K)) :=
   ModularCurve.StarBank.starBank hpℓ
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.StarBank.starBank := sourceTheorem
-#print axioms _root_.ModularCurve.StarBank.starBank
 

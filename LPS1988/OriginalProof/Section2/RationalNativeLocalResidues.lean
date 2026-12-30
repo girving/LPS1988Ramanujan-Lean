@@ -7,6 +7,7 @@ public import LPS1988.OriginalProof.Section2.NativeParameterResidues
 public import LPS1988.OriginalProof.Section2.RationalParameterOrders
 public import LPS1988.OriginalProof.Section2.PerfectDifferentialSupport
 public import LPS1988.OriginalProof.Section2.NativeResidueFunctional
+public import LPS1988.OriginalProof.Section2.PlaceDifferentialCalculus
 
 /-! # Actual rational differential residues in arbitrary characteristic
 

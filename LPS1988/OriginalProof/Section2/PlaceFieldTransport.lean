@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LPS1988.OriginalProof.Section2.PlaceRestriction
+public import Mathlib.FieldTheory.IntermediateField.Basic
 
 /-!
 # Transport of places between equal intermediate fields

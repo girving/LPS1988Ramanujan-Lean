@@ -257,7 +257,7 @@ theorem exists_normalize (P : L₁[X]) (hP : P ≠ 0) :
     by_cases hj : j < P.natDegree + 1
     · exact hmax j (Finset.mem_range.mpr hj)
     · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), map_zero, map_zero]
-      exact zero_le'
+      exact zero_le
   set c := P.coeff d with hc
   have hc0 : c ≠ 0 := by
     intro h0

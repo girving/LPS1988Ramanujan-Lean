@@ -3,7 +3,6 @@ Copyright 2026 Anthropic, PBC. Apache-2.0, see LICENSE and retained NOTICE.
 From the pinned FLT source at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 

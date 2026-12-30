@@ -137,6 +137,7 @@ theorem coeff_cayleyGeneratorSum_pow
   rw [Finsupp.finsetSum_apply]
   simp only [MonoidAlgebra.coeff_single, Finsupp.single_apply]
   rw [Finset.sum_boole]
+  simp only [eq_comm]
 
 section LPS
 

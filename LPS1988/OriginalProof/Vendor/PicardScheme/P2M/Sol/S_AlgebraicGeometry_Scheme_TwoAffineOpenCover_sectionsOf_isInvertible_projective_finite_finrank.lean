@@ -76,4 +76,3 @@ theorem solution
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_sectionsOf_isInvertible_projective_finite_finrank.solution

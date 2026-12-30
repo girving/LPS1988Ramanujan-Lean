@@ -15,6 +15,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCech_Twist_d_sq
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Polynomial.Basic
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -153,7 +154,6 @@ theorem GradedModule.coeff_Xprod (e : Fin (n + 1) → ℕ) (s : Fin (n + 1) →�
     rw [MvPolynomial.monomial_sum_one]
     exact Finset.prod_congr rfl fun j _ => MvPolynomial.X_pow_eq_monomial,
     MvPolynomial.coeff_monomial]
-  simp only [eq_comm]
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
@@ -266,7 +266,7 @@ theorem GradedModule.twistToGradSec_injective (I : Finset (Fin (n + 1))) :
       refine hne (Subtype.ext (Subtype.ext (funext fun j => ?_)))
       have hj := Finsupp.ext_iff.mp heq j
       simp only [Finsupp.finsetSum_apply, Finsupp.single_apply, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true] at hj
+        Finset.mem_univ, if_true, eq_comm, Finset.sum_ite_eq, Finset.sum_ite_eq'] at hj
       have hnn := ha₀b_nn b hb j; have hnn₀ := ha₀b_nn b₀ hb₀ j
       show b.1 j = b₀.1 j
       omega
@@ -446,4 +446,3 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) (d₀ : ℤ) (i : ℕ) :
 end
 
 
-#print axioms P2MW.S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD.solution

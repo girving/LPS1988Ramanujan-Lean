@@ -245,4 +245,3 @@ theorem solution
   AlgebraicGeometry.RelEffCartierDiv.ChartAffine.main f r
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_isUniversal_of_isAffine.solution

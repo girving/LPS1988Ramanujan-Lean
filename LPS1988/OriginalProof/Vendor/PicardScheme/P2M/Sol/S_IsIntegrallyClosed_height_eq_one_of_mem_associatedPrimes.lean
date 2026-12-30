@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrime
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -24,4 +23,3 @@ theorem solution
   Ideal.height_eq_one_of_isDiscreteValuationRing_localization_atPrime P
     (IsIntegrallyClosed.isDiscreteValuationRing_localization_of_mem_associatedPrimes hx P hP)
 
-#print axioms P2MW.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes.solution

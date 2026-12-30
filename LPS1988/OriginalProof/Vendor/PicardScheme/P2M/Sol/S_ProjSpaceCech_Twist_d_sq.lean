@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -128,4 +130,3 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (i : ℕ) :
 end
 
 
-#print axioms P2MW.S_ProjSpaceCech_Twist_d_sq.solution

@@ -61,8 +61,6 @@ open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.PrimeModularFunct
 theorem sourceTheorem (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] : Module.finrank (IntermediateField.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) (IntermediateField.adjoin (IntermediateField.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) ({jqN ℓ} : Set (LaurentSeries ℚ))) = ℓ + 1 :=
   ModularCurve.finrank_adjoin_jqN_eq_of_prime ℓ
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.finrank_adjoin_jqN_eq_of_prime := sourceTheorem
-#print axioms _root_.ModularCurve.finrank_adjoin_jqN_eq_of_prime
 

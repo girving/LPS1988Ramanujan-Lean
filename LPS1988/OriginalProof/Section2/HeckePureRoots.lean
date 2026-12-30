@@ -5,6 +5,7 @@ Authors: Xizhi Liu
 -/
 module
 
+import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import LPS1988.OriginalProof.Section2.HeckeFrobenius
 public import LPS1988.OriginalProof.Section2.HeckePolynomialTransfer
 public import LPS1988.OriginalProof.Section2.HeckePurePolynomial

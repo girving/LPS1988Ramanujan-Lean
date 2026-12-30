@@ -29,4 +29,3 @@ theorem IsIrreducible.topologicalKrullDim_add_one_le_of_isClosed_of_ne
     topologicalKrullDim Y + 1 ≤ topologicalKrullDim Z := by p2m_exact_reverting @_root_.P2MW.S_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne.solution
 
 
-#print axioms IsIrreducible.topologicalKrullDim_add_one_le_of_isClosed_of_ne

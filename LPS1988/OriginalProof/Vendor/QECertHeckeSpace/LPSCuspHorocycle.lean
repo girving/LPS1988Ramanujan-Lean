@@ -81,10 +81,10 @@ lemma lpsWeightTwoCuspHorocycle_coeff_norm_summable (N : ℕ)
 /-- The actual q-parameter splits into the exact damping factor and period-one Fourier character. -/
 lemma lpsHorocyclePoint_qParam (y : ℝ) (hy : 0<y) (x : ℝ) :
     Function.Periodic.qParam 1 (lpsHorocyclePoint y hy x:ℂ)=
-      (Real.exp (-2*Real.pi*y):ℂ)*fourier (1:ℤ) (x:AddCircle (1:ℝ)) := by
+      (Real.exp (-2*Real.pi*y):ℂ)*AddCircle.fourier (1:ℤ) (x:AddCircle (1:ℝ)) := by
   have hz : (lpsHorocyclePoint y hy x:ℂ)=(x:ℂ)+Complex.I*(y:ℂ) := by
     apply Complex.ext <;> simp [lpsHorocyclePoint]
-  rw [Function.Periodic.qParam,hz,fourier_coe_apply]
+  rw [Function.Periodic.qParam,hz,AddCircle.fourier_coe_apply]
   norm_num only [Complex.ofReal_one,Int.cast_one,mul_one,div_one]
   rw [mul_add,Complex.exp_add]
   have hi : 2*(Real.pi:ℂ)*Complex.I*(Complex.I*(y:ℂ))=
@@ -96,8 +96,8 @@ lemma lpsHorocyclePoint_qParam (y : ℝ) (hy : 0<y) (x : ℝ) :
 
 /-- Natural powers of the first period-one Fourier character are the corresponding actual frequencies. -/
 lemma lpsFourier_one_pow (n : ℕ) (x : ℝ) :
-    (fourier (1:ℤ) (x:AddCircle (1:ℝ)))^n=fourier (n:ℤ) (x:AddCircle (1:ℝ)) := by
-  rw [fourier_coe_apply,fourier_coe_apply,←Complex.exp_nat_mul]
+    (AddCircle.fourier (1:ℤ) (x:AddCircle (1:ℝ)))^n=AddCircle.fourier (n:ℤ) (x:AddCircle (1:ℝ)) := by
+  rw [AddCircle.fourier_coe_apply,AddCircle.fourier_coe_apply,←Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -107,7 +107,7 @@ noncomputable def lpsCuspHorocycleTerm (N : ℕ)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2)
     (y : ℝ) (n : ℕ) (x : AddCircle (1:ℝ)) : ℂ :=
   PowerSeries.coeff n (UpperHalfPlane.qExpansion 1 f)*
-    ((Real.exp (-2*Real.pi*y):ℂ)^n)*fourier (n:ℤ) x
+    ((Real.exp (-2*Real.pi*y):ℂ)^n)*AddCircle.fourier (n:ℤ) x
 
 /-- The sum of the actual exponentially weighted Fourier terms on the period-one circle. -/
 noncomputable def lpsCuspHorocycleCircle (N : ℕ)
@@ -121,7 +121,7 @@ lemma lpsCuspHorocycleTerm_norm (N : ℕ)
     ‖lpsCuspHorocycleTerm N f y n x‖=
       ‖PowerSeries.coeff n (UpperHalfPlane.qExpansion 1 f)‖*(Real.exp (-2*Real.pi*y))^n := by
   unfold lpsCuspHorocycleTerm
-  rw [norm_mul,norm_mul,norm_pow,fourier_apply,Circle.norm_coe,mul_one,
+  rw [norm_mul,norm_mul,norm_pow,AddCircle.fourier_apply,Circle.norm_coe,mul_one,
     Complex.norm_real,Real.norm_eq_abs,Real.abs_exp]
 
 /-- The norm-summable actual coefficient expansion defines a continuous circle function. -/
@@ -131,7 +131,7 @@ lemma lpsCuspHorocycleCircle_continuous (N : ℕ)
   apply continuous_tsum (fun n => ?_) (lpsWeightTwoCuspHorocycle_coeff_norm_summable N f y hy)
     (fun n x => (lpsCuspHorocycleTerm_norm N f y n x).le)
   unfold lpsCuspHorocycleTerm
-  exact continuous_const.mul (map_continuous (fourier (n:ℤ)))
+  exact continuous_const.mul (map_continuous (AddCircle.fourier (n:ℤ)))
 
 /-- The actual circle expansion agrees with the original cusp form on the whole horizontal line. -/
 lemma lpsCuspHorocycleCircle_coe (N : ℕ)
@@ -161,11 +161,11 @@ lemma lpsCuspHorocycleCircle_summable (N : ℕ)
 lemma lpsCuspHorocycleTerm_fourierCoeff (N : ℕ)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2)
     (y : ℝ) (n : ℕ) (k : ℤ) :
-    fourierCoeff (lpsCuspHorocycleTerm N f y n) k=
+    AddCircle.fourierCoeff (lpsCuspHorocycleTerm N f y n) k=
       if (n:ℤ)=k then PowerSeries.coeff n (UpperHalfPlane.qExpansion 1 f)*
         ((Real.exp (-2*Real.pi*y):ℂ)^n) else 0 := by
   unfold lpsCuspHorocycleTerm
-  rw [fourierCoeff.const_mul,fourierCoeff_fourier]
+  rw [AddCircle.fourierCoeff_const_mul,AddCircle.fourierCoeff_fourier]
   by_cases h : (n:ℤ)=k
   · subst k
     simp
@@ -176,17 +176,17 @@ lemma lpsCuspHorocycleTerm_fourierCoeff (N : ℕ)
 lemma lpsCuspHorocycleCircle_fourierCoeff_hasSum (N : ℕ)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2)
     (y : ℝ) (hy : 0<y) (k : ℤ) :
-    HasSum (fun n : ℕ => fourierCoeff (lpsCuspHorocycleTerm N f y n) k)
-      (fourierCoeff (lpsCuspHorocycleCircle N f y) k) := by
-  let F (n : ℕ) (x : AddCircle (1:ℝ)) : ℂ := fourier (-k) x*lpsCuspHorocycleTerm N f y n x
+    HasSum (fun n : ℕ => AddCircle.fourierCoeff (lpsCuspHorocycleTerm N f y n) k)
+      (AddCircle.fourierCoeff (lpsCuspHorocycleCircle N f y) k) := by
+  let F (n : ℕ) (x : AddCircle (1:ℝ)) : ℂ := AddCircle.fourier (-k) x*lpsCuspHorocycleTerm N f y n x
   have hnorm (n : ℕ) (x : AddCircle (1:ℝ)) : ‖F n x‖=
       ‖PowerSeries.coeff n (UpperHalfPlane.qExpansion 1 f)‖*(Real.exp (-2*Real.pi*y))^n := by
     dsimp only [F]
-    rw [norm_mul,fourier_apply,Circle.norm_coe,one_mul,lpsCuspHorocycleTerm_norm]
+    rw [norm_mul,AddCircle.fourier_apply,Circle.norm_coe,one_mul,lpsCuspHorocycleTerm_norm]
   have hcont (n : ℕ) : Continuous (F n) := by
     unfold F lpsCuspHorocycleTerm
-    exact (map_continuous (fourier (-k))).mul
-      (continuous_const.mul (map_continuous (fourier (n:ℤ))))
+    exact (map_continuous (AddCircle.fourier (-k))).mul
+      (continuous_const.mul (map_continuous (AddCircle.fourier (n:ℤ))))
   have hi (n : ℕ) : Integrable (F n) (@AddCircle.haarAddCircle 1 ⟨by norm_num⟩) :=
     (hcont n).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hsum : Summable (fun n : ℕ => ∫ x : AddCircle (1:ℝ),‖F n x‖ ∂AddCircle.haarAddCircle) := by
@@ -195,20 +195,20 @@ lemma lpsCuspHorocycleCircle_fourierCoeff_hasSum (N : ℕ)
       lpsWeightTwoCuspHorocycle_coeff_norm_summable N f y hy
   have h := hasSum_integral_of_summable_integral_norm hi hsum
   have he (x : AddCircle (1:ℝ)) : (∑' n : ℕ,F n x)=
-      fourier (-k) x*lpsCuspHorocycleCircle N f y x := by
+      AddCircle.fourier (-k) x*lpsCuspHorocycleCircle N f y x := by
     exact tsum_mul_left
-  simp only [fourierCoeff,smul_eq_mul] at ⊢
+  simp only [AddCircle.fourierCoeff,smul_eq_mul] at ⊢
   simpa only [F,he] using h
 
 /-- Every nonnegative frequency has exactly the original q-coefficient times its damping factor. -/
 lemma lpsCuspHorocycleCircle_fourierCoeff_nat (N : ℕ)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2)
     (y : ℝ) (hy : 0<y) (n : ℕ) :
-    fourierCoeff (lpsCuspHorocycleCircle N f y) (n:ℤ)=
+    AddCircle.fourierCoeff (lpsCuspHorocycleCircle N f y) (n:ℤ)=
       PowerSeries.coeff n (UpperHalfPlane.qExpansion 1 f)*
         ((Real.exp (-2*Real.pi*y):ℂ)^n) := by
   have h := lpsCuspHorocycleCircle_fourierCoeff_hasSum N f y hy (n:ℤ)
-  have he : (fun m : ℕ => fourierCoeff (lpsCuspHorocycleTerm N f y m) (n:ℤ))=
+  have he : (fun m : ℕ => AddCircle.fourierCoeff (lpsCuspHorocycleTerm N f y m) (n:ℤ))=
       (fun m : ℕ => if m=n then PowerSeries.coeff n (UpperHalfPlane.qExpansion 1 f)*
         ((Real.exp (-2*Real.pi*y):ℂ)^n) else 0) := by
     funext m
@@ -225,7 +225,7 @@ lemma lpsCuspHorocycleCircle_fourierCoeff_nat (N : ℕ)
 lemma lpsCuspHorocycleCircle_fourierCoeff_neg (N : ℕ)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2)
     (y : ℝ) (hy : 0<y) (k : ℤ) (hk : k<0) :
-    fourierCoeff (lpsCuspHorocycleCircle N f y) k=0 := by
+    AddCircle.fourierCoeff (lpsCuspHorocycleCircle N f y) k=0 := by
   have h := lpsCuspHorocycleCircle_fourierCoeff_hasSum N f y hy k
   have hn (n:ℕ) : (n:ℤ)≠k := by omega
   simp_rw [lpsCuspHorocycleTerm_fourierCoeff,if_neg (hn _)] at h
@@ -243,11 +243,11 @@ lemma lpsCuspHorocycleCircle_memLp (N : ℕ)
 lemma lpsCuspHorocycleCircle_parseval_int (N : ℕ)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2)
     (y : ℝ) (hy : 0<y) :
-    HasSum (fun k : ℤ => ‖fourierCoeff (lpsCuspHorocycleCircle N f y) k‖^2)
+    HasSum (fun k : ℤ => ‖AddCircle.fourierCoeff (lpsCuspHorocycleCircle N f y) k‖^2)
       (∫ x : AddCircle (1:ℝ), ‖lpsCuspHorocycleCircle N f y x‖^2 ∂AddCircle.haarAddCircle) := by
   have hm := lpsCuspHorocycleCircle_memLp N f y hy
-  have h := hasSum_sq_fourierCoeff hm.toLp
-  have he := fourierCoeff_congr_ae hm.coeFn_toLp
+  have h := AddCircle.hasSum_sq_fourierCoeff hm.toLp
+  have he := AddCircle.fourierCoeff_congr_ae hm.coeFn_toLp
   simp_rw [he] at h
   convert h using 1
   apply integral_congr_ae
@@ -262,7 +262,7 @@ lemma lpsCuspHorocycleCircle_parseval_nat (N : ℕ)
       (Real.exp (-2*Real.pi*y))^(2*n))
       (∫ x : AddCircle (1:ℝ), ‖lpsCuspHorocycleCircle N f y x‖^2 ∂AddCircle.haarAddCircle) := by
   have hneg (k : ℤ) (hk : k∉Set.range (fun n : ℕ => (n:ℤ))) :
-      ‖fourierCoeff (lpsCuspHorocycleCircle N f y) k‖^2=0 := by
+      ‖AddCircle.fourierCoeff (lpsCuspHorocycleCircle N f y) k‖^2=0 := by
     have hk' : k<0 := by
       by_contra hc
       apply hk
@@ -272,7 +272,7 @@ lemma lpsCuspHorocycleCircle_parseval_nat (N : ℕ)
     (lpsCuspHorocycleCircle_parseval_int N f y hy)
   apply h.congr_fun
   intro n
-  change _=‖fourierCoeff (lpsCuspHorocycleCircle N f y) (n:ℤ)‖^2
+  change _=‖AddCircle.fourierCoeff (lpsCuspHorocycleCircle N f y) (n:ℤ)‖^2
   rw [lpsCuspHorocycleCircle_fourierCoeff_nat N f y hy,norm_mul,norm_pow,
     Complex.norm_real,Real.norm_eq_abs,Real.abs_exp,mul_pow,←pow_mul]
   congr 1

@@ -3,13 +3,11 @@ Copyright 2026 Anthropic, PBC. See retained upstream notices.
 Adapted from P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_coeff_eq_endDegree_mul_coeff_of_forall_eulerChar_tensorPow_eq.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a. Apache-2.0, see LICENSE.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_JacJ1Iface
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
@@ -381,4 +379,3 @@ theorem coeff_eq_endDegree_mul_coeff_of_curvePicard
 
 end LPS1988.OriginalProof.Vendor.PicardScheme.EndDegreeCoefficient
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.EndDegreeCoefficient.coeff_eq_endDegree_mul_coeff_of_curvePicard

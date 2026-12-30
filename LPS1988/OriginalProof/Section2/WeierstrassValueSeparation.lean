@@ -8,6 +8,9 @@ of poles, without assuming elliptic curve uniformization.
 -/
 module
 
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Normed.Module.Connected
 public import LPS1988.OriginalProof.Section2.WeierstrassLatticeInvariants
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 
@@ -32,7 +35,7 @@ lemma kw_countable_lattice : (L.lattice : Set ℂ).Countable := by
 lemma kw_isPreconnected_compl_lattice : IsPreconnected (L.lattice : Set ℂ)ᶜ := by
   have hrank : 1 < Module.rank ℝ ℂ := by simp [Complex.rank_real_complex]
   have hpath : IsPathConnected (L.lattice : Set ℂ)ᶜ :=
-    (kw_countable_lattice L).isPathConnected_compl_of_one_lt_rank hrank
+    Set.Countable.isPathConnected_compl_of_one_lt_rank hrank (kw_countable_lattice L)
   exact IsConnected.isPreconnected (IsPathConnected.isConnected hpath)
 
 
@@ -111,10 +114,10 @@ lemma kw_two_mul_deriv_derivWeierstrassP_mul {z : ℂ} (hz : z ∉ L.lattice) :
 
   have hdP : HasDerivAt ℘[L] (℘'[L] z) z := L.deriv_weierstrassP ▸ hP.hasDerivAt
   have hL : HasDerivAt (fun u => ℘'[L] u ^ 2) (2 * ℘'[L] z * deriv ℘'[L] z) z :=
-    (hP'.hasDerivAt.pow 2).congr_deriv (by ring)
+    (HasDerivAt.fun_pow hP'.hasDerivAt 2).congr_deriv (by ring)
   have hR' : HasDerivAt (fun u => 4 * ℘[L] u ^ 3 - L.g₂ * ℘[L] u - L.g₃)
       (4 * (3 * ℘[L] z ^ 2 * ℘'[L] z) - L.g₂ * ℘'[L] z - 0) z :=
-    (((hdP.pow 3).const_mul 4).sub (hdP.const_mul L.g₂)).sub (hasDerivAt_const z _)
+    (((HasDerivAt.fun_pow hdP 3).const_mul 4).sub (hdP.const_mul L.g₂)).sub (hasDerivAt_const z _)
   have hR : HasDerivAt (fun u => 4 * ℘[L] u ^ 3 - L.g₂ * ℘[L] u - L.g₃)
       ((12 * ℘[L] z ^ 2 - L.g₂) * ℘'[L] z) z := hR'.congr_deriv (by ring)
   rw [hL.deriv, hR.deriv] at hD
@@ -240,7 +243,7 @@ lemma sub_mem_lattice_of_value_deriv_eq {a b : ℂ}
         (fun z : ℂ => z + b) ⁻¹' (L.lattice : Set ℂ)).Countable :=
       (kw_countable_lattice L |>.preimage (add_left_injective a)).union
         (kw_countable_lattice L |>.preimage (add_left_injective b))
-    have := hcount.isConnected_compl_of_one_lt_rank (by simp : 1 < Module.rank ℝ ℂ)
+    have := Set.Countable.isConnected_compl_of_one_lt_rank (by simp : 1 < Module.rank ℝ ℂ) hcount
     convert this.isPreconnected using 1
     ext z
     simp [U]

@@ -71,4 +71,3 @@ theorem kernel_counts_of_presentation
 
 end LPS1988.OriginalProof.PicardFrobenius
 end
-#print axioms LPS1988.OriginalProof.PicardFrobenius.kernel_counts_of_presentation

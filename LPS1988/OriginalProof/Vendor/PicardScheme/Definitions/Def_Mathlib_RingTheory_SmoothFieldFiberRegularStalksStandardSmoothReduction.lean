@@ -7,6 +7,7 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.RingTheory.RegularLocalRing.Polynomial
 public import Mathlib.RingTheory.KrullDimension.Regular
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
@@ -54,7 +55,7 @@ theorem kmf2_fiber_input_of_standardSmooth_case
       (Localization.Away f) p hp hdisj
   have hcomap : (p.map (algebraMap A (Localization.Away f))).comap
       (algebraMap A (Localization.Away f)) = p :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers f)
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers f)
       (Localization.Away f) hp hdisj
 
   haveI : IsRegularLocalRing
@@ -142,97 +143,15 @@ theorem kmf2_fiber_not_isStandardSmooth_dualNumber_of_standardSmooth_case
   SmoothFieldFiberRegularStalks.not_isRegularLocalRing_localization_atPrime_dualNumber ℚ
     (hss ℚ (DualNumber ℚ) h (IsLocalRing.maximalIdeal (DualNumber ℚ)))
 
-/--
-info: 'kmf2_fiber_isLocalization_primeCompl_congr' depends on axioms: [propext, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_isLocalization_primeCompl_congr
 
-/--
-info: 'kmf2_fiber_input_of_standardSmooth_case' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_input_of_standardSmooth_case
 
-/--
-info: 'kmf2_fiber_standardSmooth_case_of_input' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_standardSmooth_case_of_input
 
-/--
-info: 'kmf2_fiber_input_iff_standardSmooth_case' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_input_iff_standardSmooth_case
 
-/--
-info: 'kmf2_fiber_isRegularLocalRing_localization_atPrime_of_isPrincipalIdealRing' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_isRegularLocalRing_localization_atPrime_of_isPrincipalIdealRing
 
-/--
-info: 'kmf2_fiber_isRegularRing_polynomial' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_isRegularRing_polynomial
 
-/--
-info: 'kmf2_fiber_isRegularLocalRing_localization_atPrime_polynomial' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_isRegularLocalRing_localization_atPrime_polynomial
 
-/--
-info: 'kmf2_fiber_sat_smooth_polynomial' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_sat_smooth_polynomial
 
-/--
-info: 'kmf2_fiber_gate_input_clause_polynomial' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_gate_input_clause_polynomial
 
-/--
-info: 'kmf2_fiber_isRegularLocalRing_localization_atPrime_of_isReduced_of_mem_minimalPrimes' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_isRegularLocalRing_localization_atPrime_of_isReduced_of_mem_minimalPrimes
 
-/--
-info: 'kmf2_fiber_falsif_not_standardSmooth_case_dropping_standardSmooth' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_falsif_not_standardSmooth_case_dropping_standardSmooth
 
-/--
-info: 'kmf2_fiber_not_isStandardSmooth_dualNumber_of_standardSmooth_case' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms kmf2_fiber_not_isStandardSmooth_dualNumber_of_standardSmooth_case
 

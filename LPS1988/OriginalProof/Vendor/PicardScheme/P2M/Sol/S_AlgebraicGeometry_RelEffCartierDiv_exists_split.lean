@@ -293,4 +293,3 @@ theorem solution
   AlgebraicGeometry.RelEffCartierDiv.SplitProof.exists_split r D
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_split.solution

@@ -1917,11 +1917,8 @@ theorem sourceTheorem {K : Type*} [Field K]
             qExpand K (a * a) (qTwist (ζ ^ (b * a)) (jqModC K)))) :=
   ModularCurve.minpoly_jqNModC_map_eq_prod_slots M ζ hζ hall
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.minpoly_jqNModC_map_eq_prod_slots := sourceTheorem
-#print axioms _root_.ModularCurve.minpoly_jqNModC_map_eq_prod_slots
 
 
 alias _root_.ModularCurve.jqNModC_prime_not_mem_fullC := LPS1988.OriginalProof.Section2.ModularFullSlotMinpoly.Source.ModularCurve.jqNModC_prime_not_mem_fullC
-#print axioms _root_.ModularCurve.jqNModC_prime_not_mem_fullC

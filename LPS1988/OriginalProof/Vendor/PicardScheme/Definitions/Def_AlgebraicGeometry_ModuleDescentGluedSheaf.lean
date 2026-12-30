@@ -8,6 +8,9 @@ P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover.le
 -/
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModuleDescentCoherence
+public import Mathlib.CategoryTheory.Sites.Descent.DescentData
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option autoImplicit false
@@ -228,4 +231,3 @@ end Opens
 end AlgebraicGeometry.Scheme.Modules.ObjGlue
 end P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover.AlgebraicGeometry.Scheme.Modules.ObjGlue.glued_presheaf_obj

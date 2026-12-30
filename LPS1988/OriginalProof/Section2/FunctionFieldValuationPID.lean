@@ -66,7 +66,8 @@ theorem core (y : F) [FiniteDimensional (IntermediateField.adjoin K ({y} : Set F
 
   set I : Ideal K[X] := (IsLocalRing.maximalIdeal O).comap φ with hIdef
   have hmemI : ∀ r : K[X], r ∈ I ↔ v (aeval y r) < 1 := fun r => by
-    rw [hIdef, Ideal.mem_comap, ValuationSubring.valuation_lt_one_iff, hφ]
+    rw [hIdef, Ideal.mem_comap, ValuationSubring.valuation_lt_one_iff]
+    exact (congrArg (fun z => O.valuation z < 1) (hφ r)).to_iff
   have hnotI : ∀ r : K[X], r ∉ I → v (aeval y r) = 1 := fun r hr =>
     le_antisymm (hle1 r) (not_lt.mp ((hmemI r).not.mp hr))
   have hIprime : I.IsPrime := by rw [hIdef]; infer_instance

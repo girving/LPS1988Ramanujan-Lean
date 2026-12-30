@@ -61,4 +61,3 @@ theorem exists_ell_nsmul_eq_of_isAlgClosed_of_transcendental
 
 end LPS1988.OriginalProof.Section2.AlgebraicCurve
 
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.exists_ell_nsmul_eq_of_isAlgClosed_of_transcendental

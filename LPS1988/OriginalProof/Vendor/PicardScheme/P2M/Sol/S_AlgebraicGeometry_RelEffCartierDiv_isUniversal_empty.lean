@@ -48,4 +48,3 @@ theorem solution {𝒞 S : Scheme.{u}} (f : 𝒞 ⟶ S) :
   AlgebraicGeometry.RelEffCartierDiv.isUniversal_empty_aux f
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_isUniversal_empty.solution

@@ -3,7 +3,6 @@ Copyright 2026 Anthropic, PBC. See retained upstream notices.
 Adapted from P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_forall_nonempty_pullback_translate_tensor_iso.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a. Apache-2.0, see LICENSE.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
@@ -131,4 +130,3 @@ end LPS1988.OriginalProof.Vendor.PicardScheme.TranslateSquare
 
 end
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.TranslateSquare.translate_tensor_iso_of_curvePicard

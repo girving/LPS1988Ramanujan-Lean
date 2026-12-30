@@ -38,4 +38,3 @@ theorem LinearMap.sum_neg_one_pow_mul_finrank_eq_zero_of_exact
         ((Module.finrank k (A i) : ℤ) - Module.finrank k (B i) + Module.finrank k (C i)) = 0 := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_sum_neg_one_pow_mul_finrank_eq_zero_of_exact.solution
 
 
-#print axioms LinearMap.sum_neg_one_pow_mul_finrank_eq_zero_of_exact

@@ -72,4 +72,3 @@ theorem kernel_counts_of_pointed_presentation_over_map
 
 end LPS1988.OriginalProof.PicardFrobenius
 end
-#print axioms LPS1988.OriginalProof.PicardFrobenius.kernel_counts_of_pointed_presentation

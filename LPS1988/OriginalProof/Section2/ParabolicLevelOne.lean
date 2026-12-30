@@ -33,9 +33,7 @@ theorem trace_neg_one_sq : ((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trac
   simp
 
 theorem S_mul_S : (ModularGroup.S : SL(2, ℤ)) * ModularGroup.S = -1 := by
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul]
-  simpa using ModularGroup.S_mul_S_eq
+  exact ModularGroup.S_mul_S_eq
 
 def toGammaOne (g : SL(2, ℤ)) : Gamma 1 :=
   ⟨g, by simp [CongruenceSubgroup.Gamma_one_top]⟩

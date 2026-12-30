@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Support
 public import Mathlib.RingTheory.Regular.RegularSequence
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Lemma
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -44,7 +47,7 @@ private lemma depth_le_krullDim_support' [Nontrivial M] [Module.Finite R M] :
   clear this
   simp only [WithBot.coe_le_coe, ge_iff_le]
   induction n using Nat.strong_induction_on generalizing M with
-  | h n IH =>
+  | ind n IH =>
     rw [depth, sSup_le_iff]
     rintro _ ⟨l, hl, hl', rfl⟩
     apply WithTop.coe_le_coe.mpr ?_
@@ -126,4 +129,3 @@ theorem solution {R M : Type*} [CommRing R] [IsLocalRing R]
     .some (Module.depth R M) ≤ ringKrullDim R :=
   (Module.depth_le_dim_annihilator' R M).trans (ringKrullDim_quotient_le _)
 
-#print axioms P2MW.S_Module_depth_le_ringKrullDim.solution

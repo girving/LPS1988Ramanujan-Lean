@@ -94,8 +94,8 @@ def borel (R : Type*) [CommRing R] : Subgroup (SpecialLinearGroup (Fin 2) R) whe
     simp only [Set.mem_setOf_eq] at *
     show (A⁻¹).1 1 0 = 0
     rw [SpecialLinearGroup.SL2_inv_expl A]
-    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, neg_eq_zero]
-    exact hA
+    change -(A.1 1 0) = 0
+    rw [hA, neg_zero]
 
 theorem mem_borel_iff {A : SpecialLinearGroup (Fin 2) R} : A ∈ borel R ↔ A.1 1 0 = 0 :=
   Iff.rfl

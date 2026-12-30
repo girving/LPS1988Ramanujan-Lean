@@ -216,4 +216,3 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.o
     LES.ker_HSuccMap_zero_le_range_delta0 K S, fun i => LES.ker_HSuccMap_succ_le_range_delta K S i⟩
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom.solution

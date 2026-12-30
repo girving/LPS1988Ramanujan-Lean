@@ -243,7 +243,7 @@ theorem mem_adjoin_simple_of_algEquiv (e : B₁ ≃ₐ[k] B₂) (x : B₁) {y : 
     e y ∈ IntermediateField.adjoin k ({e x} : Set B₂) := by
   have h : (IntermediateField.adjoin k ({x} : Set B₁)).map (e : B₁ →ₐ[k] B₂) =
       IntermediateField.adjoin k ({e x} : Set B₂) := by
-    rw [IntermediateField.adjoin_map, Set.image_singleton, AlgEquiv.coe_algHom]
+    rw [IntermediateField.adjoin_map, Set.image_singleton, AlgEquiv.coe_toAlgHom]
   rw [← h, IntermediateField.mem_map]
   exact ⟨y, hy, rfl⟩
 
@@ -303,7 +303,7 @@ theorem exists_algEquiv_forall_apply_eq (O₁ O₂ : ValuationSubring F) (h : O�
     intro c
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective c
     rw [← hc₁, he₀, hc₂]
-  exact ⟨AlgEquiv.ofRingEquiv (f := e₀) hke, fun x h₁ _ => he₀ ⟨x, h₁⟩⟩
+  exact ⟨AlgEquiv.ofCommutes (e₀) hke, fun x h₁ _ => he₀ ⟨x, h₁⟩⟩
 
 end Iso
 

@@ -670,8 +670,9 @@ theorem card_places_deg_one
     exact card_degOneOver v α htop (exists_aeval_eq hconst v α hFtop)
       (map_minpoly_dvd hconst v α)
   have hfib : ∀ v : Place k F, Finite (DegOneOver k' (F' := F') v) := fun v =>
-    ((restrictConstants_fiber_finite k' (K := k) (F := F) v).subset
-      (fun w (h : restrictConstants F (K := k) w = v ∧ w.deg = 1) => h.1)).to_subtype
+    ((restrictConstants_fiber_finite k' (K := k) (F := F) (F' := F') v).subset
+      (t := {w : Place k' F' | restrictConstants F (K := k) w = v ∧ w.deg = 1})
+      (Set.subset_def.mpr fun w h => And.left h)).to_subtype
 
   have hdiv : ∀ w' : Place k' F', w'.deg = 1 → (restrictConstants F (K := k) w').deg ∣ n := by
     intro w' hw'

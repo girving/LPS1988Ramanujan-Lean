@@ -77,4 +77,3 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.o
   AlgebraicGeometry.OModulePresheaf.G4T.isCoherent_idealPowQuot π I F k hFc
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_isCoherent_idealPowQuot.solution

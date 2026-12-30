@@ -10,6 +10,7 @@ module
 
 public import LPS1988.OriginalProof.Section2.AlgebraicCurveWeil
 public import LPS1988.OriginalProof.Section2.AdelicSpecialtyIndex
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-! # Weil rank one from the proved specialty-index formula
 A reached maximum of degree minus dimension supplies finite specialty spaces.

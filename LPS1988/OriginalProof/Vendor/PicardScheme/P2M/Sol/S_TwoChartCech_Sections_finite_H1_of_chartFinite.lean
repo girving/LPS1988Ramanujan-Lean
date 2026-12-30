@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000

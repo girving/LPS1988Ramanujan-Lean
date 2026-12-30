@@ -227,7 +227,7 @@ lemma norm_jacobiTheta₂_real_sub_one_le (a : ℝ) (z : ℂ) (hz : 0<z.im) :
 lemma isBigO_jacobiTheta₂_real_sub_one (a : ℝ) :
     (fun z : ℂ => jacobiTheta₂ (a:ℂ) z-1) =O[comap Complex.im atTop]
       fun z => Real.exp (-Real.pi*z.im) := by
-  simp_rw [Asymptotics.IsBigO,Asymptotics.IsBigOWith,Filter.eventually_comap,Filter.eventually_atTop]
+  simp_rw [Asymptotics.isBigO_iff,Filter.eventually_comap,Filter.eventually_atTop]
   refine ⟨2/(1-Real.exp (-(Real.pi*1))),1,fun y hy z hzy =>
     (norm_jacobiTheta₂_real_sub_one_le a z (hzy.symm ▸ zero_lt_one.trans_le hy)).trans ?_⟩
   rw [Real.norm_eq_abs,Real.abs_exp,hzy,neg_mul]

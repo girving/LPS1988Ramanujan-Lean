@@ -11,6 +11,8 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000

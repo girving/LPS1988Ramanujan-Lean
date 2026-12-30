@@ -7,12 +7,41 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Tactic
 public import Mathlib.Algebra.Polynomial.Laurent
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoChartCech
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_TwoChartCech_Sections_finite_H1_of_chartFinite
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_TwoChartCech_kerMap_injective_of_H0_eq_zero
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Measurability.Init
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -211,7 +240,7 @@ theorem evalUnit_invert_toLaurent {w : A} (hw : u * w = 1) (p : R[X]) :
   have key : ((evalUnitAlg u hu).comp ((LaurentPolynomial.invert (R := R)).toAlgHom.comp
       Polynomial.toLaurentAlg)) = Polynomial.aeval w := by
     apply Polynomial.algHom_ext
-    simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom,
+    simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom,
       Polynomial.toLaurentAlg_apply, Polynomial.toLaurent_X, LaurentPolynomial.invert_T,
       Polynomial.aeval_X, evalUnitAlg_apply]
 
@@ -220,8 +249,7 @@ theorem evalUnit_invert_toLaurent {w : A} (hw : u * w = 1) (p : R[X]) :
       _ = (evalUnit u hu (T (-1) : R[T;T⁻¹]) * u) * w := by ring
       _ = w := by rw [h1, one_mul]
   have := congrArg (fun F : R[X] →ₐ[R] A => F p) key
-  simpa only [AlgHom.comp_apply, AlgEquiv.coe_algHom,
-    Polynomial.toLaurentAlg_apply, evalUnitAlg_apply] using this
+  exact this
 
 end evalUnit
 

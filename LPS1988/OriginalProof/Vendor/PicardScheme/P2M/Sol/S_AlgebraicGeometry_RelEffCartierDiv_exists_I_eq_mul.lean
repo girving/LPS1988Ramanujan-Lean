@@ -7,6 +7,7 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
@@ -1101,7 +1102,9 @@ theorem locallyOfFinitePresentation_mul {r s : ℕ} (D : RelEffCartierDiv c r t)
   refine (hom_predicate_seam _ _
     (fun {R S} g => (CommRingCat.Hom.hom g).FinitePresentation)).mpr ?_
   haveI := finitePresentation_A D E U
-  exact (Algebra.FinitePresentation.of_finitePresentation _ _ :
+  haveI : Module.Finite Γ(T, U.1) Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1) :=
+    finite_A D E U
+  exact ((Module.FinitePresentation.iff_finitePresentation_of_finite _ _).mp (finitePresentation_A D E U) :
     Algebra.FinitePresentation Γ(T, U.1) Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1))
 
 theorem finrank_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartierDiv c s t) (y : T) :
@@ -1130,4 +1133,3 @@ theorem solution
      finrank_eq := DivisorSum.finrank_mul D E }, rfl⟩
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_mul.solution

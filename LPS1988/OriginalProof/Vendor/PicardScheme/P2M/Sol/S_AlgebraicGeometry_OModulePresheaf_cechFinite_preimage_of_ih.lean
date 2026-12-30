@@ -107,4 +107,3 @@ theorem solution
     (ih Y'' hY''_lt _ (isCoherent_pushforward π _ F hFc) (isQuasicoherent_pushforward π _ F hFq)
       (supportedIn_pushforward_image π _ F hFs))
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_preimage_of_ih.solution

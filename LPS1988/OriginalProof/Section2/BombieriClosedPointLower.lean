@@ -404,7 +404,7 @@ def ebEquiv : ↥(EIL k F x) ≃ₐ[Lb k F x] Eb k F x where
   right_inv _ := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 abbrev kx : IntermediateField k F := k⟮x⟯
 
@@ -695,11 +695,10 @@ theorem pow_q_eq_of_mem_k (hq : Nat.card k = p ^ n) (c : k) : c ^ p ^ n = c := b
   rw [← hq, Nat.card_eq_fintype_card, FiniteField.pow_card]
 
 def eKinv (hq : Nat.card k = p ^ n) : Kc k ≃ₐ[k] Kc k :=
-  { (eK (k := k) p n).symm with
-    commutes' := fun c => by
+  AlgEquiv.ofCommutes (eK (k := k) p n).symm (fun c => by
       apply (eK (k := k) p n).injective
       change eK p n ((eK p n).symm (algebraMap k (Kc k) c)) = eK p n (algebraMap k (Kc k) c)
-      rw [RingEquiv.apply_symm_apply, eK_apply, ← map_pow, pow_q_eq_of_mem_k p n hq] }
+      rw [RingEquiv.apply_symm_apply, eK_apply, ← map_pow, pow_q_eq_of_mem_k p n hq])
 
 theorem eKinv_apply (hq : Nat.card k = p ^ n) (c : Kc k) :
     eKinv (k := k) p n hq c = (eK (k := k) p n).symm c := rfl

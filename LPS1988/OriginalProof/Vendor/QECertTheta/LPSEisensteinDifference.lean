@@ -12,6 +12,7 @@ Modified for LPS1988 on 2026-11-26. See import-manifest.json for the
 exact source hashes and changes. The original mathematical namespace is retained.
 -/
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Vendor.QECertTheta.LPSQuadraticEisensteinCuspGeneral
 
 set_option autoImplicit false
@@ -223,7 +224,7 @@ lemma lpsE2AffineMatrix_qParam (m : ℕ) (hm : 0 < m) (z : ℍ) :
   rw [lpsE2AffineMatrix_action]
   simp only [Function.Periodic.qParam,Complex.ofReal_one,div_one,Complex.ofReal_zero,add_zero]
   rw [show 2*Real.pi*I*((m:ℂ)*(z:ℂ))=(m:ℂ)*(2*Real.pi*I*(z:ℂ)) by ring]
-  exact Complex.exp_nat_mul _ m
+  exact Complex.exp_natCast_mul m _
 
 /-- The actual reindexed E2 coefficient is zero outside multiples of the dilation. -/
 noncomputable def lpsE2DilationCoefficient (m n : ℕ) : ℂ :=
@@ -291,7 +292,7 @@ lemma lpsE2Difference_coeff_qExpansion (m : ℕ) (hm : 0 < m) (n : ℕ) :
   have ha := UpperHalfPlane.analyticAt_cuspFunction_zero (by norm_num : (0:ℝ)<1) hp hh hb
   let f : C(ℍ,ℂ) := ⟨lpsE2Difference m hm,hh.continuous⟩
   symm
-  exact UpperHalfPlane.qExpansion_coeff_unique f (by norm_num : (0:ℝ)<1) ha
+  exact UpperHalfPlane.qExpansion_coeff_unique (f := f) (by norm_num : (0:ℝ)<1) ha
     (fun z => by simpa only [smul_eq_mul,f,ContinuousMap.coe_mk] using
       lpsE2Difference_hasSum m hm z) n
 

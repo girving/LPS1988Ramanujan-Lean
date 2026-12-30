@@ -26,4 +26,3 @@ theorem order_qExpand (K : Type*) [Field K] (N : ℕ) [NeZero N] (f : LaurentSer
       · exact qExpand_coeff_of_not_dvd N f hdvd
     exact hmap (HahnSeries.coeff_order_eq_zero.mp hzero)
 end ModularCurve
-#print axioms ModularCurve.order_qExpand

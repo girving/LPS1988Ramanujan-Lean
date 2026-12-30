@@ -10,6 +10,8 @@ module
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_CurveModel
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000

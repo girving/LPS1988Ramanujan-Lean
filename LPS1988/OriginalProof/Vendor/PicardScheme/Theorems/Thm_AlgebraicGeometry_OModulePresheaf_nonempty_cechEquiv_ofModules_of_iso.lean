@@ -28,4 +28,3 @@ theorem AlgebraicGeometry.OModulePresheaf.nonempty_cechEquiv_ofModules_of_iso
       ((OModulePresheaf.ofModules π M).CechFinite K ↔ (OModulePresheaf.ofModules π M').CechFinite K) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_nonempty_cechEquiv_ofModules_of_iso.solution
 
 
-#print axioms AlgebraicGeometry.OModulePresheaf.nonempty_cechEquiv_ofModules_of_iso

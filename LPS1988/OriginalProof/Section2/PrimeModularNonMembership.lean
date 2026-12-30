@@ -595,11 +595,8 @@ open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.PrimeModularNonMe
 theorem sourceTheorem {K : Type*} [Field K] (p : ℕ) [hp : Fact (Nat.Prime p)] (h : ∀ P : Polynomial K, Polynomial.aeval (jqModC K) P ≠ jqNModC K p) : jqNModC K p ∉ IntermediateField.adjoin K ({jqModC K} : Set (LaurentSeries K)) :=
   ModularCurve.jqNModC_prime_not_mem_adjoin_of_forall_aeval_ne p h
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.jqNModC_prime_not_mem_adjoin_of_forall_aeval_ne := sourceTheorem
-#print axioms _root_.ModularCurve.jqNModC_prime_not_mem_adjoin_of_forall_aeval_ne
 
 
 alias _root_.ModularCurve.jqNModC_prime_not_mem_adjoin_of_charZero := LPS1988.OriginalProof.Section2.PrimeModularNonMembership.Source.ModularCurve.jqNModC_prime_not_mem_adjoin_of_charZero
-#print axioms _root_.ModularCurve.jqNModC_prime_not_mem_adjoin_of_charZero

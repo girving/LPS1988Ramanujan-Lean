@@ -261,5 +261,4 @@ theorem sourceTheorem (U : SL(2, ℤ)) (hU : (U : Matrix (Fin 2) (Fin 2) ℤ) = 
   exact A2Gamma0Three.closure_T_U_neg_one_eq
 
 alias _root_.CongruenceSubgroup.closure_T_U_neg_one_eq_Gamma0_three := sourceTheorem
-#print axioms _root_.CongruenceSubgroup.closure_T_U_neg_one_eq_Gamma0_three
 

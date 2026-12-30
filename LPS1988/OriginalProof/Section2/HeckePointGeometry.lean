@@ -105,7 +105,7 @@ theorem card_inf_zpowers_pos (Δ : Subgroup SL(2, ℤ)) :
   have hfin : ((Subgroup.zpowers (-1 : SL(2, ℤ)) : Subgroup SL(2, ℤ)) : Set SL(2, ℤ)).Finite :=
     IsOfFinOrder.finite_zpowers (isOfFinOrder_iff_pow_eq_one.mpr ⟨2, two_pos, by simp⟩)
   haveI : Finite (Δ ⊓ Subgroup.zpowers (-1 : SL(2, ℤ)) : Subgroup SL(2, ℤ)) :=
-    (hfin.subset (fun x hx => (Subgroup.mem_inf.mp hx).2)).to_subtype
+    (hfin.subset (Set.subset_def.mpr fun x hx => (Subgroup.mem_inf.mp hx).2)).to_subtype
   exact Nat.card_pos
 
 omit [NeZero M] [NeZero ℓ] in

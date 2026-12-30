@@ -28,4 +28,3 @@ theorem ProjSpaceCech.GradedModule.d_sq {R : Type u} [CommRing R] {n : ℕ} (D :
     ProjSpaceCech.GradedModule.d D (i + 1) ∘ₗ ProjSpaceCech.GradedModule.d D i = 0 := by p2m_exact_reverting @_root_.P2MW.S_ProjSpaceCech_GradedModule_d_sq.solution
 
 
-#print axioms ProjSpaceCech.GradedModule.d_sq

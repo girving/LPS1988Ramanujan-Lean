@@ -24,4 +24,3 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.dV_comp_biAug
     (OModulePresheaf.Leray.LerayDblCpx p πZ K K').dV 0 b ∘ₗ OModulePresheaf.Leray.biAug p πZ K K' b
       = OModulePresheaf.Leray.biAug p πZ K K' (b + 1) ∘ₗ (OModulePresheaf.unit (p ≫ πZ)).d K' b := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.Leray.dV_comp_biAug

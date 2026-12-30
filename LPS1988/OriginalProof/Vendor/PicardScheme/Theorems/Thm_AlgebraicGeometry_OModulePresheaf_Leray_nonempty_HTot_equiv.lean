@@ -26,4 +26,3 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.nonempty_HTot_equiv
       ∀ n : ℕ, Nonempty (DoubleComplex.HTot (OModulePresheaf.Leray.LerayDblCpx p πZ K K') (n + 1)
         ≃ₗ[R] (OModulePresheaf.unit (p ≫ πZ)).HSucc K' n) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.Leray.nonempty_HTot_equiv

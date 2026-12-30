@@ -28,4 +28,3 @@ theorem ProjSpaceCech.GradedModule.Presentation.ker_isFG {R : Type u} [CommRing 
     (σ : ProjSpaceCech.GradedModule.Presentation D) : ProjSpaceCech.GradedModule.IsFG σ.ker := by p2m_exact_reverting @_root_.P2MW.S_ProjSpaceCech_GradedModule_Presentation_ker_isFG.solution
 
 
-#print axioms ProjSpaceCech.GradedModule.Presentation.ker_isFG

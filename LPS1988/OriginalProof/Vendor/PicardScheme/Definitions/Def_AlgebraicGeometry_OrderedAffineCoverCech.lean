@@ -12,6 +12,7 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -266,4 +267,3 @@ end AlgebraicGeometry
 end
 
 
-#print axioms AlgebraicGeometry.OModulePresheaf.unit_algebraMap_smul

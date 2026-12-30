@@ -12,6 +12,8 @@ module
 
 public import LPS1988.OriginalProof.Section2.PrincipalCuspWidth
 public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # The actual modular action on nonzero Fricke indices

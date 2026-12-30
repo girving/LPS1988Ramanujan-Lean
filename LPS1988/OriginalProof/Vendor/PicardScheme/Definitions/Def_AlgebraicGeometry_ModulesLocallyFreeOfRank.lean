@@ -9,6 +9,7 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
 
 @[expose] public section
 set_option maxHeartbeats 1200000

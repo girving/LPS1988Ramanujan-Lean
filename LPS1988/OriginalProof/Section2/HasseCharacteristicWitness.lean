@@ -221,6 +221,5 @@ theorem sourceTheorem (K : Type*) [Field K] {ℓ : ℕ} [Fact ℓ.Prime] [CharP 
                   (PowerSeries.map (Int.castRingHom K) etaProd) ^ 24) ^ M = 1 :=
   ModularCurve.StarBank.starK K hHasse
 
-#print axioms sourceTheorem
 
 end LPS1988.OriginalProof.Section2.HasseCharacteristicWitness.Source

@@ -3,11 +3,9 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_AlgebraicGeometry_RelPicard_LFP_exists_fg_nonempty_iso_pullbackAlong.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_AffineLimit
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_FGSubalgebra
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_FGSubalgebraTensorStage
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelPicardStageHom
@@ -23,6 +21,9 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_isInvertible_sectionsOf_equiv_of_projective
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.HopfAlgebra.Basic
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -736,7 +737,7 @@ variable (R : Type u) [CommRing R] (A : Type u) [CommRing A] [Algebra R A]
 noncomputable def vtxEquiv (U : Type u) [CommRing U] [Algebra A U] (eU : A ⊗[R] Γ ≃ₐ[A] U) :
     letI := algebraOfPresent R A Γ U eU; Γ ⊗[R] A ≃ₐ[Γ] U :=
   letI := algebraOfPresent R A Γ U eU
-  AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R Γ A).toRingEquiv.trans (eU : A ⊗[R] Γ ≃+* U)) (fun _ => rfl)
+  AlgEquiv.ofCommutes ((Algebra.TensorProduct.comm R Γ A).toRingEquiv.trans (eU : A ⊗[R] Γ ≃+* U)) (fun _ => rfl)
 
 noncomputable def vtxHom (U : Type u) [CommRing U] [Algebra A U] (eU : A ⊗[R] Γ ≃ₐ[A] U) (D : FGSubalgebra R A) :
     letI := algebraOfPresent R A Γ U eU; tensorStage R A Γ D →ₐ[Γ] U :=

@@ -607,4 +607,3 @@ end P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim
 
 alias _root_.P2MW.S_IsLocalRing_isRegular_of_systemOfParameters.solution := P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim.systemOfParameters_sourceTheorem
 
-#print axioms P2MW.S_IsLocalRing_isRegular_of_systemOfParameters.solution

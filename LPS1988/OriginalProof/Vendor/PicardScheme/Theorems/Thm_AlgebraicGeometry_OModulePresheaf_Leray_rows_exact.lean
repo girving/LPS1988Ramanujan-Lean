@@ -27,4 +27,3 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.rows_exact
         = LinearMap.range (OModulePresheaf.Leray.biAug p πZ K K' b)) ∧
       ∀ b : ℕ, Function.Injective (OModulePresheaf.Leray.biAug p πZ K K' b) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.Leray.rows_exact

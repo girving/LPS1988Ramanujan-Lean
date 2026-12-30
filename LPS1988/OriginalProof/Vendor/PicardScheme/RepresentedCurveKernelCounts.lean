@@ -8,6 +8,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCu
 public import LPS1988.OriginalProof.Vendor.PicardScheme.FrobeniusKernelResultantFromDescent
 public import LPS1988.OriginalProof.Vendor.PicardScheme.DimensionAtIdentity
 public import LPS1988.OriginalProof.Vendor.PicardScheme.EndDegreeHomogeneityAssembly
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 
 @[expose] public section
 set_option autoImplicit false
@@ -98,4 +99,3 @@ theorem exists_kernel_counts_of_represented_curve
 
 end LPS1988.OriginalProof.PicardFrobenius
 end
-#print axioms LPS1988.OriginalProof.PicardFrobenius.exists_kernel_counts_of_represented_curve

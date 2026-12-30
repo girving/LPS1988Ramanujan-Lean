@@ -25,4 +25,3 @@ theorem AlgHom.injective_of_finite_of_isFractionRing {k A B K : Type u} [Field k
     (φ : A →ₐ[k] B) (hφ : φ.toRingHom.Finite) : Function.Injective φ := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_injective_of_finite_of_isFractionRing.solution
 
 
-#print axioms AlgHom.injective_of_finite_of_isFractionRing

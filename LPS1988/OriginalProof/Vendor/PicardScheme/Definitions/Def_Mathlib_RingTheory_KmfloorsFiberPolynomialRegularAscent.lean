@@ -90,7 +90,7 @@ theorem kmf2_polyasc_isRegularLocalRing_localization_atPrime_of_comap_C_eq_bot
       (Polynomial (FractionRing D)) Q inferInstance hdisj
   have hcom : (Q.map (algebraMap (Polynomial D) (Polynomial (FractionRing D)))).comap
       (algebraMap (Polynomial D) (Polynomial (FractionRing D))) = Q :=
-    IsLocalization.comap_map_of_isPrime_disjoint
+    IsLocalization.under_map_of_isPrime_disjoint
       ((nonZeroDivisors D).map (Polynomial.C : D →+* Polynomial D))
       (Polynomial (FractionRing D)) inferInstance hdisj
   have htrans := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
@@ -114,66 +114,62 @@ theorem kmf2_polyasc_isRegularLocalRing_localization_atPrime_of_comap_C_eq_bot
       (Q.map (algebraMap (Polynomial D) (Polynomial (FractionRing D)))))
     hQloc hregq
 
-theorem kmf2_polyasc_isRegularLocalRing_localization_atPrime_fiberPrime
-    (R : Type u) [CommRing R] (P : Ideal (Polynomial R)) [P.IsPrime]
+theorem kmf2_polyasc_isRegularLocalRing_quotient_map_C (R : Type u) [CommRing R] (I : Ideal R) [I.IsPrime]
+    (Q : Ideal (Polynomial R ⧸ Ideal.map Polynomial.C I)) [Q.IsPrime]
+    (hQ : ∀ r : R, Ideal.Quotient.mk _ (Polynomial.C r) ∈ Q → r ∈ I) :
+    IsRegularLocalRing (Localization.AtPrime Q) := by
+  haveI : IsRegularLocalRing (Localization.AtPrime
+      (Q.comap (I.polynomialQuotientEquivQuotientPolynomial :
+        Polynomial (R ⧸ I) →+* Polynomial R ⧸ Ideal.map Polynomial.C I))) := by
+    apply kmf2_polyasc_isRegularLocalRing_localization_atPrime_of_comap_C_eq_bot (R ⧸ I)
+    intro d hd
+    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective d
+    replace hd : I.polynomialQuotientEquivQuotientPolynomial
+      (Polynomial.C ((Ideal.Quotient.mk I) r)) ∈ Q := hd
+    rw [show (Polynomial.C ((Ideal.Quotient.mk I) r)) =
+        (Polynomial.C r).map (Ideal.Quotient.mk I) from (Polynomial.map_C _).symm,
+      Ideal.polynomialQuotientEquivQuotientPolynomial_map_mk] at hd
+    exact Ideal.Quotient.eq_zero_iff_mem.mpr (hQ r hd)
+  exact IsRegularLocalRing.of_ringEquiv
+    (R := Localization.AtPrime (Q.comap (I.polynomialQuotientEquivQuotientPolynomial :
+        Polynomial (R ⧸ I) →+* Polynomial R ⧸ Ideal.map Polynomial.C I)))
+    (IsLocalization.ringEquivOfRingEquiv
+      (Localization.AtPrime (Q.comap (I.polynomialQuotientEquivQuotientPolynomial :
+        Polynomial (R ⧸ I) →+* Polynomial R ⧸ Ideal.map Polynomial.C I)))
+      (Localization.AtPrime Q)
+      I.polynomialQuotientEquivQuotientPolynomial
+      (I.polynomialQuotientEquivQuotientPolynomial.map_primeCompl_comap_eq Q))
+
+theorem kmf2_polyasc_isRegularLocalRing_localization_atPrime_fiberPrime (R : Type u) [CommRing R] (P : Ideal (Polynomial R)) [P.IsPrime]
     [hPbar : (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).IsPrime] :
     IsRegularLocalRing (Localization.AtPrime
       (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R))))) := by
   have hIP : Ideal.map Polynomial.C (P.under R) ≤ P := by
     rw [Ideal.map_le_iff_le_comap, ← Polynomial.algebraMap_eq]
+  refine kmf2_polyasc_isRegularLocalRing_quotient_map_C R (P.under R) _ fun r hr => ?_
+  obtain ⟨a, haP, hab⟩ :=
+    (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hr
+  have hsub : a - Polynomial.C r ∈ Ideal.map Polynomial.C (P.under R) :=
+    (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mp hab
+  have h2 := P.sub_mem haP (hIP hsub)
+  rw [sub_sub_cancel] at h2
+  rw [Ideal.mem_comap]
+  rwa [Polynomial.algebraMap_eq]
 
-  haveI : IsRegularLocalRing (Localization.AtPrime
-      ((P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).comap
-        (P.under R).polynomialQuotientEquivQuotientPolynomial)) := by
-    apply kmf2_polyasc_isRegularLocalRing_localization_atPrime_of_comap_C_eq_bot
-      (R ⧸ P.under R)
-    intro d hd
-    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective d
-    rw [Ideal.mem_comap,
-      show (Polynomial.C ((Ideal.Quotient.mk (P.under R)) r)) =
-        (Polynomial.C r).map (Ideal.Quotient.mk (P.under R)) from (Polynomial.map_C _).symm,
-      Ideal.polynomialQuotientEquivQuotientPolynomial_map_mk] at hd
-    obtain ⟨a, haP, hab⟩ :=
-      (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hd
-    have hsub : a - Polynomial.C r ∈ Ideal.map Polynomial.C (P.under R) :=
-      (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mp hab
-    have hCrP : Polynomial.C r ∈ P := by
-      have h2 := P.sub_mem haP (hIP hsub)
-      rwa [sub_sub_cancel] at h2
-    rw [Ideal.Quotient.eq_zero_iff_mem]
-    show r ∈ P.under R
-    rw [Ideal.mem_comap]
-    rwa [Polynomial.algebraMap_eq]
-  exact IsRegularLocalRing.of_ringEquiv
-    (R := Localization.AtPrime
-      ((P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).comap
-        (P.under R).polynomialQuotientEquivQuotientPolynomial))
-    (IsLocalization.ringEquivOfRingEquiv
-      (Localization.AtPrime
-        ((P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).comap
-          (P.under R).polynomialQuotientEquivQuotientPolynomial))
-      (Localization.AtPrime
-        (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))))
-      (P.under R).polynomialQuotientEquivQuotientPolynomial
-      (((P.under R).polynomialQuotientEquivQuotientPolynomial).map_primeCompl_comap_eq
-        (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R))))))
-
-theorem kmf2_polyasc_isRegularLocalRing_quotient_fiber
-    (R : Type u) [CommRing R] (P : Ideal (Polynomial R)) [P.IsPrime] :
+theorem kmf2_polyasc_isRegularLocalRing_localization_quotient_map
+    {A : Type u} [CommRing A] (K P : Ideal A) [P.IsPrime] (hIP : K ≤ P)
+    (hreg : ∀ _ : (P.map (Ideal.Quotient.mk K)).IsPrime,
+      IsRegularLocalRing (Localization.AtPrime (P.map (Ideal.Quotient.mk K)))) :
     IsRegularLocalRing
-      (Localization.AtPrime P ⧸
-        Ideal.map (algebraMap (Polynomial R) (Localization.AtPrime P))
-          (Ideal.map Polynomial.C (P.under R))) := by
-  have hIP : Ideal.map Polynomial.C (P.under R) ≤ P := by
-    rw [Ideal.map_le_iff_le_comap, ← Polynomial.algebraMap_eq]
-  haveI hPbar : (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).IsPrime := by
+      (Localization.AtPrime P ⧸ K.map (algebraMap A (Localization.AtPrime P))) := by
+  haveI hPbar : (P.map (Ideal.Quotient.mk K)).IsPrime := by
     refine Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective ?_
     rw [Ideal.mk_ker]
     exact hIP
 
   have hsub : Algebra.algebraMapSubmonoid
-      (Polynomial R ⧸ Ideal.map Polynomial.C (P.under R)) P.primeCompl
-      = (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).primeCompl := by
+      (A ⧸ K) P.primeCompl
+      = (P.map (Ideal.Quotient.mk K)).primeCompl := by
     ext x
     constructor
     · intro hx
@@ -183,7 +179,7 @@ theorem kmf2_polyasc_isRegularLocalRing_quotient_fiber
       intro hmem
       obtain ⟨a, haP, hab⟩ :=
         (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hmem
-      have hd : a - b ∈ Ideal.map Polynomial.C (P.under R) :=
+      have hd : a - b ∈ K :=
         (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mp hab
       have hbP : b ∈ P := by
         have h2 := P.sub_mem haP (hIP hd)
@@ -197,27 +193,31 @@ theorem kmf2_polyasc_isRegularLocalRing_quotient_fiber
       exact (Ideal.mem_primeCompl_iff.mp hx) (Ideal.mem_map_of_mem _ hbP)
 
   haveI hloc2 : IsLocalization
-      (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).primeCompl
+      (P.map (Ideal.Quotient.mk K)).primeCompl
+      (Localization.AtPrime P ⧸
+        Ideal.map (algebraMap A (Localization.AtPrime P))
+          K) := by
+    have h0 : IsLocalization
+        (Algebra.algebraMapSubmonoid
+          (A ⧸ K) P.primeCompl)
+        (Localization.AtPrime P ⧸
+          Ideal.map (algebraMap A (Localization.AtPrime P))
+            K) := inferInstance
+    rwa [hsub] at h0
+
+  exact kmf2_polyasc_isRegularLocalRing_of_isLocalization_primeCompl
+    _ _ hloc2 (hreg hPbar)
+
+theorem kmf2_polyasc_isRegularLocalRing_quotient_fiber
+    (R : Type u) [CommRing R] (P : Ideal (Polynomial R)) [P.IsPrime] :
+    IsRegularLocalRing
       (Localization.AtPrime P ⧸
         Ideal.map (algebraMap (Polynomial R) (Localization.AtPrime P))
           (Ideal.map Polynomial.C (P.under R))) := by
-    have h0 : IsLocalization
-        (Algebra.algebraMapSubmonoid
-          (Polynomial R ⧸ Ideal.map Polynomial.C (P.under R)) P.primeCompl)
-        (Localization.AtPrime P ⧸
-          Ideal.map (algebraMap (Polynomial R) (Localization.AtPrime P))
-            (Ideal.map Polynomial.C (P.under R))) := inferInstance
-    rwa [hsub] at h0
-
-  have hPbarReg : IsRegularLocalRing (Localization.AtPrime
-      (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R))))) :=
-    kmf2_polyasc_isRegularLocalRing_localization_atPrime_fiberPrime R P
-  exact kmf2_polyasc_isRegularLocalRing_of_isLocalization_primeCompl
-    (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R))))
-    (Localization.AtPrime P ⧸
-      Ideal.map (algebraMap (Polynomial R) (Localization.AtPrime P))
-        (Ideal.map Polynomial.C (P.under R)))
-    hloc2 hPbarReg
+  have hIP : Ideal.map (Polynomial.C : R →+* Polynomial R) (P.under R) ≤ P := Ideal.map_comap_le
+  refine kmf2_polyasc_isRegularLocalRing_localization_quotient_map _ P hIP ?_
+  intro h
+  exact kmf2_polyasc_isRegularLocalRing_localization_atPrime_fiberPrime R P
 
 theorem kmf2_polyasc_isRegularLocalRing_localization_atPrime_polynomial_of_isRegularRing
     (R : Type u) [CommRing R] [IsRegularRing R]
@@ -293,4 +293,3 @@ theorem kmf2_polyasc_gate_isRegularRing_polynomial_int :
   exact kmf2_polyasc_isRegularRing_polynomial_of_isRegularRing ℤ
 
 
-#print axioms kmf2_polyasc_isRegularRing_mvPolynomial_fin

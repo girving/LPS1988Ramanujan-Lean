@@ -185,6 +185,3 @@ end CharL
 
 end ModularCurve.HeckeReduction
 
-#print axioms ModularCurve.HeckeReduction.qExpand_unexpand
-#print axioms ModularCurve.HeckeReduction.map_residue_zetaUnit
-#print axioms ModularCurve.HeckeReduction.norm_frobenius_eq

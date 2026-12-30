@@ -27,4 +27,3 @@ theorem IsLocalRing.isRegular_of_systemOfParameters
     RingTheory.Sequence.IsRegular R xs := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isRegular_of_systemOfParameters.solution
 
 
-#print axioms IsLocalRing.isRegular_of_systemOfParameters

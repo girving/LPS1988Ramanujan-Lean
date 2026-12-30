@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullD
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 
@@ -22,4 +21,3 @@ theorem Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
     [Algebra.FiniteType k A] (P : Ideal A) [P.IsPrime] :
     (P.height : WithBot ℕ∞) + ringKrullDim (A ⧸ P) = ringKrullDim A := by p2m_exact_reverting @_root_.P2MW.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType.solution
 
-#print axioms Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType

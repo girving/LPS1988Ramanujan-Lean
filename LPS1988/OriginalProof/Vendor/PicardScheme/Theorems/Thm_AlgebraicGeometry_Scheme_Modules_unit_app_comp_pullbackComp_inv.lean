@@ -25,4 +25,3 @@ theorem AlgebraicGeometry.Scheme.Modules.unit_app_comp_pullbackComp_inv
         ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app
           ((Scheme.Modules.pullback f).obj M)).app (f ⁻¹ᵁ U) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.unit_app_comp_pullbackComp_inv

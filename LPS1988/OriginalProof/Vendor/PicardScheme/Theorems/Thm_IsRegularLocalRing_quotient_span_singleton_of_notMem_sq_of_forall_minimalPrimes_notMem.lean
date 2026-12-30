@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
 
@@ -21,4 +20,3 @@ theorem IsRegularLocalRing.quotient_span_singleton_of_notMem_sq_of_forall_minima
     IsRegularLocalRing (R ⧸ Ideal.span {x}) ∧
       (maximalIdeal (R ⧸ Ideal.span {x})).spanFinrank + 1 = (maximalIdeal R).spanFinrank := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem.solution
 
-#print axioms IsRegularLocalRing.quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem

@@ -227,5 +227,4 @@ theorem sourceTheorem (f : LaurentSeries ℚ) (F : UpperHalfPlane → ℂ) (hF :
 end
 
 alias _root_.ModularCurve.mem_adjoin_jq_of_hasSum_of_slash_invariant := sourceTheorem
-#print axioms _root_.ModularCurve.mem_adjoin_jq_of_hasSum_of_slash_invariant
 

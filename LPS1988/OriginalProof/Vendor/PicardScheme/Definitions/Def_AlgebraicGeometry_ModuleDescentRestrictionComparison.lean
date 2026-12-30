@@ -217,4 +217,3 @@ end Opens
 end AlgebraicGeometry.Scheme.Modules.ObjGlue
 end P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover.AlgebraicGeometry.Scheme.Modules.ObjGlue.compat_of_T

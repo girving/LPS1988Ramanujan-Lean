@@ -200,7 +200,7 @@ lemma exists_const_smul_mem_BB (x : F) (hx : x ≠ 0) :
     intro i
     have hq : c i₁ / c i ∈ A := by
       rw [← A.valuation_le_one_iff, map_div₀]
-      exact div_le_one_of_le₀ (hmin i (Finset.mem_univ i)) zero_le'
+      exact div_le_one_of_le₀ (hmin i (Finset.mem_univ i)) zero_le
     have heq : c i₁ • x = algebraMap L F (c i₁ / c i) * (c i • x) := by
       rw [Algebra.smul_def, Algebra.smul_def, map_div₀]
       have : algebraMap L F (c i) ≠ 0 := (map_ne_zero _).mpr (hc0 i)
@@ -579,7 +579,7 @@ lemma exists_coeff_mem_gaussRing_of_basis_piResidue_linearIndependent [IsAlgClos
     exact hcτ₀W (hcoe ▸ u.2)
   have hratio : ∀ σ, c σ * (c τ₀)⁻¹ ∈ W := fun σ => by
     rw [← W.valuation_le_one_iff, ← div_eq_mul_inv, map_div₀]
-    exact div_le_one_of_le₀ (hτ₀max σ (Finset.mem_univ σ)) zero_le'
+    exact div_le_one_of_le₀ (hτ₀max σ (Finset.mem_univ σ)) zero_le
 
   have hcinvbB : ∀ i, ((c τ₀)⁻¹ : F) * b ∈ (R i).integers := fun i =>
     mul_mem (coe_W_mem A Fb R f hf htr i₀ ⟨(c τ₀)⁻¹, hcinv⟩ i) (hb i)
@@ -640,7 +640,7 @@ lemma linearIndependent_KK_of_piResidue_linearIndependent [IsAlgClosed L]
     exact hgτ hle
   have hratio : ∀ σ, g σ * (g τ₀)⁻¹ ∈ W := fun σ => by
     rw [← W.valuation_le_one_iff, ← div_eq_mul_inv, map_div₀]
-    exact div_le_one_of_le₀ (hτ₀max σ (Finset.mem_univ σ)) zero_le'
+    exact div_le_one_of_le₀ (hτ₀max σ (Finset.mem_univ σ)) zero_le
   have hsum' : ∑ σ, ((g σ * (g τ₀)⁻¹ : KK L f) : F) * v σ = 0 := by
     have h0 : ∑ σ, ((g σ : KK L f) : F) * v σ = 0 := by
       have hh := hsum
@@ -816,7 +816,7 @@ lemma isUnit_aeval_of_coeff_isUnit (P : Polynomial L) (hP : ∀ j, P.coeff j ∈
   have hj₀ne : P.coeff j₀ ≠ 0 := fun h => hj₀.ne_zero (Subtype.ext h)
   have hj₀lt : j₀ < P.natDegree + 1 := Nat.lt_succ_of_le (le_natDegree_of_ne_zero hj₀ne)
   have hP'coeff : P'.coeff j₀ = IsLocalRing.residue A ⟨P.coeff j₀, hP j₀⟩ := by
-    rw [hP', Polynomial.finset_sum_coeff]
+    rw [hP', Polynomial.finsetSum_coeff]
     rw [Finset.sum_eq_single j₀ (fun j _ hj => ?_) (fun h => absurd (Finset.mem_range.mpr hj₀lt) h)]
     · simp [coeff_C_mul, coeff_X_pow]
     · simp [coeff_C_mul, coeff_X_pow, Ne.symm hj]
@@ -966,7 +966,7 @@ theorem sourceTheorem
       by_cases hj : Q.coeff j = 0
       · rw [hj, mul_zero]; exact zero_mem _
       · rw [mul_comm, ← A.valuation_le_one_iff, ← div_eq_mul_inv, map_div₀]
-        exact div_le_one_of_le₀ (hj₀max j (Polynomial.mem_support_iff.mpr hj)) zero_le'
+        exact div_le_one_of_le₀ (hj₀max j (Polynomial.mem_support_iff.mpr hj)) zero_le
     have hPj₀unit : IsUnit (⟨P.coeff j₀, hPA j₀⟩ : A) := by
       have hval : P.coeff j₀ = 1 := by rw [hPcoeff]; exact inv_mul_cancel₀ hcj₀0
       have hA1 : (⟨P.coeff j₀, hPA j₀⟩ : A) = ⟨1, one_mem _⟩ := Subtype.ext hval
@@ -1098,5 +1098,4 @@ end
 open LPS1988.OriginalProof.Section2.RegularProlongationIntegralGaussBasis.Source.FinGeSol LPS1988.OriginalProof.Section2.RegularProlongationIntegralGaussBasis.Source.FinGeSol.Generic
 
 alias _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq := sourceTheorem
-#print axioms _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq
 

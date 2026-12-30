@@ -10,6 +10,8 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -115,4 +117,3 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.o
   OModulePresheaf.DCompD.d_comp_d F K i
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_d_comp_d.solution

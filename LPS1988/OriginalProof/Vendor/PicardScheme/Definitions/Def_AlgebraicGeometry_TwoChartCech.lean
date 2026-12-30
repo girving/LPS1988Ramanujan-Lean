@@ -12,6 +12,7 @@ public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000

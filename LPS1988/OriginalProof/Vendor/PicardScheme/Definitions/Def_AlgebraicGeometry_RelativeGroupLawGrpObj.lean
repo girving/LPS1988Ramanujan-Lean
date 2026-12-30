@@ -10,6 +10,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.AlgebraicGeometry.Group.Abelian
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -341,4 +343,3 @@ theorem RelativeGroupLaw.mul_comm_of_isProper_of_geometricallyIntegral {K : Type
 
 end GoodReductionJacobian
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.mul_comm_of_isProper_of_geometricallyIntegral

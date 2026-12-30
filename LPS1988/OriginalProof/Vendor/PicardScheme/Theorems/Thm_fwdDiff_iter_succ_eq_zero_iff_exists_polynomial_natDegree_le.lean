@@ -28,4 +28,3 @@ theorem fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le
       ∃ p : Polynomial R, p.natDegree ≤ d ∧ ∀ n : ℤ, f n = p.eval (n : R) := by p2m_exact_reverting @_root_.P2MW.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.solution
 
 
-#print axioms fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le

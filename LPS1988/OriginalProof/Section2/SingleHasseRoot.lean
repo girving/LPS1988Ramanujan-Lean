@@ -231,6 +231,5 @@ theorem sourceTheorem {K : Type*} [Field K] {M : ℕ}
         = HahnSeries.C γ :=
   ModularCurve.StarBank.onePoint hM hc hstar
 
-#print axioms sourceTheorem
 
 end LPS1988.OriginalProof.Section2.SingleHasseRoot.Source

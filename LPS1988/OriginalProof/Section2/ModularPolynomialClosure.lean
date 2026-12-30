@@ -314,6 +314,5 @@ theorem sourceTheorem {K : Type*} [Field K] [IsAlgClosed K] (p : ℕ) [Fact p.Pr
     ∃ c : K, c ≠ 0 ∧ G.comp R ∣ Polynomial.C c * G ^ (p + 1) :=
   ModularCurve.StarBank.closure p ζ hstar hR hpress hnorm
 
-#print axioms sourceTheorem
 
 end LPS1988.OriginalProof.Section2.ModularPolynomialClosure.Source

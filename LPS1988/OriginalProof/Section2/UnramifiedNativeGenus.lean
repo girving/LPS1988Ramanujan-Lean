@@ -128,5 +128,3 @@ theorem genusFF_sub_one_eq_of_unramified
 
 end LPS1988.OriginalProof.Section2.AlgebraicCurve
 
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.UnramifiedNative.ordDifferential_map_of_ramification_eq_one
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.genusFF_sub_one_eq_of_unramified

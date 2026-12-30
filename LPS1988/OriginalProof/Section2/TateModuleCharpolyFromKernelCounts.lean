@@ -5,6 +5,8 @@ Git blob identity are retained in verification/resume-work/arithmetic/upstream.
 -/
 module
 
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
 public import LPS1988.OriginalProof.Section2.TateModulePrimaryKernelDeterminant
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
@@ -86,7 +88,7 @@ theorem exists_int_lift (H : ℤ_[p][X]) (hH : H.Monic) (L : ℕ) :
     rw [← PadicInt.ker_toZModPow, RingHom.sub_mem_ker_iff, coeff_map, ← hφ]
     have hcomp : φ.comp (Int.castRingHom ℤ_[p]) = Int.castRingHom (ZMod (p ^ (L + 1))) :=
       RingHom.ext_int _ _
-    have := congrArg (fun q => coeff q i) hGmap
+    have := congrArg (fun q : Polynomial _ => q.coeff i) hGmap
     simp only [coeff_map] at this
     rw [← this, ← RingHom.comp_apply, hcomp]
 
@@ -705,5 +707,4 @@ theorem sourceTheorem
   P2mKerCharpoly.charpoly_toMatrix_rep_eq r hcard α P hP hker hker0 b
 
 alias _root_.TateModule.charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval := sourceTheorem
-#print axioms _root_.TateModule.charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval
 

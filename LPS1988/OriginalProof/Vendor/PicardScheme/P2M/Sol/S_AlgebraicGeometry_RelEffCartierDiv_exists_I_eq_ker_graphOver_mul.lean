@@ -7,6 +7,7 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_RelCartier
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
@@ -626,8 +627,8 @@ scoped instance isIso_app_inclusion_comp :
   inferInstance
 
 noncomputable def algEquivC : Rᵤ ≃ₐ[Rᵤ] Cᵤ :=
-  AlgEquiv.ofRingEquiv
-    (f := (asIso ((Scheme.IdealSheafData.inclusion hle ≫
+  AlgEquiv.ofCommutes
+    ((asIso ((Scheme.IdealSheafData.inclusion hle ≫
       (D.I.subschemeι ≫ pullback.snd c t)).app U.1)).commRingCatIsoToRingEquiv)
     (fun x => by
       simp only [Algebra.algebraMap_self, RingHom.id_apply,
@@ -1148,7 +1149,7 @@ theorem locallyOfFinitePresentation_residualSheaf {r : ℕ} (D : RelEffCartierDi
     (fun {R S} g => (CommRingCat.Hom.hom g).FinitePresentation)).mpr ?_
   rw [Scheme.Hom.comp_appLE]
   haveI := finitePresentation_B D a₀ h₀ hle U
-  exact (Algebra.FinitePresentation.of_finitePresentation _ _ :
+  exact (inferInstance :
     Algebra.FinitePresentation Γ(T, U.1) Γ((residualSheaf D a₀ h₀).subscheme,
       (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
         (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1))
@@ -1186,4 +1187,3 @@ theorem solution
    ResidualSplitting.I_eq_ker_mul_residualSheaf D a ha hle⟩
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_ker_graphOver_mul.solution

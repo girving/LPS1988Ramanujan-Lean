@@ -4,6 +4,7 @@ Complete proofs adapted from TianyiPeng/fermats-last-theorem at
 Git blob identities retained in verification/resume-work/torsion/reduction-upstream.
 -/
 module
+import Mathlib.Data.Finsupp.Defs
 public import LPS1988.OriginalProof.Section2.RegularProlongationMultiDegree
 public import LPS1988.OriginalProof.Section2.ValuationSubringSimultaneousApproximation
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
@@ -359,7 +360,7 @@ theorem linearIndependent_pow_of_transcendental {K B : Type*} [Field K] [Ring B]
     {x : B} (hx : Transcendental K x) : LinearIndependent K (fun j : ℕ => x ^ j) := by
   rw [linearIndependent_iff]
   intro l hl
-  have := transcendental_iff.mp hx ⟨.ofCoeff l⟩ (by
+  have := transcendental_iff.mp hx (Polynomial.ofFinsupp (AddMonoidAlgebra.ofCoeff l)) (by
     simp only [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.sum_def,
       Polynomial.support_ofFinsupp, Polynomial.coeff_ofFinsupp, AddMonoidAlgebra.coeff_ofCoeff] at *
     rw [Finsupp.linearCombination_apply, Finsupp.sum] at hl

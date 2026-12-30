@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le
@@ -21,4 +20,3 @@ universe u
 theorem ProjSpaceCech.Twist.subsingleton_cohomology_succ_of_le (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) {i : ℕ}
     (hi : i + 2 ≤ n) : Subsingleton (ProjSpaceCech.Twist.H R n d (i + 1)) := by p2m_exact_reverting @_root_.P2MW.S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le.solution
 
-#print axioms ProjSpaceCech.Twist.subsingleton_cohomology_succ_of_le

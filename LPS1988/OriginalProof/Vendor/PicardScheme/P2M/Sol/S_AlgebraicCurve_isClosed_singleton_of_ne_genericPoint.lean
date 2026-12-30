@@ -54,7 +54,7 @@ theorem Algebra.IsStandardSmoothOfRelativeDimension.isMaximal_of_isPrime_of_ne_b
 
   have : q = m := by
     refine le_antisymm hqm fun a ha => ?_
-    have h1 := IsLocalization.comap_map_of_isPrime_disjoint m.primeCompl (Localization.AtPrime m)
+    have h1 := IsLocalization.under_map_of_isPrime_disjoint m.primeCompl (Localization.AtPrime m)
       hq hdisj
     have hmem : a ∈ Ideal.comap (algebraMap A (Localization.AtPrime m))
         (q.map (algebraMap A (Localization.AtPrime m))) := by

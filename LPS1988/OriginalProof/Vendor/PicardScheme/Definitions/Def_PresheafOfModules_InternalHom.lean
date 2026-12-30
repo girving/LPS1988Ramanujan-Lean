@@ -9,6 +9,7 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+public import Mathlib.Tactic.Lemma
 
 @[expose] public section
 set_option maxHeartbeats 120000
@@ -350,4 +351,3 @@ end closed
 
 end PresheafOfModules
 
-#print axioms PresheafOfModules.instMonoidalClosed

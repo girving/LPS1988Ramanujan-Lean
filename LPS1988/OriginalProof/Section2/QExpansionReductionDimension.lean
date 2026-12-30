@@ -48,7 +48,7 @@ theorem exists_primitive_poly {r : L[X]} (hr : r ≠ 0) :
   have hvx : ∀ n, A.valuation (r.coeff n) ≤ A.valuation (r.coeff n₀) := fun n => by
     by_cases hn : n ∈ r.support
     · exact hcmax _ (Finset.mem_image_of_mem _ hn)
-    · rw [Polynomial.notMem_support_iff.mp hn, map_zero]; exact zero_le'
+    · rw [Polynomial.notMem_support_iff.mp hn, map_zero]; exact zero_le
   have hcA : ∀ n, (r.coeff n₀)⁻¹ * r.coeff n ∈ A := fun n => by
     rw [← A.valuation_le_one_iff, map_mul, map_inv₀]
     have hc' : A.valuation (r.coeff n₀) ≠ 0 := by simpa using hc0
@@ -191,7 +191,7 @@ theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ qExpFunctionFieldC k
       have hO : (⟨_, hmem⟩ : FF) ∈ gaussRing A Γ := (mem_gaussRing_iff A Γ _).mpr ⟨_, _, hϖg, hw⟩
       refine ⟨⟨_, hO⟩, ?_⟩
       rw [resHom_eq A Γ (f := ⟨_, hO⟩) hϖg hw, ϖ_intSeriesA, ϖ_intSeriesA]
-  obtain ⟨f, hf⟩ := hle (show z ∈ Subfield.closure _ from hz)
+  obtain ⟨f, hf⟩ := hle (by rw [← IntermediateField.adjoin_toSubfield]; exact hz)
   exact ⟨f, hf⟩
 
 set_option maxHeartbeats 6400000 in

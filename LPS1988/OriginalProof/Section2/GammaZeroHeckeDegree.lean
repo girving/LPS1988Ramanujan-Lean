@@ -85,6 +85,3 @@ theorem gammaZero_finrankAlong_alpha
 
 end ModularCurve.HeckeCorrespondence
 
-#print axioms ModularCurve.HeckeCorrespondence.gammaZero_aux_group
-#print axioms ModularCurve.HeckeCorrespondence.gammaZero_aux_field_eq_full
-#print axioms ModularCurve.HeckeCorrespondence.gammaZero_finrankAlong_alpha

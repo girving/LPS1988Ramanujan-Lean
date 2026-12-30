@@ -348,8 +348,7 @@ theorem restrictResidueFieldEquiv_residue (hw : w.restrict F = v)
     (a : (w.restrict F).toValuationSubring) :
     restrictResidueFieldEquiv hw (IsLocalRing.residue _ a)
       = IsLocalRing.residue _ (placeCongrEquiv hw a) := by
-  simp only [restrictResidueFieldEquiv, IsLocalRing.ResidueField.mapEquiv_apply,
-    IsLocalRing.ResidueField.map_residue, RingEquiv.coe_toRingHom]
+  rfl
 
 theorem inertiaDeg_eq_inertiaDeg_fiberCenter (hw : w.restrict F = v) :
     w.inertiaDeg F =

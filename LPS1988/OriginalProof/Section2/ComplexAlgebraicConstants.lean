@@ -33,7 +33,7 @@ local instance instTowerQbarComplex : IsScalarTower ℚ (AlgebraicClosure ℚ) �
   IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
 
 noncomputable def complexConjAlgEquiv : ℂ ≃ₐ[ℚ] ℂ :=
-  AlgEquiv.ofRingEquiv (f := starRingAut) fun x => map_ratCast (starRingEnd ℂ) x
+  AlgEquiv.ofCommutes (starRingAut : ℂ ≃+* ℂ) fun x => map_ratCast (starRingEnd ℂ) x
 
 @[simp] lemma complexConjAlgEquiv_apply (z : ℂ) : complexConjAlgEquiv z = starRingEnd ℂ z := rfl
 

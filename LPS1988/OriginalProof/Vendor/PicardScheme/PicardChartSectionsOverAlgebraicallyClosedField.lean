@@ -10,6 +10,8 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_exists_genus_forall_geometricFibre_riemannRoch_imp_eq_of_twoAffineOpenCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one
 public import LPS1988.OriginalProof.Vendor.PicardScheme.PicardSheafOverAlgebraicallyClosedField
+public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_exists_isAffineOpen_sup_eq_top
+public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
 
 @[expose] public section
 noncomputable section
@@ -145,4 +147,3 @@ theorem exists_hasChartSections :
 
 end AlgebraicGeometry.RelPicard.ChartSectionsOverClosedField
 
-#print axioms AlgebraicGeometry.RelPicard.ChartSectionsOverClosedField.exists_hasChartSections

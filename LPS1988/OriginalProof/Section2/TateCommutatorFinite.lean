@@ -304,7 +304,7 @@ theorem kwF4R1V410a_exists_sub_mem_completionIdeal_pow (n : ℕ) (y : O_W) :
       WithZero.exp_ne_zero).preimage (continuous_sub_right y.val)
   have hy_mem : y.val ∈ {z : w.adicCompletion |
       Valued.v (z - y.val) ≤ WithZero.exp (-(n : ℤ))} := by
-    simp only [Set.mem_setOf_eq, sub_self, _root_.map_zero]; exact WithZero.zero_le _
+    simp only [Set.mem_setOf_eq, sub_self, _root_.map_zero]; exact zero_le
   have hmeet := mem_closure_iff.mp
     ((denseRange_algebraMap F w.heightOneSpectrum) y.val) _ hball_open hy_mem
 
@@ -611,8 +611,7 @@ theorem span_irreducible_eq_completionIdeal_pow_one
 def quotientEquivKAlg (n : ℕ) :
     (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n)
       ≃ₐ[K] (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n) :=
-  { kwF4R1V410a_quotientEquiv u n with
-    commutes' := fun k => by
+  AlgEquiv.ofCommutes (kwF4R1V410a_quotientEquiv u n) (fun k => by
       show kwF4R1V410a_quotientEquiv u n (algebraMap K _ k) = algebraMap K _ k
       rw [IsScalarTower.algebraMap_apply K u.toValuationSubring
           (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n),
@@ -620,7 +619,7 @@ def quotientEquivKAlg (n : ℕ) :
         IsScalarTower.algebraMap_apply K u.adicCompletionIntegers
           (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n),
         Ideal.Quotient.algebraMap_eq,
-        IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers] }
+        IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers])
 
 def quotSpanIrreducibleEquivResidueField (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) :
     (u.adicCompletionIntegers ⧸ (Ideal.span {πh} : Ideal u.adicCompletionIntegers))

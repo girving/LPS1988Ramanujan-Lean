@@ -161,10 +161,12 @@ section instances
 
 scoped instance : IsDomain ↥(TRng F t) := Subalgebra.isDomain _
 
+set_option synthInstance.maxHeartbeats 400000 in
 def TRngEquiv (ht : Transcendental ℂ t) : (↥F)[X] ≃ₐ[↥F] ↥(TRng F t) :=
   Polynomial.algEquivOfTranscendental ↥F t
     (ht.restrictScalars (FaithfulSMul.algebraMap_injective ↥F ℂ))
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem isPrincipalIdealRing_TRng (ht : Transcendental ℂ t) :
     IsPrincipalIdealRing ↥(TRng F t) :=
   IsPrincipalIdealRing.of_surjective (TRngEquiv F t ht).toRingEquiv.toRingHom

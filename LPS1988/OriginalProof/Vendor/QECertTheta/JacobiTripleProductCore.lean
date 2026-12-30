@@ -34,6 +34,7 @@ Adapted for Lean 4.33.1 from:
 https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/jacobi-triple-product/solution.lean
 -/
 
+import Mathlib.Algebra.Order.SuccPred
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.RingTheory.PowerSeries.PiTopology
 public import Mathlib.RingTheory.PowerSeries.Inverse
@@ -750,7 +751,7 @@ lemma instIsTopologicalSemiringPiTop : @IsTopologicalSemiring R piTop _ :=
 lemma order_coeff_mul_pow_ge {x : R} (hx : x.constantCoeff = 0) (p : S) (n : ℕ) :
     (n : ℕ∞) ≤ ((p.coeff n) * x ^ n).order := by
   have h1 : (1 : ℕ∞) ≤ x.order :=
-    ENat.one_le_iff_ne_zero.mpr (PowerSeries.order_ne_zero_iff_constCoeff_eq_zero.mpr hx)
+    Order.one_le_iff_ne_zero.mpr (PowerSeries.order_ne_zero_iff_constCoeff_eq_zero.mpr hx)
   calc (n : ℕ∞) = n • (1 : ℕ∞) := by simp
     _ ≤ n • x.order := nsmul_le_nsmul_right h1 n
     _ ≤ (x ^ n).order := PowerSeries.le_order_pow x n
@@ -1304,14 +1305,14 @@ lemma summable_rhs_terms : letI := piTop;
     Summable (fun m : ℤ => PowerSeries.C (LaurentPolynomial.T m) * q ^ m.natAbs ^ 2) := by
   letI := piTop
   rw [PowerSeries.WithPiTopology.summable_iff_summable_coeff]
-  exact fun d => summable_of_finite_support (coeff_rhs_finite_support d)
+  exact fun d => summable_of_hasFiniteSupport (coeff_rhs_finite_support d)
 
 lemma order_neg_q_aI_pow_ge (ℓ : ℕ) :
     (ℓ : ℕ∞) ≤ ((-(q * aI)) ^ ℓ : R).order := by
   calc (ℓ : ℕ∞) = ℓ • (1 : ℕ∞) := (nsmul_one ℓ).symm
     _ ≤ ℓ • ((-(q * aI) : R).order) := by
         apply nsmul_le_nsmul_right
-        rw [ENat.one_le_iff_ne_zero, PowerSeries.order_neg,
+        rw [Order.one_le_iff_ne_zero, PowerSeries.order_neg,
             PowerSeries.order_ne_zero_iff_constCoeff_eq_zero]
         exact constantCoeff_q_mul_aI
     _ ≤ ((-(q * aI)) ^ ℓ : R).order := PowerSeries.le_order_pow _ _
@@ -1363,7 +1364,7 @@ lemma summable_product_terms : letI := piTop;
   rw [show piTop = PowerSeries.WithPiTopology.instTopologicalSpace (LaurentPolynomial ℤ) from rfl,
     PowerSeries.WithPiTopology.summable_iff_summable_coeff]
   intro d
-  apply summable_of_finite_support
+  apply summable_of_hasFiniteSupport
   exact (finite_support_set d).subset (fun ⟨m, ℓ⟩ hmem => by
     simp only [Function.mem_support, Set.mem_setOf_eq] at hmem ⊢
     by_contra h

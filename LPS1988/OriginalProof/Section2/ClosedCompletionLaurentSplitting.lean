@@ -156,7 +156,7 @@ theorem principalPartMap_mem_integers_iff_zero (δ : ℕ →₀ u.ResidueField) 
       (fun a b ha hb => (Valued.v.map_add a b).trans (max_le ha hb))
       ?_ fun j hj => ?_
     · show Valued.v (0 : u.adicCompletion) ≤ _
-      rw [_root_.map_zero]; exact WithZero.zero_le _
+      rw [_root_.map_zero]; exact zero_le
     · have hjJ : j < J := lt_of_le_of_ne
         (δ.support.le_max' j (Finset.mem_of_mem_erase hj)) (Finset.ne_of_mem_erase hj)
       show Valued.v (_ * _) ≤ _

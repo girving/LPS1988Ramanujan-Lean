@@ -7,7 +7,6 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_OModulePresheaf_hasDevissageStep
@@ -112,4 +111,3 @@ theorem solution
   P2mDevissageDriver.main π Q h0 hmono hext hInt
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_forall_coherent_of_forall_integral.solution

@@ -23,6 +23,10 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_exists_transcendental_isSeparable_of_finrank_kaehlerDifferential_eq_one
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import LPS1988.OriginalProof.Vendor.PicardScheme.NativeCurveInterfaces
+public import Mathlib.Tactic.Basify
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -125,7 +129,7 @@ private theorem rank_kaehler_eq_one_of_algEquiv {K : Type u} [Field K] {F : Type
   letI : Algebra L F := (e.symm : L →ₐ[K] F).toRingHom.toAlgebra
   haveI : IsScalarTower K L F :=
     IsScalarTower.of_algebraMap_eq fun k => by simp [RingHom.algebraMap_toAlgebra]
-  have e' : L ≃ₐ[L] F := { e.symm.toRingEquiv with commutes' := fun l => rfl }
+  have e' : L ≃ₐ[L] F := AlgEquiv.ofCommutes e.symm.toRingEquiv (fun l => rfl)
   haveI : Algebra.FormallyEtale L L := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
   haveI : Algebra.FormallyEtale L F := Algebra.FormallyEtale.of_equiv e'
   have h1 := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K L F).lift_rank_eq
@@ -150,7 +154,7 @@ private theorem assembly {K : Type u} [Field K] {F : Type v} [Field F] [Algebra 
     (hA3 : letI := (baseToFunctionField c).toAlgebra; Algebra.Transcendental K C.functionField) :
     IsCurveOver K F := by
   letI := (baseToFunctionField c).toAlgebra
-  let e : F ≃ₐ[K] C.functionField := AlgEquiv.ofRingEquiv (f := φ) hφ
+  let e : F ≃ₐ[K] C.functionField := AlgEquiv.ofCommutes (φ) hφ
   haveI : Algebra.EssFiniteType K F := (Algebra.EssFiniteType.iff_of_algEquiv e).mpr hA1
   haveI : Algebra.Transcendental K F := by
     rw [Algebra.transcendental_iff_not_isAlgebraic] at hA3 ⊢

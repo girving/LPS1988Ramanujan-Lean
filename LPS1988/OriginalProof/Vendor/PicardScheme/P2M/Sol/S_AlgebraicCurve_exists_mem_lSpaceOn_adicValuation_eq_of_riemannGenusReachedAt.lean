@@ -51,11 +51,11 @@ theorem exists_mem_lSpaceOn_adicValuation_eq' {K F : Type*} [Field K] [Field F] 
     apply hw
     have hαw : α w = 0 := if_neg hwv
     rw [hαw, Valuation.map_zero]
-    exact zero_le'
+    exact zero_le
   obtain ⟨f, hf⟩ := exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt h S hv₀ E α hα
   have hEv : E v = D v - 1 := by simp [E]
   have hEw : ∀ w, w ≠ v → E w = D w := fun w hw => by
-    rw [show E w = D w - Finsupp.single v (1 : ℤ) w from rfl, Finsupp.single_apply, if_neg (fun h => hw h.symm),
+    rw [show E w = D w - Finsupp.single v (1 : ℤ) w from rfl, Finsupp.single_apply, if_neg hw,
       sub_zero]
   have hfv : v.adicValuation (a - f) < v.adicValuation a := by
     have := hf v hv

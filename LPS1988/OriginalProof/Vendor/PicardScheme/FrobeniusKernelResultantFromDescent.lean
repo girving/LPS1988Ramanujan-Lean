@@ -58,4 +58,3 @@ theorem exists_kernel_resultant_of_semilinear_descent
 
 end LPS1988.OriginalProof.PicardFrobenius
 end
-#print axioms LPS1988.OriginalProof.PicardFrobenius.exists_kernel_resultant_of_semilinear_descent

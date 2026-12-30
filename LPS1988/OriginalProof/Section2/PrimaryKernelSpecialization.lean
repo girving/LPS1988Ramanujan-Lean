@@ -107,5 +107,3 @@ theorem finite_and_card_le_of_residual_kernel
 
 end LPS1988.OriginalProof.Section2.PrimaryKernelSpecialization
 
-#print axioms LPS1988.OriginalProof.Section2.PrimaryKernelSpecialization.map_aeval_of_torsion
-#print axioms LPS1988.OriginalProof.Section2.PrimaryKernelSpecialization.finite_and_card_le_of_residual_kernel

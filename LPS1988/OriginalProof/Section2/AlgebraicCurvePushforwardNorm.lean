@@ -9,6 +9,8 @@ is reused from the existing compiled project.
 -/
 module
 
+public import Mathlib.Algebra.GroupWithZero.Torsion
+public import Mathlib.RingTheory.NormalClosure
 public import LPS1988.OriginalProof.Section2.AlgebraicCurveCorrespondence
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import Mathlib.FieldTheory.SeparableClosure

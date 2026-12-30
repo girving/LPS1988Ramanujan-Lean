@@ -300,12 +300,12 @@ theorem finsupp_eq_sum_smul_single_sub {α : Type*} [DecidableEq α] (d : α →
   rw [Finsupp.finsetSum_apply]
   simp only [Finsupp.smul_apply, Finsupp.coe_sub, Pi.sub_apply, smul_eq_mul,
     Finsupp.single_apply, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero]
-  rw [Finset.sum_ite_eq' (d.support.erase Q) w (fun v => d v), Finset.sum_ite_irrel,
+  rw [Finset.sum_ite_eq (d.support.erase Q) w (fun v => d v), Finset.sum_ite_irrel,
     Finset.sum_const_zero, hS]
   by_cases hQw : Q = w
   · subst hQw
     simp
-  · rw [if_neg hQw, sub_zero]
+  · rw [if_neg (Ne.symm hQw), sub_zero]
     by_cases hw : w ∈ d.support
     · rw [if_pos (Finset.mem_erase.2 ⟨Ne.symm hQw, hw⟩)]
     · rw [if_neg (fun h => hw (Finset.mem_of_mem_erase h)), eq_comm]
@@ -350,7 +350,8 @@ theorem exists_good_twoPoint {τ₁ τ₂ : ℍ} (hne : D.pt τ₁ ≠ D.pt τ�
     · exact h2 h'
   have hgood : Good (CohCarrier.GammaH M H) ω₀ (Res D r) := ⟨hinv, hcusp, hloc⟩
   refine ⟨a⁻¹ • ω₀, (hgood.smul a⁻¹).congr_res fun τ => ?_⟩
-  simp only [Res, Pi.smul_apply, smul_eq_mul, Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_apply]
+  simp only [Res, Pi.smul_apply, smul_eq_mul, Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_apply,
+    eq_comm (a := D.pt τ)]
   by_cases h₁ : D.pt τ₁ = D.pt τ
   · have h₂ : D.pt τ₂ ≠ D.pt τ := fun h => hne (h₁.trans h.symm)
     rw [if_pos h₁, if_neg h₂, ← h₁, ← ha]

@@ -95,4 +95,3 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.o
     Function.Injective (K.aug π) :=
   Scheme.OrderedAffineCoverOf.Acyclic.aug_injective π K
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_aug_injective.solution

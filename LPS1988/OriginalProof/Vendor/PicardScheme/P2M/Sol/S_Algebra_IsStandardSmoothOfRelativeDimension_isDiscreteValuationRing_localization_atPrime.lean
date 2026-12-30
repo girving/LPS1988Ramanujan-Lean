@@ -7,6 +7,7 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.RingHom.StandardSmooth
 public import Mathlib.RingTheory.Unramified.LocalRing
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
@@ -16,6 +17,9 @@ public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -94,7 +98,7 @@ theorem atom_main
 
   let e : P ≃ₐ[k] Polynomial k :=
     (MvPolynomial.renameEquiv k (Equiv.equivPUnit.{1, 1} (Fin 1))).trans
-      (MvPolynomial.pUnitAlgEquiv.{u, 0} k)
+      (MvPolynomial.uniqueAlgEquiv k PUnit.{1})
   haveI : IsPrincipalIdealRing P := IsPrincipalIdealRing.of_surjective e.symm e.symm.surjective
   have hPnf : ¬ IsField P := fun h => Polynomial.not_isField (R := k) (e.symm.toMulEquiv.isField h)
 

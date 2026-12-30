@@ -457,7 +457,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
 variable (N) in
 theorem qParam_one_eq_pow (τ : ℍ) : Periodic.qParam 1 τ = Periodic.qParam N τ ^ N := by
   simp only [Periodic.qParam]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   push_cast
@@ -516,7 +516,8 @@ theorem map_P4 : P4.map (Int.castRingHom ℂ) = qExpansion 1 (E₄ : ℍ → ℂ
   split_ifs with h
   · simp
   · rw [show _root_.bernoulli 4 = -1 / 30 by
-      rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]]
+      rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]
+      norm_num]
     push_cast
     ring
 

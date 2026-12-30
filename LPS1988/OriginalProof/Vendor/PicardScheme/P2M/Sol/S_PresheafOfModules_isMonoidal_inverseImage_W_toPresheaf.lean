@@ -7,6 +7,8 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Localization
 public import Mathlib.CategoryTheory.Localization.Monoidal.Basic
 public import Mathlib.Tactic
@@ -120,4 +122,3 @@ theorem solution {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
     ((W (J := J) 𝒪).arrow_mk_iso_iff (Arrow.isoMk' (g ▷ d) (d ◁ g) (β_ g₁ d) (β_ g₂ d)
       (BraidedCategory.braiding_naturality_left g d).symm)).1 (W_whiskerRight 𝒪 R α g hg d)
 
-#print axioms P2MW.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf.solution

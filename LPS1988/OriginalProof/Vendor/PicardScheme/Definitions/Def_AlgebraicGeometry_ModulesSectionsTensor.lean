@@ -11,6 +11,10 @@ public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_PresheafOfModules_InternalHom
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000

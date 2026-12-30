@@ -5,10 +5,10 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_mem_p
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpace
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Lemma
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -160,4 +160,3 @@ theorem solution
         Function.Bijective fun g : Γ(X, V) => g • (M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (𝔓.σ i) : Γ(M, V)) :=
   AlgebraicGeometry.Scheme.Modules.PresChart.main 𝔓 i x
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_mem_preimage_basicOpen_iff.solution

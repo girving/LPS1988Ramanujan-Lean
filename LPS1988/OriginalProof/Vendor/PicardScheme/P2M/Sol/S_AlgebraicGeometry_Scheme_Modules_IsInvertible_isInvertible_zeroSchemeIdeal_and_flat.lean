@@ -24,6 +24,8 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Module_Flat_mem_nonZeroDivisors_and_flat_quotient_span_of_forall_isAlgClosed
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -363,7 +365,7 @@ theorem tmul_one_mem_nonZeroDivisors_of_isInvertible_comap
   letI algC : Algebra Γ(T, V) Γ(Spec (CommRingCat.of K), ⊤) := (xbar.appLE V ⊤ hUST).hom.toAlgebra
   have hcompat := appLE_SpecMap_fromSpec_comp_ΓSpecIso V K hUST
   let θ : Γ(Spec (CommRingCat.of K), ⊤) ≃ₐ[Γ(T, V)] K :=
-    AlgEquiv.ofRingEquiv (f := (Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv)
+    AlgEquiv.ofCommutes ((Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv)
       (fun a => by
         change (Scheme.ΓSpecIso (CommRingCat.of K)).hom ((xbar.appLE V ⊤ hUST) a) = algebraMap _ K a
         rw [← CommRingCat.comp_apply, hcompat]

@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_me
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpace
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -30,4 +29,3 @@ theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.mem_preimage_basicOpen
       ∃ U : X.Opens, x ∈ U ∧ ∀ V : X.Opens, V ≤ U →
         Function.Bijective fun g : Γ(X, V) => g • (M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (𝔓.σ i) : Γ(M, V)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_mem_preimage_basicOpen_iff.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.ProjPresentation.mem_preimage_basicOpen_iff

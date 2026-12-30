@@ -13,6 +13,7 @@ module
 public import LPS1988.OriginalProof.Section2.AlgebraicCurveDivisors
 public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
 public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Tactic.Linter.Style
 
 /-! # The original divisor function spaces
 

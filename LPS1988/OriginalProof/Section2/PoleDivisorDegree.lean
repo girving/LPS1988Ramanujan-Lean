@@ -8,6 +8,7 @@ Exact source retained under verification/resume-work/torsion/reduction-upstream/
 -/
 module
 
+import Mathlib.Algebra.Group.Submonoid.Defs
 public import LPS1988.OriginalProof.Section2.PlaceApproximation
 public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
 public import LPS1988.OriginalProof.Section2.AdelicBoundedQuotients
@@ -681,7 +682,7 @@ theorem AlgebraicCurve.Divisor.degree_le_finrank_adjoin_of_eq_max_neg_ord
         simp [this]
     have hsum_O : (∑ i, (⟨_, hμψT_mem i⟩ : vv.toValuationSubring)) = 0 := by
       refine Subtype.ext ?_
-      simp only [AddSubmonoidClass.coe_finset_sum, ZeroMemClass.coe_zero]
+      simp only [AddSubmonoidClass.coe_finsetSum, ZeroMemClass.coe_zero]
       simp only [mul_assoc]
       rw [← Finset.mul_sum, ← Finset.mul_sum, hsumF, mul_zero, mul_zero]
     have hres_sum : ∑ i, IsLocalRing.residue _ (⟨_, hμψT_mem i⟩ : vv.toValuationSubring) = 0 := by

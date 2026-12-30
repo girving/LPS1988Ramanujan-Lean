@@ -32,4 +32,3 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse
     ∃ M : X.Modules, AlgebraicGeometry.Scheme.Modules.IsInvertible M ∧
       Nonempty (L ⊗ M ≅ 𝟙_ X.Modules) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse

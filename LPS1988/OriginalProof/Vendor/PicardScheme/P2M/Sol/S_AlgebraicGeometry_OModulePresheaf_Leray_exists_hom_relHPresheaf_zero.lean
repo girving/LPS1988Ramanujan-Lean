@@ -7,6 +7,8 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -260,4 +262,3 @@ theorem solution
   ⟨RelHZero.relHZeroHom K' p πZ, fun U => (RelHZero.relHEquiv K' p πZ U).bijective,
     RelHZero.relAug_relHZeroHom_mk K' p πZ⟩
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero.solution

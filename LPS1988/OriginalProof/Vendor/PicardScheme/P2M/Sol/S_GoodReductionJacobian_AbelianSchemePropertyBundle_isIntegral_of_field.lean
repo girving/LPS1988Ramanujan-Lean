@@ -17,6 +17,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsRegularLocalRing_isDomain
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -48,4 +49,3 @@ theorem solution {k : Type u} [Field k] {J : Scheme.{u}} {f : J ⟶ Spec (CommRi
       exact IsRegularLocalRing.isDomain _
 
 
-#print axioms P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field.solution

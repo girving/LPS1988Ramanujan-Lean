@@ -340,7 +340,7 @@ theorem eval_pi_single_of_isHomogeneous {σ : Type*} [Fintype σ] [DecidableEq �
         rw [Finsupp.single_apply]
         split_ifs with hji
         · rw [hji]
-        · exact hdj i (Ne.symm hji)
+        · exact hdj i hji
       have hdeg : d.degree = n := by
         rw [Finsupp.degree_eq_weight_one]; exact hP (mem_support_iff.mp hd)
       have hdjn : d j = n := by
@@ -362,7 +362,7 @@ theorem eval_pi_single_of_isHomogeneous {σ : Type*} [Fintype σ] [DecidableEq �
       have hne : d ≠ Finsupp.single j n := by
         intro h
         apply hi
-        rw [h, Finsupp.single_apply, if_neg (Ne.symm hij)]
+        rw [h, Finsupp.single_apply, if_neg hij]
       rw [hprod, mul_zero, if_neg hne]
   rw [Finset.sum_congr rfl key, Finset.sum_ite_eq']
   split_ifs with h
@@ -502,12 +502,7 @@ end P2mDfrsepQ
 end
 end P2MW.S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius
 
-#print axioms P2MW.S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.P2mDfrsepQ.EndR.val_aeval
 
-#print axioms P2MW.S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.P2mDfrsepQ.endAeval_mul
 
-#print axioms P2MW.S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.P2mDfrsepQ.kerEquiv
 
-#print axioms P2MW.S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.P2mDfrsepQ.induces_endAeval
 
-#print axioms P2MW.S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.P2mDfrsepQ.forms_of_homogeneous

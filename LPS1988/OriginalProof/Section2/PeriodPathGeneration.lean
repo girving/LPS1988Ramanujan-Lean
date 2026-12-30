@@ -9,6 +9,7 @@ finite dimensionality deduction are reused from the checked project.
 -/
 module
 
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.ActualPeriodSpace
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -154,13 +155,13 @@ theorem addSubgroupClosure_range_periodAlongOf_eq_top (Γ : Subgroup SL(2, ℤ))
       rw [LinearMap.sub_apply, this, sub_self]
     exact sub_eq_zero.mp (hext _ h0)
 
-  let G : (κ → ℂ) → (κ → ℂ) := fun z => T (∑ k, ModularCurve.periodAlongOf Γ I (ofComplex (z k)))
+  let G : (κ → ℂ) → (κ → ℂ) := fun z => T (∑ k, ModularCurve.periodAlongOf Γ UpperHalfPlane.I (ofComplex (z k)))
   have hGmem : ∀ z, G z ∈ H.map T := fun z =>
     AddSubgroup.mem_map.mpr ⟨_, AddSubgroup.sum_mem _ (fun k _ =>
-      AddSubgroup.subset_closure ⟨(I, ofComplex (z k)), rfl⟩), rfl⟩
-  have hGj : ∀ z j, G z j = ∑ k, ((prim Γ (vec j) ∘ ofComplex) (z k) - prim Γ (vec j) I) := by
+      AddSubgroup.subset_closure ⟨(UpperHalfPlane.I, ofComplex (z k)), rfl⟩), rfl⟩
+  have hGj : ∀ z j, G z j = ∑ k, ((prim Γ (vec j) ∘ ofComplex) (z k) - prim Γ (vec j) UpperHalfPlane.I) := by
     intro z j
-    change (∑ k, ModularCurve.periodAlongOf Γ I (ofComplex (z k))) (vec j) = _
+    change (∑ k, ModularCurve.periodAlongOf Γ UpperHalfPlane.I (ofComplex (z k))) (vec j) = _
     rw [LinearMap.coe_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [periodAlongOf_eq_prim_sub]
@@ -171,11 +172,11 @@ theorem addSubgroupClosure_range_periodAlongOf_eq_top (Γ : Subgroup SL(2, ℤ))
     rw [hasStrictFDerivAt_pi']
     intro j
     have hfun : (fun z => G z j) =
-        fun z => ∑ k, ((prim Γ (vec j) ∘ ofComplex) (z k) - prim Γ (vec j) I) :=
+        fun z => ∑ k, ((prim Γ (vec j) ∘ ofComplex) (z k) - prim Γ (vec j) UpperHalfPlane.I) :=
       funext fun z => hGj z j
     rw [hfun]
     have hk : ∀ k ∈ (Finset.univ : Finset κ), HasStrictFDerivAt
-        (fun z : κ → ℂ => (prim Γ (vec j) ∘ ofComplex) (z k) - prim Γ (vec j) I)
+        (fun z : κ → ℂ => (prim Γ (vec j) ∘ ofComplex) (z k) - prim Γ (vec j) UpperHalfPlane.I)
         ((ContinuousLinearMap.proj k : (κ → ℂ) →L[ℂ] ℂ).smulRight ((vec j) (pt k))) z₀ := by
       intro k _
       have h1 : HasStrictDerivAt (prim Γ (vec j) ∘ ofComplex) ((vec j) (pt k)) (z₀ k) :=
@@ -183,7 +184,7 @@ theorem addSubgroupClosure_range_periodAlongOf_eq_top (Γ : Subgroup SL(2, ℤ))
       have h2 : HasStrictFDerivAt (fun z : κ → ℂ => z k)
           (ContinuousLinearMap.proj k : (κ → ℂ) →L[ℂ] ℂ) z₀ :=
         (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : κ => ℂ) k).hasStrictFDerivAt
-      have h3 := (h1.hasStrictFDerivAt.comp z₀ h2).sub_const (prim Γ (vec j) I)
+      have h3 := (h1.hasStrictFDerivAt.comp z₀ h2).sub_const (prim Γ (vec j) UpperHalfPlane.I)
       convert h3 using 1; rfl
     have hsum := HasStrictFDerivAt.fun_sum hk
     convert hsum using 1

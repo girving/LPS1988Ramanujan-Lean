@@ -97,5 +97,3 @@ end Torus
 
 end LPS1988.OriginalProof.Section2.TateTorsionCardinality
 
-#print axioms LPS1988.OriginalProof.Section2.TateTorsionCardinality.natCard_torsionBy_of_basis_and_projection
-#print axioms LPS1988.OriginalProof.Section2.TateTorsionCardinality.exists_proj_eq_of_periodMap

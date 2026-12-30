@@ -8,6 +8,11 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 -/
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RigidifiedPlainDescent
+public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.ChosenPullback
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option autoImplicit false
@@ -169,4 +174,3 @@ end
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_gluing_openCover_of_bijective_sections.ExZar"
 
 end P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_gluing_openCover_of_bijective_sections
-#print axioms P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_gluing_openCover_of_bijective_sections.ExZar.chosenPullback₃

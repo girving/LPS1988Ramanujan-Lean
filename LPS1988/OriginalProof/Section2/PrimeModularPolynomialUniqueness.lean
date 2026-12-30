@@ -81,11 +81,8 @@ open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.PrimeModularPolyn
 theorem sourceTheorem (p : ℕ) [hp : Fact (Nat.Prime p)] (d d' : ModularPolynomialData p) : d = d' :=
   ModularCurve.ModularPolynomialData.eq_of_prime p d d'
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.ModularPolynomialData.eq_of_prime := sourceTheorem
-#print axioms _root_.ModularCurve.ModularPolynomialData.eq_of_prime
 
 
 alias _root_.ModularCurve.phiIrreducible_of_prime := LPS1988.OriginalProof.Section2.PrimeModularPolynomialUniqueness.Source.ModularCurve.phiIrreducible_of_prime
-#print axioms _root_.ModularCurve.phiIrreducible_of_prime

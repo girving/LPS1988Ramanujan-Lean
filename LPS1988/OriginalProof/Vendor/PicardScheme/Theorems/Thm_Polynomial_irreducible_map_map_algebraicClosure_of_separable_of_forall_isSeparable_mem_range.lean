@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_Polynomial_irreducible_map_map_algebraicClosure_of_s
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
 
@@ -29,4 +28,3 @@ theorem Polynomial.irreducible_map_map_algebraicClosure_of_separable_of_forall_i
     (hroot : F.eval₂ (MvPolynomial.aeval x : MvPolynomial (Fin d) K →ₐ[K] L).toRingHom y = 0) :
     Irreducible (F.map (MvPolynomial.map (algebraMap K (AlgebraicClosure K)))) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range.solution
 
-#print axioms Polynomial.irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range

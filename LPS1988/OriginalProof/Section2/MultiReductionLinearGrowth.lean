@@ -416,4 +416,3 @@ theorem LinearEquiv.exists_forall_finrank_inf_map_pow_add_finrank_inf_le
   omega
 
 
-#print axioms LinearEquiv.exists_forall_finrank_inf_map_pow_add_finrank_inf_le

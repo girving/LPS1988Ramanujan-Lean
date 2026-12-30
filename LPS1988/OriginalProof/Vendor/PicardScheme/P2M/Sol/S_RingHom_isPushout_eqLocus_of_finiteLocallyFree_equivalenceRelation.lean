@@ -7,6 +7,9 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.RingTheory.Flat.Localization
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.RingHom.Finite
 public import Mathlib.Algebra.Category.Ring.Constructions
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
@@ -27,6 +30,38 @@ public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import Mathlib.Algebra.Module.Submodule.Union
 public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Measurability.Init
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -838,7 +873,7 @@ theorem charpoly_map_algebraMap_eq_map (f : A) :
 
   obtain ⟨c, θ, hcs, hct, hθl, hθr⟩ := exists_theta (t := t) hgen hequiv
   let θ' : P₂ A B ≃ₐ[B] P₁ t :=
-    AlgEquiv.ofRingEquiv (f := θ) (fun b => by
+    AlgEquiv.ofCommutes (θ) (fun b => by
       rw [algebraMap_P₁_apply, ← hθl b]
       rfl)
   have key := L1_algEquiv B (P₂ A B) r hr₂ (P₁ t) hr₁' θ' ((1 : B) ⊗ₜ[A] t f)
@@ -1595,7 +1630,7 @@ theorem exists_antipodeAlgEquiv : ∃ ι : B ≃ₐ[A] Tgt t,
       (by rw [RingHom.comp_assoc, hιt, hιs, RingHom.id_comp])
   have hinv : Function.Involutive ι := fun b => RingHom.congr_fun hιι b
   let e : B ≃+* Tgt t := (RingEquiv.ofBijective ι hinv.bijective).trans (Tgt.of t)
-  refine ⟨AlgEquiv.ofRingEquiv (f := e) (fun a => ?_), fun a => ?_, fun a => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes (e) (fun a => ?_), fun a => ?_, fun a => ?_⟩
   · change Tgt.of t (ι (algebraMap A B a)) = algebraMap A (Tgt t) a
     rw [Tgt.algebraMap_apply]
     exact congrArg _ (RingHom.congr_fun hιs a)
@@ -1700,7 +1735,7 @@ theorem L4b_exists_prime_of_comap_eq_of_isMaximal (q q' : Ideal A) [hq : q.IsMax
       PrimeSpectrum.ext_iff, PrimeSpectrum.comap_asIdeal]
   have hKprime : ∀ I ∈ K, I.IsPrime := fun I hI => by
     obtain ⟨𝔯, -, rfl⟩ := (hKmem I).1 hI
-    exact Ideal.comap_isPrime t 𝔯.asIdeal
+    exact Ideal.comap_isPrime 𝔯.asIdeal t
 
   have havoid : ¬ ((q' : Set A) ⊆ ⋃ I ∈ (↑K : Set (Ideal A)), (I : Set A)) := by
     rw [Ideal.subset_union_prime q' q' (fun I hI _ _ => hKprime I hI)]
@@ -1719,7 +1754,7 @@ theorem L4b_exists_prime_of_comap_eq_of_isMaximal (q q' : Ideal A) [hq : q.IsMax
     obtain ⟨𝔐, h𝔐max, hf𝔐⟩ := exists_max_ideal_of_mem_nonunits hu
     set 𝔯 : Ideal B := 𝔐.comap ((Algebra.TensorProduct.includeRight : B →ₐ[A] (A ⧸ q) ⊗[A] B) :
       B →+* (A ⧸ q) ⊗[A] B) with h𝔯
-    have h𝔯prime : 𝔯.IsPrime := Ideal.comap_isPrime _ 𝔐
+    have h𝔯prime : 𝔯.IsPrime := Ideal.comap_isPrime 𝔐 _
     have h𝔯s : 𝔯.comap (algebraMap A B) = q :=
       comap_comap_includeRight_eq B q 𝔐 h𝔐max.ne_top
     have htf : t f ∈ 𝔯 := by
@@ -2457,7 +2492,7 @@ theorem local_package (P : Ideal C) [P.IsMaximal] :
     rw [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
       mem_nonunits_iff, isUnit_map_iff]
   rw [h2]
-  exact Localization.AtPrime.comap_maximalIdeal (I := P)
+  exact Localization.AtPrime.under_maximalIdeal (I := P)
 
 end localPackage
 p2m_reactivate "P2MW.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotFLF.Tgt P2MW.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotFLF.L1 P2MW.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotFLF.L8 P2MW.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotFLF.L7 P2MW.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotFLF"
@@ -2496,4 +2531,3 @@ theorem solution
   exact ⟨hfin, hproj, hff, isPushout_of_bijective_theta t hinv₁ hbij⟩
 
 
-#print axioms P2MW.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.solution

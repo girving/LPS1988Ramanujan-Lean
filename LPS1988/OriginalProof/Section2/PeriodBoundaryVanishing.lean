@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import Mathlib.Analysis.Complex.Liouville
 public import LPS1988.OriginalProof.Section2.ModularFundamentalGreen
 public import LPS1988.OriginalProof.Section2.ModularSidePairing
@@ -294,7 +295,7 @@ theorem hasFDerivAt_mul_holo {V₀ G : ℂ → ℂ} {z K G' : ℂ} (hV : HasDeri
       z := (hV.mul hG).hasFDerivAt.restrictScalars ℝ
   refine h.congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
   rw [D_apply, ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul]
+    one_apply_eq_self, smul_eq_mul]
   ring
 
 end Primitive

@@ -87,4 +87,3 @@ theorem solution
       = OModulePresheaf.Leray.biAug p πZ K K' (b + 1) ∘ₗ (OModulePresheaf.unit (p ≫ πZ)).d K' b :=
   dV_comp_biAug' p πZ K K' b
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug.solution

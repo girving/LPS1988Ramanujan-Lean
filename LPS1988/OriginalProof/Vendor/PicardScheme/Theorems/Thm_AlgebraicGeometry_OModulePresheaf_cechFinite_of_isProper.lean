@@ -28,4 +28,3 @@ theorem AlgebraicGeometry.OModulePresheaf.cechFinite_of_isProper
     (F : OModulePresheaf π) (hc : F.IsCoherent) (hq : F.IsQuasicoherent) (K : V.OrderedAffineCover) :
     F.CechFinite K := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_isProper.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.cechFinite_of_isProper

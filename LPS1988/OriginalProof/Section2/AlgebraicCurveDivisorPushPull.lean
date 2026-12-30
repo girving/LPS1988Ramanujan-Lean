@@ -93,7 +93,7 @@ theorem pushforward_apply [DecidableEq (Place K F)] (D : Divisor K F') (v : Plac
   classical
   rw [pushforward, Finsupp.liftAddHom_apply, Finsupp.sum_apply, Finsupp.sum]
   refine Finset.sum_congr rfl fun w _ => ?_
-  simp [Finsupp.single_apply]
+  simp [Finsupp.single_apply, eq_comm]
 
 variable (K F F') in
 

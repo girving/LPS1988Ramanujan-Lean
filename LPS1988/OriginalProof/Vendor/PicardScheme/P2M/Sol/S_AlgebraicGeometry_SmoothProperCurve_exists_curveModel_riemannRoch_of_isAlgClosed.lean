@@ -16,6 +16,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_exists_curveModel_iso_pullback_of_isAlgClosed
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_exists_canonicalDivisor_genus_riemannRoch
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import LPS1988.OriginalProof.Vendor.PicardScheme.NativeRiemannRoch
 
 @[expose] public section
 set_option maxHeartbeats 1200000

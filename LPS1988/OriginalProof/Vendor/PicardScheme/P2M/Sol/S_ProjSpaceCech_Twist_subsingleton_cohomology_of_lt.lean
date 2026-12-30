@@ -5,9 +5,28 @@ Pinned source: P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_of_lt.lean
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Algebra.Order.Floor.Extended
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Algebra.Order.Interval.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.Normed.Unbundled.GelfandRadiusNorm
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+public import Mathlib.Data.NNRat.Floor
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Euclidean.Volume.Basic
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.NumberTheory.LucasLehmer
+public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.RingTheory.Radical.NatInt
+public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -59,4 +78,3 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) {i : ℕ}
 
 end
 
-#print axioms P2MW.S_ProjSpaceCech_Twist_subsingleton_cohomology_of_lt.solution

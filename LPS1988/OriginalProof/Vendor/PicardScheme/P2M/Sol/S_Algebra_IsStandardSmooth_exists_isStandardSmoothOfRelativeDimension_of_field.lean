@@ -9,6 +9,7 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import Mathlib.RingTheory.Smooth.StandardSmooth
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -26,4 +27,3 @@ theorem solution
   exact ⟨P.dimension, ⟨ι, σ, hσ, hι, P, rfl⟩⟩
 
 
-#print axioms P2MW.S_Algebra_IsStandardSmooth_exists_isStandardSmoothOfRelativeDimension_of_field.solution

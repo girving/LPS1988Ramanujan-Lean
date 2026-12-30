@@ -250,7 +250,7 @@ theorem exists_rescale {L : Type*} [Field L] (A : ValuationSubring L) {p : L[X]}
     · rw [inv_mul_le_one₀ (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hc0))]
       exact hmax i hi
     · rw [Polynomial.notMem_support_iff.mp hi, map_zero, mul_zero]
-      exact zero_le'
+      exact zero_le
   refine ⟨(p.coeff i₀)⁻¹, inv_ne_zero hc0, fun i => ⟨_, hmem i⟩, fun i => rfl, i₀, ?_⟩
   ext
   simp [hc0]
@@ -302,8 +302,8 @@ theorem main (R : RegularProlongation A F Fbar)
     exact one_ne_zero (by exact_mod_cast this)
   have hpbar : pbar.coeff i₀ = 1 := by
     simp only [pbar, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
-    rw [Finset.sum_eq_single i₀, if_pos rfl, hi₀, map_one]
-    · intro j _ hj; exact if_neg hj
+    rw [Finset.sum_eq_single i₀, Finsupp.single_eq_same, hi₀, map_one]
+    · intro j _ hj; exact Finsupp.single_eq_of_ne (Ne.symm hj)
     · intro h; exact absurd hi₀mem h
   have hpbar0 : pbar ≠ 0 := fun h => by simp [h] at hpbar
   have hres_q₀_ne : R.residue q₀ ≠ 0 := by

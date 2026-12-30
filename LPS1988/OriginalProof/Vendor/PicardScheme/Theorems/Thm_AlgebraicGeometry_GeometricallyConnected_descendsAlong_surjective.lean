@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlo
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective
 
@@ -20,4 +19,3 @@ open CategoryTheory MorphismProperty AlgebraicGeometry
 theorem AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective :
     DescendsAlong (@GeometricallyConnected : MorphismProperty Scheme.{u}) @Surjective := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.solution
 
-#print axioms AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective

@@ -238,7 +238,7 @@ theorem exists_forgetConstants_restrict_eq
       ((algebraMap F⟮b⟯ F').comp (algebraMap C F⟮b⟯)).codRestrict A.toSubring hCA with hψdef
     have hψ : ∀ c : C, (ψ c : F') = ((c : F⟮b⟯) : F') := fun c => rfl
     set P : Ideal C := (IsLocalRing.maximalIdeal A).comap ψ with hPdef
-    haveI hPprime : P.IsPrime := Ideal.comap_isPrime ψ _
+    haveI hPprime : P.IsPrime := Ideal.comap_isPrime _ ψ
     set πL : F⟮b⟯ := algebraMap F F⟮b⟯ π with hπLdef
     have hπLF : ((πL : F⟮b⟯) : F') = πF := by
       rw [hπLdef, hπFdef, IsScalarTower.algebraMap_apply F F⟮b⟯ F']; rfl

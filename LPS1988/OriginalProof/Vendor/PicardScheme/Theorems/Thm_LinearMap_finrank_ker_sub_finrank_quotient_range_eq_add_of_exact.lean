@@ -6,7 +6,6 @@ Pinned source: Theorems/Thm_LinearMap_finrank_ker_sub_finrank_quotient_range_eq_
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_LinearMap_finrank_ker_sub_finrank_quotient_range_eq_add_of_exact
 

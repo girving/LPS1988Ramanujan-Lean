@@ -71,5 +71,3 @@ theorem jZero_sub_1728 (t : K) (ht : t ≠ 0) (ht1 : t - 1 ≠ 0) :
 
 end Model
 end ModularCurve.LevelFour
-#print axioms ModularCurve.LevelFour.fourValue_jZero_jTwo
-#print axioms ModularCurve.LevelFour.jZero_sub_1728

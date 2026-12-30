@@ -78,7 +78,7 @@ theorem isFrobeniusEndo : IsFrobeniusEndo (Nat.card k) φ := by
   constructor
   · intro x
     refine IntermediateField.adjoin_induction (F := K)
-      (p := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
+      (motive := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
     · rintro _ ⟨x₀, rfl⟩
       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
     · intro c
@@ -91,7 +91,7 @@ theorem isFrobeniusEndo : IsFrobeniusEndo (Nat.card k) φ := by
       exact ⟨a * b, by rw [map_mul, ha, hb, mul_pow]⟩
   · intro y
     refine IntermediateField.adjoin_induction (F := K)
-      (p := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
+      (motive := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
     · rintro _ ⟨x₀, rfl⟩
       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
     · intro c

@@ -42,5 +42,3 @@ theorem nonempty_pullback_mul_mul_tensor_iso
 
 end LPS1988.OriginalProof.Vendor.PicardScheme.ThreeSlice
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.ThreeSlice.curvePicardRepresentability
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.ThreeSlice.nonempty_pullback_mul_mul_tensor_iso

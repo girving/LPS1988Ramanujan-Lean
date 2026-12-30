@@ -5,6 +5,7 @@ Source P2M/Sol/S_AlgebraicGeometry_GeometricallyConnected_of_comp_of_surjective.
 module
 public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 4000000

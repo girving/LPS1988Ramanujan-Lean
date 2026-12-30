@@ -84,7 +84,8 @@ theorem finite_setOf_deg_eq [Finite K] (d : ℕ) :
     {v : Place K K⟮t⟯ | v.deg = d}.Finite := by
   let P : Type _ := {p : K[X] // Irreducible p ∧ p.natDegree = d}
   have : Finite P :=
-    ((finite_setOf_natDegree_le K d).subset fun p hp => hp.2.le).to_subtype
+    ((finite_setOf_natDegree_le K d).subset (t := {p : K[X] | Irreducible p ∧ p.natDegree = d})
+      (Set.subset_def.mpr fun p hp => (And.right hp).le)).to_subtype
   let f : P → Place K K⟮t⟯ := fun p => polynomialPlace t ht p.1 p.2.1
   refine ((Set.finite_range f).union (Set.finite_singleton (inftyPlace t ht))).subset ?_
   intro v hv

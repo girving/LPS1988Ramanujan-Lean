@@ -79,4 +79,3 @@ theorem solution {k A B K : Type u} [Field k]
   exact lt_irrefl _ hlt
 
 
-#print axioms P2MW.S_AlgHom_injective_of_finite_of_isFractionRing.solution

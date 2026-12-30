@@ -10,6 +10,8 @@ module
 public import Mathlib.RingTheory.Unramified.Field
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -68,4 +70,3 @@ theorem solution
   have hKF : Algebra.IsAlgebraic K F := Algebra.IsAlgebraic.trans (R := K) (S := K⟮t⟯) (A := F)
   exact Algebra.transcendental_iff_not_isAlgebraic.mp ‹Algebra.Transcendental K F› hKF
 
-#print axioms solution

@@ -12,6 +12,8 @@ module
 
 public import LPS1988.OriginalProof.Section2.PlaceRamificationSum
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
+public import Mathlib.Tactic.Linter.Style
 
 /-! # Local valuation-ring and residue helpers for native differentials
 

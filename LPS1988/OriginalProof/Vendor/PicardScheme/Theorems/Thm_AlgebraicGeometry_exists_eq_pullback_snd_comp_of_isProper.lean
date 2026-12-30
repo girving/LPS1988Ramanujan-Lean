@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isP
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
 
@@ -30,4 +29,3 @@ theorem AlgebraicGeometry.exists_eq_pullback_snd_comp_of_isProper
       Category.comp_id]) ≫ f = x ≫ z₀) :
     ∃ g : Y ⟶ Z, f = pullback.snd x y ≫ g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper.solution
 
-#print axioms AlgebraicGeometry.exists_eq_pullback_snd_comp_of_isProper

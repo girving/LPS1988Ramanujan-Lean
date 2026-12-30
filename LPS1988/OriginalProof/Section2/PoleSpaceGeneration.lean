@@ -123,4 +123,3 @@ theorem exists_forall_mem_span_pow_mul_of_forall_ord_nonneg
 
 end LPS1988.OriginalProof.Section2.AlgebraicCurve
 
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.exists_forall_mem_span_pow_mul_of_forall_ord_nonneg

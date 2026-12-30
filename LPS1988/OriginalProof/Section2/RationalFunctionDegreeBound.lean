@@ -33,5 +33,3 @@ theorem finrank_div_le_max_natDegree (p q : K[X]) (hp : p ≠ 0) (hq : q ≠ 0) 
     (natDegree_le_of_dvd (denom_div_dvd p q) hq)
 
 end RatFunc
-#print axioms RatFunc.transcendental_div_of_natDegree_lt
-#print axioms RatFunc.finrank_div_le_max_natDegree

@@ -216,7 +216,6 @@ theorem sourceTheorem {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] (ζ : Kˣ)
         ∏ b ∈ Finset.range p, (Polynomial.X - Polynomial.C (qTwist (ζ ^ b) (jqModC K))) :=
   ModularCurve.StarBank.press p ζ hζ hR
 
-#print axioms sourceTheorem
 
 end
 end LPS1988.OriginalProof.Section2.ModularPolynomialRootPress.Source

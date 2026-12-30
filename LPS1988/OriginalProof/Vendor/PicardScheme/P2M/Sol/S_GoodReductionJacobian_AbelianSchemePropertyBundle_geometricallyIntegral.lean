@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_GoodReductionJacobian_AbelianSchemePropertyBundle_geome
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_JacJ1Iface
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
@@ -176,4 +175,3 @@ theorem solution
   haveI : IsIntegral (pullback f y) := isIntegral_of_smooth_of_connectedSpace (pullback.snd f y)
   exact IsIntegral.of_isIso h.isoPullback.inv
 
-#print axioms P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral.solution

@@ -39,4 +39,3 @@ theorem GoodReductionJacobian.RelativeGroupLaw.etale_endKerStr_endAeval_of_map_m
     Etale (L.endKerStr (L.endAeval hc π G)) := by p2m_exact_reverting @_root_.P2MW.S_GoodReductionJacobian_RelativeGroupLaw_etale_endKerStr_endAeval_of_map_maximalIdeal_le_sq.solution
 
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.etale_endKerStr_endAeval_of_map_maximalIdeal_le_sq

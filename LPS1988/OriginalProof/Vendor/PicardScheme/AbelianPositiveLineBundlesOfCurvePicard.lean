@@ -3,13 +3,9 @@ Copyright 2026 Anthropic, PBC. See retained upstream notices.
 Adapted from the ordinary and symmetric positive-coefficient line bundle results in P2M/Sol at commit 9e5f05a13048588eeef806e16f4cb2161801bc8a. Apache-2.0, see LICENSE.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_JacJ1Iface
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
@@ -188,5 +184,3 @@ theorem exists_positive_euler_polynomial_of_curvePicard
 
 end LPS1988.OriginalProof.Vendor.PicardScheme.AbelianPositivity
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.AbelianPositivity.exists_positive_euler_polynomial_of_curvePicard
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.AbelianPositivity.exists_symmetric_positive_euler_polynomial_of_curvePicard

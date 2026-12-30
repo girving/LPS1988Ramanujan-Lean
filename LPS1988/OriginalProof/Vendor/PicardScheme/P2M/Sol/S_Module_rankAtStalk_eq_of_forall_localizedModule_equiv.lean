@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import Mathlib.RingTheory.Artinian.Module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -163,4 +166,3 @@ theorem solution
   exact ⟨(e₁ ≪≫ₗ e₂ ≪≫ₗ e₃ ≪≫ₗ e₄.symm ≪≫ₗ e₅.symm).restrictScalars k⟩
 
 
-#print axioms P2MW.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv.solution

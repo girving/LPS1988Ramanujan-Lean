@@ -54,4 +54,3 @@ theorem solution
   intro J hJ
   exact Scheme.Modules.zeroSchemeIdeal_le fun U => (ZSCompSol.coeffIdeal_comp_le s f U.1).trans (hJ U)
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le.solution

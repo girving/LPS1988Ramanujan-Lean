@@ -28,4 +28,3 @@ theorem abelianEndomorphismDegreeLaws_of_isAlgClosed (K : Type*) [Field K] [IsAl
 
 end ModularCurve.ResidualCurve
 
-#print axioms ModularCurve.ResidualCurve.abelianEndomorphismDegreeLaws_of_isAlgClosed

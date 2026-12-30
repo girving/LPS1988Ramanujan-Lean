@@ -27,4 +27,3 @@ theorem AlgebraicGeometry.isIntegral_of_isLocallyNoetherian_of_connectedSpace_of
     (h : ∀ x : X, IsDomain (X.presheaf.stalk x)) : IsIntegral X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk.solution
 
 
-#print axioms AlgebraicGeometry.isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk

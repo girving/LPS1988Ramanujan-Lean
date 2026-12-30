@@ -9,6 +9,8 @@ module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_MumfordTruncation
 public import Mathlib.RingTheory.Noetherian.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 4000000

@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quot
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one
 
@@ -23,4 +22,3 @@ theorem Ideal.exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one
     (m₀ m₁ : Ideal A) [m₀.IsMaximal] [m₁.IsMaximal] :
     ∃ P : Ideal A, P.IsPrime ∧ P ≤ m₀ ∧ P ≤ m₁ ∧ ringKrullDim (A ⧸ P) = 1 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one.solution
 
-#print axioms Ideal.exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one

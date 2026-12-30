@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.Tactic.TypeStar
 
 /-! # Descent of a Galois-invariant linear functional
 

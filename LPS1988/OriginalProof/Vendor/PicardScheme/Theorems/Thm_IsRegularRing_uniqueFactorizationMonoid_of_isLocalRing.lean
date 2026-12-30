@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRi
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
 
@@ -20,4 +19,3 @@ theorem IsRegularRing.uniqueFactorizationMonoid_of_isLocalRing
     (R : Type*) [CommRing R] [IsDomain R] [IsLocalRing R] [IsRegularRing R] :
     UniqueFactorizationMonoid R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing.solution
 
-#print axioms IsRegularRing.uniqueFactorizationMonoid_of_isLocalRing

@@ -32,6 +32,3 @@ theorem cayley_generates {p : ℕ} (a : LPSResiduePrime p) :
   cayley_generates_of_spectral a (cayley_zeroSumBound a)
 
 end LPS1988.OriginalProof.Section2.GeneralLPS
-#print axioms LPS1988.OriginalProof.Section2.GeneralLPS.representation_deviation_bound
-#print axioms LPS1988.OriginalProof.Section2.GeneralLPS.cayley_zeroSumBound
-#print axioms LPS1988.OriginalProof.Section2.GeneralLPS.cayley_generates

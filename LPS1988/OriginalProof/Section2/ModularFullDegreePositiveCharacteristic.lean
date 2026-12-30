@@ -38,4 +38,3 @@ theorem modularFullDegree_of_isAlgClosed
   exact hdegree
 
 end ModularCurve
-#print axioms ModularCurve.modularFullDegree_of_isAlgClosed

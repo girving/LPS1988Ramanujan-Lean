@@ -366,8 +366,6 @@ theorem sourceTheorem (p : ℕ) [Fact p.Prime] {M : Type}
   obtain ⟨b⟩ := TateModule.nonempty_basis_of_card_torsionBy p r hcard
   exact natCard_primaryComponent_eq hcard α b hdet
 
-#print axioms sourceTheorem
 
 alias _root_.TateModule.natCard_primaryComponent_ker_eq_pow_valuation_det := sourceTheorem
-#print axioms _root_.TateModule.natCard_primaryComponent_ker_eq_pow_valuation_det
 

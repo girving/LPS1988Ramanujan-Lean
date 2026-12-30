@@ -89,4 +89,3 @@ theorem RationalFunctionField.subsingleton_setOf_forall_ne_ofHeightOneSpectrum
   exact (h v hv).trans (h w hw).symm
 
 end LPS1988.OriginalProof.Section2.AlgebraicCurve
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.Place.exists_ord_mul_eq_order_of_algHom_laurentSeries

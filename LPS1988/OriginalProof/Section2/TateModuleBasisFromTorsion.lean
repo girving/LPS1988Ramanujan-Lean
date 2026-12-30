@@ -247,5 +247,4 @@ theorem sourceTheorem (p : ℕ) [Fact p.Prime] {M : Type} [AddCommGroup M] (r : 
   ⟨PDAux1.F1Sol.basisOfCardPow hcard⟩
 
 alias _root_.TateModule.nonempty_basis_of_card_torsionBy := sourceTheorem
-#print axioms _root_.TateModule.nonempty_basis_of_card_torsionBy
 

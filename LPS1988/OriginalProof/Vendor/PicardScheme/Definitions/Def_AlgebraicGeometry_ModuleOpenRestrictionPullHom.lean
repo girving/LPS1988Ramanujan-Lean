@@ -13,6 +13,7 @@ public import Mathlib.Tactic
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.CategoryTheory.Sites.Descent.IsPrestack
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -220,4 +221,3 @@ theorem toRestrict_pullHom {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X₀ X₁ :
 end AlgebraicGeometry.Scheme.Modules.HomZar
 end P2MW.ModuleOpenRestriction
 
-#print axioms P2MW.ModuleOpenRestriction.AlgebraicGeometry.Scheme.Modules.HomZar.toRestrict_pullHom

@@ -74,4 +74,3 @@ theorem isHom_of_mul_on_points (L : RelativeGroupLaw K f) [Smooth f] [IsProper f
 
 end LPS1988.OriginalProof.PicardFrobenius
 end
-#print axioms LPS1988.OriginalProof.PicardFrobenius.isHom_of_mul_on_points

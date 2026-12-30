@@ -79,4 +79,3 @@ theorem solution
     rw [← hι]; exact ⟨step1⟩
   exact Scheme.Modules.IsInvertible.nonempty_iso_unit_of_pullback_squareZero I hI _ hεL'inv htriv
 
-#print axioms P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_unit_pullback_rigSection_of_squareZero_of_pullback_iso.solution

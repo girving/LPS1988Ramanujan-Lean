@@ -26,4 +26,3 @@ theorem IsRegularLocalRing.depth_self_eq_ringKrullDim
     (Module.depth R R : WithBot ℕ∞) = ringKrullDim R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim.solution
 
 
-#print axioms IsRegularLocalRing.depth_self_eq_ringKrullDim

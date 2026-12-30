@@ -13,6 +13,7 @@ public import Mathlib.AlgebraicGeometry.Over
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -204,8 +205,3 @@ end AlgebraicGeometry
 end
 
 
-#print axioms AlgebraicGeometry.Scheme.Modules.pullbackUnitIso
-#print axioms AlgebraicGeometry.Scheme.Modules.isInvertible_unit
-#print axioms AlgebraicGeometry.Scheme.Modules.IsInvertible.pullback
-#print axioms AlgebraicGeometry.RelPicard.RigidifiedLineBundle.pullbackAlong
-#print axioms AlgebraicGeometry.RelPicard.relPicardPresheaf

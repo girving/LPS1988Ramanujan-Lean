@@ -26,4 +26,3 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.exists_hom_relHPresheaf_zero
       ∀ (U : Z.Opens) (x : LinearMap.ker (OModulePresheaf.Leray.relAltd p πZ K' U 0)),
         OModulePresheaf.Leray.relAug p πZ K' U (φ.app U (Submodule.Quotient.mk x)) = x.1 := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.Leray.exists_hom_relHPresheaf_zero

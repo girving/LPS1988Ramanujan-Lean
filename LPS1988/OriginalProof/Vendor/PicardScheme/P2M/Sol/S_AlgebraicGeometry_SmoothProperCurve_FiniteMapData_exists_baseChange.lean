@@ -3,12 +3,37 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_baseChange.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Algebra.Order.Floor.Extended
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Algebra.Order.Interval.Basic
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.Normed.Unbundled.GelfandRadiusNorm
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.CategoryTheory.EffectiveEpi.Comp
+public import Mathlib.CategoryTheory.ExtremalEpi
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+public import Mathlib.Data.NNRat.Floor
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Euclidean.Volume.Basic
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.NumberTheory.LucasLehmer
+public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.RingTheory.Radical.NatInt
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -311,7 +336,7 @@ variable [Algebra R' Γ(pullback c (sm (R := R) R'), (p c R') ⁻¹ᵁ U)]
       ((Scheme.ΓSpecIso (.of R')).inv r'))
 
 def bcEquiv : Γ(pullback c (sm (R := R) R'), (p c R') ⁻¹ᵁ U) ≃ₐ[R'] R' ⊗[R] Γ(C, U) :=
-  AlgEquiv.ofRingEquiv (f := ((ΓIso c R' U hU halg).commRingCatIsoToRingEquiv).trans
+  AlgEquiv.ofCommutes (((ΓIso c R' U hU halg).commRingCatIsoToRingEquiv).trans
       (Algebra.TensorProduct.comm R Γ(C, U) R').toRingEquiv) (fun r' => by
     change Algebra.TensorProduct.comm R Γ(C, U) R'
       ((ΓIso c R' U hU halg).hom (algebraMap R' _ r')) = _
@@ -389,7 +414,7 @@ lemma finite_aeval_bc (f : Γ(C, U))
       ((bcEquiv c R' U hU halg halg').symm : R' ⊗[R] Γ(C, U) →ₐ[R'] _).comp
         (Polynomial.aeval ((1 : R') ⊗ₜ[R] f)) := by
     apply Polynomial.algHom_ext
-    rw [Polynomial.aeval_X, AlgHom.comp_apply, Polynomial.aeval_X, AlgEquiv.coe_algHom,
+    rw [Polynomial.aeval_X, AlgHom.comp_apply, Polynomial.aeval_X, AlgEquiv.coe_toAlgHom,
       bcEquiv_symm_tmul, map_one, one_mul]
   rw [heq]
   exact h2

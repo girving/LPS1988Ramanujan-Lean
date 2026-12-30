@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_nonempty_cech_baseCha
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_cochain_baseChange_equiv_of_locallyTrivial
@@ -247,4 +246,3 @@ theorem solution
     let e₂ := Submodule.Quotient.equiv _ _ Φ hΦ
     exact ⟨e₂.symm ≪≫ₗ e₁⟩
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_nonempty_cech_baseChange_equiv_of_locallyTrivial.solution

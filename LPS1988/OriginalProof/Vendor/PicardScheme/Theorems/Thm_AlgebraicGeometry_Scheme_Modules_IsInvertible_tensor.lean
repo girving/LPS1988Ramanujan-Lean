@@ -31,4 +31,3 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.tensor {X : AlgebraicGeome
     (hM : AlgebraicGeometry.Scheme.Modules.IsInvertible M) :
     AlgebraicGeometry.Scheme.Modules.IsInvertible (L ⊗ M) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.IsInvertible.tensor

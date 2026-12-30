@@ -32,4 +32,3 @@ theorem AddCommGroup.exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists
 
 end LPS1988.OriginalProof.Vendor.PicardScheme.NativePureInterfaces
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.NativePureInterfaces.AddCommGroup.exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add

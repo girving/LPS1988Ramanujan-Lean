@@ -12,6 +12,7 @@ public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -133,4 +134,3 @@ end GoodReductionJacobian
 end
 
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.endDegree_schemeHomOverId

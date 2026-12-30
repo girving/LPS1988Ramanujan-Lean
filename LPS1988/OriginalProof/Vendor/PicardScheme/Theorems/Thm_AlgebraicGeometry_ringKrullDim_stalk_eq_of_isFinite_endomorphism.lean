@@ -29,4 +29,3 @@ theorem AlgebraicGeometry.ringKrullDim_stalk_eq_of_isFinite_endomorphism
     ringKrullDim (X.presheaf.stalk x) = ringKrullDim (X.presheaf.stalk (h.base x)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism.solution
 
 
-#print axioms AlgebraicGeometry.ringKrullDim_stalk_eq_of_isFinite_endomorphism

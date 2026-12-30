@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_no
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
@@ -354,4 +353,3 @@ theorem solution
       SheafOfModules.unit (Limits.pullback c (U.ι ≫ t)).ringCatSheaf) :=
   P2mSeesawLocal.main k c t L hL htriv x
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_nonempty_pullback_baseChangeSnd_iso_unit_of_forall_point.solution

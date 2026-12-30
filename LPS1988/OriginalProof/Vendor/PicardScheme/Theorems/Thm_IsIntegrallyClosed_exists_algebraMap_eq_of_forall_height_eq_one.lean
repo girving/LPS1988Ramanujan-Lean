@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_he
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
 
@@ -20,4 +19,3 @@ theorem IsIntegrallyClosed.exists_algebraMap_eq_of_forall_height_eq_one
       ∃ r s : R, s ∉ p ∧ x * algebraMap R K s = algebraMap R K r) :
     ∃ r : R, algebraMap R K r = x := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one.solution
 
-#print axioms IsIntegrallyClosed.exists_algebraMap_eq_of_forall_height_eq_one

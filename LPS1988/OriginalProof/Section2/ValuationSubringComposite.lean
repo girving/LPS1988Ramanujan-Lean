@@ -184,5 +184,4 @@ theorem sourceTheorem
     coe_mem_nonunits_composite_iff O res hker W⟩
 
 alias _root_.ValuationSubring.exists_le_forall_mem_iff_apply_mem := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_le_forall_mem_iff_apply_mem
 

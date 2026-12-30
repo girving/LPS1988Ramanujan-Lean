@@ -5,6 +5,8 @@ Git blob identity are retained in verification/resume-work/arithmetic/upstream.
 -/
 module
 
+import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Algebra.Polynomial.Splits
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Algebra.Polynomial.Splits
@@ -25,7 +27,7 @@ open _root_.ModularCurve
 
 open Polynomial LPS1988.OriginalProof.Section2.PolynomialUniqueRootDescent.Source.Polynomial
 
-namespace Polynomial export _root_.Polynomial (C Splits.of_dvd card_roots' coeff_map natDegree_mul coeff unique aeval coeff_C_zero Splits.of_natDegree_eq_one degree factor IsRoot.def map_map Splits map mem_roots eq_zero_of_natDegree_lt_card_of_eval_eq_zero' Monic comp roots roots.le_of_dvd natDegree eval_C natDegree_sub_le eval_sub natDegree_map map_dvd natDegree_C mod eval_map_algebraMap ext IsRoot ring roots_mul) end Polynomial
+namespace Polynomial export _root_.Polynomial (C Splits.of_dvd card_roots' coeff_map natDegree_mul aeval coeff_C_zero Splits.of_natDegree_eq_one degree factor IsRoot.def map_map Splits map mem_roots eq_zero_of_natDegree_lt_card_of_eval_eq_zero' Monic comp roots roots.le_of_dvd natDegree eval_C natDegree_sub_le eval_sub natDegree_map map_dvd natDegree_C mod eval_map_algebraMap ext IsRoot roots_mul) end Polynomial
 open scoped Polynomial in
 
 private theorem Polynomial.mem_range_of_unique_common_root {F L : Type*} [Field F] [Field L] [Algebra F L]
@@ -199,11 +201,8 @@ private theorem Polynomial.irreducible_of_transitive_ringAut {F L : Type*} [Fiel
 theorem sourceTheorem {F L : Type*} [Field F] [Field L] [Algebra F L] (A B : Polynomial F) (hA : A ≠ 0) (hAs : (A.map (algebraMap F L)).Splits) (hAnd : (A.map (algebraMap F L)).roots.Nodup) (x : L) (hxA : Polynomial.aeval x A = 0) (hxB : Polynomial.aeval x B = 0) (huniq : ∀ y : L, Polynomial.aeval y A = 0 → Polynomial.aeval y B = 0 → y = x) : x ∈ (algebraMap F L).range :=
   Polynomial.mem_range_of_unique_common_root A B hA hAs hAnd x hxA hxB huniq
 
-#print axioms sourceTheorem
 
 alias _root_.Polynomial.mem_range_of_unique_common_root := sourceTheorem
-#print axioms _root_.Polynomial.mem_range_of_unique_common_root
 
 
 alias _root_.Polynomial.irreducible_of_transitive_ringAut := LPS1988.OriginalProof.Section2.PolynomialUniqueRootDescent.Source.Polynomial.irreducible_of_transitive_ringAut
-#print axioms _root_.Polynomial.irreducible_of_transitive_ringAut

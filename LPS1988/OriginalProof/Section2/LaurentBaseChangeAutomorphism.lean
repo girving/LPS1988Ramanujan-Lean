@@ -316,7 +316,7 @@ theorem ρₗ_mul (x y : Rg K φ) :
     rw [← mk_mul, ρₗ_mk, ρₗ_mk, ρₗ_mk, map_mul, mk_mul]
 
 def ρ : Rg K φ ≃ₐ[K] Rg K φ :=
-  AlgEquiv.ofLinearEquiv (ρₗ K φ hLD b σ) (ρₗ_one K φ hLD b σ) (ρₗ_mul K φ hLD b σ)
+  AlgEquiv.ofLinearEquiv (ρₗ K φ hLD b σ) (ρₗ_mul K φ hLD b σ)
 
 theorem ρ_mk (y : F) : ρ K φ hLD b σ (mk K φ y) = mk K φ (σ y) := by
   rw [ρ, AlgEquiv.ofLinearEquiv_apply]
@@ -439,4 +439,3 @@ theorem _root_.ModularCurve.exists_algEquiv_laurentBaseChange_cover
 
 end LPS1988.OriginalProof.Section2.LaurentBaseChangeCover
 
-#print axioms ModularCurve.exists_algEquiv_laurentBaseChange_cover

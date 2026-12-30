@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPr
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 
@@ -18,4 +17,3 @@ theorem IsIntegrallyClosed.height_eq_one_of_mem_associatedPrimes
     {x : B} (hx : x ≠ 0) (P : Ideal B) [P.IsPrime]
     (hP : P ∈ associatedPrimes B (B ⧸ Ideal.span {x})) : P.height = 1 := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes.solution
 
-#print axioms IsIntegrallyClosed.height_eq_one_of_mem_associatedPrimes

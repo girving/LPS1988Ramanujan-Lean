@@ -5,6 +5,7 @@ Git blob identity are retained in verification/resume-work/arithmetic/upstream.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.HexagonalThetaTransform
 public import LPS1988.OriginalProof.Section2.GammaZeroThreeGenerators
 public import LPS1988.OriginalProof.Vendor.TianyiHecke.HeckeOperator
@@ -890,7 +891,7 @@ theorem qExpansion_coeff_thetaForm (n : ℕ) :
   rw [coe_thetaForm, hexThetaH_apply]
   convert h using 1
   funext m
-  rw [smul_eq_mul, Function.Periodic.qParam, ← Complex.exp_nat_mul]
+  rw [smul_eq_mul, Function.Periodic.qParam, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -938,5 +939,4 @@ theorem sourceTheorem :
   · rw [A2Theta3.qExpansion_coeff_thetaForm, A2Theta3.LatticeSum.repCount_zero]; push_cast; rfl
 
 alias _root_.ModularForm.exists_weight_one_gamma1_three_slash_fricke_eq_smul := sourceTheorem
-#print axioms _root_.ModularForm.exists_weight_one_gamma1_three_slash_fricke_eq_smul
 

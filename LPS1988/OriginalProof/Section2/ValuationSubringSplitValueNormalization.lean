@@ -110,7 +110,7 @@ theorem sum_ne_zero (hV : V.comap (algebraMap F F') = O) (hW : W.comap (algebraM
       have hjk : j + 1 ≤ k := (Finset.mem_Ico.mp hk).1
       rw [map_mul, map_pow]
       refine mul_lt_one_aux (le_one hV (hc k)) ?_
-      exact pow_lt_one₀ zero_le' hyV (by omega)
+      exact pow_lt_one₀ zero_le hyV (by omega)
     have hcj : V.valuation (algebraMap F F' (c j)) = 1 := (eq_one_iff hV _).mpr hj
     rw [Valuation.map_add_eq_of_lt_left V.valuation (lt_of_lt_of_eq hrest hcj.symm), hcj]
   have hHW : W.valuation (y ^ j * H) = 1 := by
@@ -170,7 +170,7 @@ theorem eq_of_le [Algebra.IsAlgebraic F F'] (hV : V.comap (algebraMap F F') = O)
             mul_le_mul' le_rfl (hmax k hk)
         _ = 1 := inv_mul_cancel₀ hv0
     · rw [Polynomial.notMem_support_iff.mp hk, map_zero, mul_zero]
-      exact zero_le'
+      exact zero_le
   have hck0 : O.valuation (c k0) = 1 := by
     simp only [hc, map_mul, map_inv₀]
     exact inv_mul_cancel₀ hv0
@@ -269,7 +269,7 @@ def locAt (A : ValuationSubring K) (D : Set K) : ValuationSubring K where
       have : A.valuation (d * z ^ n) < 1 := by
         rw [map_mul, map_pow]
         calc A.valuation d * A.valuation z ^ n ≤ A.valuation d * 1 := by
-              gcongr; exact pow_le_one₀ zero_le' hz
+              gcongr; exact pow_le_one₀ zero_le hz
           _ < 1 := by rw [mul_one]; exact hd
       exact (lt_irrefl _) (lt_of_le_of_lt hn this)
     have hx1 := one_lt d x n hd hn
@@ -293,7 +293,7 @@ theorem le_locAt (A : ValuationSubring K) (D : Set K) : A ≤ locAt A D := by
   rw [map_mul, map_pow]
   calc A.valuation d * A.valuation x ^ n ≤ A.valuation d * 1 := by
         gcongr
-        exact pow_le_one₀ zero_le' ((A.valuation_le_one_iff x).mpr hx)
+        exact pow_le_one₀ zero_le ((A.valuation_le_one_iff x).mpr hx)
     _ < 1 := by rw [mul_one]; exact hd
 
 end Loc
@@ -411,7 +411,7 @@ theorem coarsen_comap {Q Q' : ValuationSubring F} (hQQ' : Q ≤ Q') {P : Valuati
     apply nonunits_le_nonunits.mpr hQQ'
     rw [mem_nonunits_iff, map_mul, map_pow]
     rw [mul_comm]
-    exact mul_lt_one_aux (pow_le_one₀ zero_le' ((Q'.valuation_le_one_iff x).mpr hx))
+    exact mul_lt_one_aux (pow_le_one₀ zero_le ((Q'.valuation_le_one_iff x).mpr hx))
       ((mem_nonunits_iff _).mp hd)
 
 theorem hind_coarsen [Algebra.IsAlgebraic F F'] {Q Q' : ValuationSubring F} (hQQ' : Q ≤ Q')
@@ -443,7 +443,7 @@ theorem hind_coarsen [Algebra.IsAlgebraic F F'] {Q Q' : ValuationSubring F} (hQQ
   have hdivQ : ∀ s, a s / a sM ∈ Q := by
     intro s
     rw [← Q.valuation_le_one_iff, map_div₀]
-    exact div_le_one_of_le₀ (hsM s (Finset.mem_univ _)) zero_le'
+    exact div_le_one_of_le₀ (hsM s (Finset.mem_univ _)) zero_le
 
   set a' : σ → F := fun s => if cls s = P₁ then a s / a sM else 0 with ha'def
   have ha'app : ∀ s, a' s = if cls s = P₁ then a s / a sM else 0 := fun s => rfl
@@ -699,7 +699,7 @@ theorem card_add_card_le_finrank [FiniteDimensional F F']
   have hfQ : ∀ o, f o ∈ QR := by
     intro o
     rw [← QR.valuation_le_one_iff, hfdef, map_div₀]
-    exact div_le_one_of_le₀ (hiM o (Finset.mem_univ _)) zero_le'
+    exact div_le_one_of_le₀ (hiM o (Finset.mem_univ _)) zero_le
   have hfM : f iM = 1 := div_self hM0
   have hfrel : (∑ i, algebraMap F F' (f (Sum.inl i)) * x' i) +
       ∑ t, algebraMap F F' (f (Sum.inr t)) * ω t = 0 := by
@@ -813,7 +813,7 @@ theorem main (n : ℕ) : ∀ (Q : ValuationSubring F) (S : Finset (ValuationSubr
   have hTne : T.Nonempty := ⟨P₁', Finset.mem_filter.mpr ⟨hP₁'S, hP₁'ne, hP₁'top⟩⟩
   obtain ⟨P₁, hP₁T, hP₁min⟩ := by
     letI := P₀.linearOrderOverring
-    exact Finset.exists_min_image T (fun P => (⟨P₀ ⊔ P, le_sup_left⟩ : {S // P₀ ≤ S})) hTne
+    exact Finset.exists_min_image T (fun P => (⟨P₀ ⊔ P, Set.mem_Ici.mpr le_sup_left⟩ : Set.Ici P₀)) hTne
   obtain ⟨hP₁S, hP₁ne, hP₁top⟩ := Finset.mem_filter.mp hP₁T
   set R := P₀ ⊔ P₁ with hRdef
   have hP₀R : P₀ ≤ R := le_sup_left
@@ -831,7 +831,7 @@ theorem main (n : ℕ) : ∀ (Q : ValuationSubring F) (S : Finset (ValuationSubr
   have hcoR : ∀ P ∈ S, P ≤ R → co P = R := by
     intro P hP hPR
     letI := P.linearOrderOverring
-    rcases le_total (⟨co P, hco1 P⟩ : {S // P ≤ S}) ⟨R, hPR⟩ with h | h
+    rcases le_total (⟨co P, hco1 P⟩ : Set.Ici P) ⟨R, hPR⟩ with h | h
     · exact eq_of_le (hco2 P hP) rfl h
     · exact (eq_of_le rfl (hco2 P hP) h).symm
   set SR := S.image co with hSRdef
@@ -1077,5 +1077,4 @@ theorem sourceTheorem
     hcard i g hg
 
 alias _root_.ValuationSubring.exists_valuation_mul_eq_one_of_finrank_le_card := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_valuation_mul_eq_one_of_finrank_le_card
 

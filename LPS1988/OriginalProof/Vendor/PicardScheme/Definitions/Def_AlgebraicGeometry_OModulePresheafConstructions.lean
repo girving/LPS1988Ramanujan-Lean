@@ -361,4 +361,3 @@ end AlgebraicGeometry
 end
 
 
-#print axioms AlgebraicGeometry.OModulePresheaf.appLE_algebraMap

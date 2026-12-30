@@ -52,15 +52,13 @@ theorem exists_model_equiv (J : IntermediateField K F) (J' : IntermediateField K
       (f := φ.toLinearMap) hdim').mp φ.injective
   let eF := AlgEquiv.ofBijective φ ⟨φ.injective, hsurj⟩
   let eK : (J⟮y⟯).restrictScalars K ≃ₐ[K] E :=
-    { eF.toRingEquiv with
-      commutes' := fun c => by
+    AlgEquiv.ofCommutes eF.toRingEquiv (fun c => by
         change φR (algebraMap J J⟮y⟯ (algebraMap K J c)) = algebraMap K E c
         rw [hbase]
         change algebraMap J' E (e (algebraMap K J c)) = _
-        rw [AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply] }
+        rw [AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply])
   refine ⟨eK, ?_, ?_⟩
   · exact hbase
   · exact hgen
 
 end IntermediateField
-#print axioms IntermediateField.exists_model_equiv

@@ -55,7 +55,7 @@ theorem kw_ffgc_adicCompletionComapIntegers_mem_maximalIdeal
     HeightOneSpectrum.mem_completionIdeal_iff, kw_ffgc_adicCompletionComapIntegers_coe,
     kw_ffgc_valued_adicCompletionComap]
   calc Valued.v (x : (W.restrict F).adicCompletion) ^ W.ramificationIndex F
-      < 1 ^ W.ramificationIndex F := pow_lt_pow_left₀ hx (WithZero.zero_le _) hrpos.ne'
+      < 1 ^ W.ramificationIndex F := pow_lt_pow_left₀ hx zero_le hrpos.ne'
     _ = 1 := one_pow _
 
 scoped instance kw_ffgc_isLocalHom_adicCompletionComapIntegers :
@@ -152,7 +152,7 @@ variable [Algebra.IsIntegral E F] [Algebra.IsSeparable E F] [FiniteDimensional E
 def kwF4R1V384a_semilocalDiag (v : Place K E) :
     v.adicCompletion ⊗[E] F →ₐ[v.adicCompletion]
       ((w' : v.fiberOver F) → w'.1.adicCompletion) :=
-  Pi.algHom v.adicCompletion _ (kwF4R1V384a_semilocalComponent F v)
+  AlgHom.pi (kwF4R1V384a_semilocalComponent F v)
 
 variable {F}
 

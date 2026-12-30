@@ -117,7 +117,7 @@ theorem W26.qExpansion_coeff_nat_mul {h : ℝ} (hh : 0 < h) {F : ℍ → ℂ} (h
   have hsum : ∀ τ : ℍ, HasSum (fun m ↦ c m • Periodic.qParam (M * h) τ ^ m) (F τ) := by
     intro τ
     have hq : Periodic.qParam h τ = Periodic.qParam (M * h) τ ^ M := by
-      simp only [Periodic.qParam, ← Complex.exp_nat_mul]
+      simp only [Periodic.qParam, ← Complex.exp_natCast_mul]
       congr 1
       push_cast
       field_simp
@@ -136,7 +136,7 @@ theorem W26.qExpansion_coeff_nat_mul {h : ℝ} (hh : 0 < h) {F : ℍ → ℂ} (h
     ext m
     simp [hc, Nat.mul_div_cancel_left _ hM]
 
-  have key := qExpansion_coeff_unique (F := W26FnLike) (show W26FnLike from F) hMh han hsum n
+  have key := qExpansion_coeff_unique hMh han hsum n
   exact key.symm
 
 theorem ModularForm.levelOne_eq_zero_of_lt_order_qExpansion (M : ℕ) (hM : 0 < M) {k : ℤ} (F : ModularForm 𝒮ℒ k) (h : ((M * (k.toNat / 12) : ℕ) : ℕ∞) < (qExpansion (M : ℝ) F).order) : F = 0 := by

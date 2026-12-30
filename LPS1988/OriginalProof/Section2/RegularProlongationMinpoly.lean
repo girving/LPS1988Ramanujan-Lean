@@ -8,6 +8,7 @@ Complete supplier sources retained under verification/resume-work/torsion/reduct
 -/
 module
 
+import Mathlib.Algebra.Polynomial.Basic
 public import LPS1988.OriginalProof.Section2.RegularProlongationPolynomial
 
 @[expose] public section
@@ -348,7 +349,7 @@ theorem AlgebraicCurve.RegularProlongation.exists_monic_coeff_natDegree_le_of_fo
     intro j
     ext i
     simp only [lift, Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C,
-      Polynomial.map_pow, Polynomial.map_X, Polynomial.finset_sum_coeff,
+      Polynomial.map_pow, Polynomial.map_X, Polynomial.finsetSum_coeff,
       Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_ite_eq _ i]
     by_cases hi : i ∈ (e.symm (q.coeff j)).support
@@ -359,7 +360,7 @@ theorem AlgebraicCurve.RegularProlongation.exists_monic_coeff_natDegree_le_of_fo
     q.support.sum fun j => Polynomial.C (lift j) * Polynomial.X ^ j
   have hpcoeff : ∀ j, p.coeff j = if j ∈ q.support then lift j else 0 := by
     intro j
-    simp only [p, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul,
+    simp only [p, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul,
       Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero]
     exact Finset.sum_ite_eq _ j _
 
@@ -409,7 +410,7 @@ theorem AlgebraicCurve.RegularProlongation.exists_monic_coeff_natDegree_le_of_fo
         = q.support.sum (fun j =>
             Polynomial.eval₂RingHom ((algebraMap L F).comp A.subtype) (x : F) (lift j)
               * f ^ j) := by
-          simp only [p, Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
+          simp only [p, Polynomial.eval₂_finsetSum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
             Polynomial.eval₂_pow, Polynomial.eval₂_X]
       _ = q.support.sum (fun j => (q.coeff j : F) * f ^ j) := by
           exact Finset.sum_congr rfl (fun j _ => by rw [hinner j])

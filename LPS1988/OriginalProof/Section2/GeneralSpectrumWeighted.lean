@@ -121,4 +121,3 @@ theorem trace_hecke_eq_theta (a : ProjectiveQuotient p G) (n : ℕ) :
   ring
 
 end LPS1988.OriginalProof.Section2.LabelledHecke
-#print axioms LPS1988.OriginalProof.Section2.LabelledHecke.trace_hecke_eq_theta

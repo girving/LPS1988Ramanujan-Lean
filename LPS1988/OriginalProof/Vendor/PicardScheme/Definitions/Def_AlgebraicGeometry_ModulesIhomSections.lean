@@ -16,6 +16,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_IhomSections
 
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesIhomRestriction
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 set_option maxHeartbeats 1200000

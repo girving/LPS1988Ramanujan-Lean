@@ -5,11 +5,23 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_CurveModel
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_CurveModel_nonempty_of_perfectField
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Birational.RationalMap
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.NoetherNormalization
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.ReduceModChar
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -478,4 +490,3 @@ theorem solution
         ∃ p : Spec (CommRingCat.of k) ⟶ C, p ≫ c = 𝟙 _ ∧ p ≫ ψ = a ≫ φ :=
   P2mNormExt.main y A hA φ hφ
 
-#print axioms P2MW.S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one.solution

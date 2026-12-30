@@ -14,6 +14,7 @@ public import LPS1988.OriginalProof.Section2.AlgebraicCurvePlaces
 public import Mathlib.Algebra.Ring.Action.End
 public import Mathlib.Algebra.Ring.Subring.Pointwise
 public import Mathlib.RingTheory.Bezout
+public import Mathlib.Tactic.Linter.Style
 
 /-!
 # Semilinear automorphisms acting on genuine discrete places

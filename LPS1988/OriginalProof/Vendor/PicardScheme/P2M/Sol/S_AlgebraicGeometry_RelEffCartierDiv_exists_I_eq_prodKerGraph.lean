@@ -57,4 +57,3 @@ theorem solution
   AlgebraicGeometry.RelEffCartierDiv.SumInduction.exists_I_eq_prodKerGraph r a ha
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_prodKerGraph.solution

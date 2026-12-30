@@ -90,4 +90,3 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {V : Scheme.{u}}
       exact Module.Finite.of_ker_le_range_of_isNoetherianRing (δ j) (S.inc.HSuccMap K (j + 1)) (hS j)
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_left.solution

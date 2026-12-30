@@ -23,7 +23,7 @@ open scoped MatrixGroups Topology ComplexConjugate
 namespace ModularCurve
 namespace ReciprocityThirdFirstAssemblyOf
 
-abbrev FS (Γ : Subgroup SL(2, ℤ)) : Set ℍ :=
+noncomputable abbrev FS (Γ : Subgroup SL(2, ℤ)) : Set ℍ :=
   FLT.Gamma0FundamentalSet.gammaFundamentalSet Γ
 
 variable {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex]

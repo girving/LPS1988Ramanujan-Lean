@@ -50,7 +50,7 @@ theorem natCard_primaryComponent_eq_pow :
   rw [Finsupp.single_apply]
   by_cases hr : ℓ = r
   · subst hr; simp
-  · rw [if_neg hr]
+  · rw [if_neg (Ne.symm hr)]
     by_cases hrp : r.Prime
     · apply Nat.factorization_eq_zero_of_not_dvd
       intro hdvd

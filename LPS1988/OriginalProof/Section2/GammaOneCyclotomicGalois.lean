@@ -8,6 +8,7 @@ actual proved analytic fractions, Fourier flatness, and cusp transport.
 -/
 module
 
+import Mathlib.RingTheory.MvPolynomial.Tower
 public import LPS1988.OriginalProof.Section2.CuspFrickeTransport
 public import Mathlib.NumberTheory.Cyclotomic.Basic
 
@@ -190,7 +191,7 @@ theorem natCast_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
 
 theorem qParam_one_eq_pow (τ : ℍ) : Periodic.qParam 1 τ = Periodic.qParam N τ ^ N := by
   simp only [Periodic.qParam]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   push_cast
@@ -344,7 +345,7 @@ def vm (γ : SL(2, ℤ)) (v : Fin 2 → ZMod N) : Fin 2 → ZMod N := Matrix.vec
 
 theorem conj_mem_Gamma (α : SL(2, ℤ)) {g : SL(2, ℤ)} (hg : g ∈ CongruenceSubgroup.Gamma N) :
     α * g * α⁻¹ ∈ CongruenceSubgroup.Gamma N :=
-  Subgroup.Normal.conj_mem (Gamma_normal N) g hg α
+  (Gamma_normal N).conj_mem g hg α
 
 theorem Gamma_le_Gamma1 : CongruenceSubgroup.Gamma N ≤ Gamma1 N := by
   intro g hg

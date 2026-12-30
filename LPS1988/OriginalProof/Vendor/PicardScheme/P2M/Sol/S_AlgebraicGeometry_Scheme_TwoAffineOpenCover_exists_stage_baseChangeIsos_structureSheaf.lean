@@ -72,7 +72,7 @@ def transportAlgEquiv :
     letI := algebraOfHom p W; letI := algebraOfHom p' W'
     Γ(Y, W) ≃ₐ[S] Γ(Y', W') :=
   letI := algebraOfHom p W; letI := algebraOfHom p' W'
-  AlgEquiv.ofRingEquiv (f := (transportIso φ hW).commRingCatIsoToRingEquiv) (fun a => by
+  AlgEquiv.ofCommutes ((transportIso φ hW).commRingCatIsoToRingEquiv) (fun a => by
     change (transportIso φ hW).hom.hom ((p.appLE ⊤ W le_top).hom ((Scheme.ΓSpecIso (.of S)).inv.hom a))
       = (p'.appLE ⊤ W' le_top).hom ((Scheme.ΓSpecIso (.of S)).inv.hom a)
     rw [transportIso_hom, ← CommRingCat.comp_apply (p.appLE ⊤ W le_top) (φ.appLE W W' hW.ge),
@@ -224,4 +224,3 @@ theorem solution
   · rw [AlgEquiv.trans_apply, he01]
     exact (hτ01 _).trans (φ_appLE_fst_app R c A₀ A' _ _ hU01 _ s)
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_baseChangeIsos_structureSheaf.solution

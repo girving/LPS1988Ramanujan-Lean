@@ -8,6 +8,7 @@ The finite permutation and period-integral assembly are proved here.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Vendor.TianyiPeriods.PeriodMap
 
 /-!

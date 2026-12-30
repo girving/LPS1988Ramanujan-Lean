@@ -20,4 +20,3 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
   haveI : Fact (Scheme.Modules.IsInvertible L) := ⟨hL⟩
   ⟨dualSheaf L, isInvertible_dualSheaf L, ⟨tensorDualSheafIso L⟩⟩
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse.solution

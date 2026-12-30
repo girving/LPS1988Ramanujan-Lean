@@ -69,7 +69,7 @@ theorem exists_derivation_apply_eq_one (K K' : Type*) [Field K] [Field K'] [Alge
       MvPolynomial.aeval_C]
 
   let e' : FractionRing R ≃ₐ[R] L :=
-    AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (fun p => rfl)
+    AlgEquiv.ofCommutes (e.toRingEquiv) (fun p => rfl)
   have : IsFractionRing R L :=
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors R) e'
   have : Algebra.FormallyEtale R L :=

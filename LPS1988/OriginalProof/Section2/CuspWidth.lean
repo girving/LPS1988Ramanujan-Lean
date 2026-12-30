@@ -15,6 +15,7 @@ public import Mathlib.Algebra.Group.TypeTags.Hom
 public import Mathlib.GroupTheory.Index
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Actual cusp widths and their generators

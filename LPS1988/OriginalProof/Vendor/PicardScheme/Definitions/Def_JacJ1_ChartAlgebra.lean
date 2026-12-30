@@ -18,6 +18,9 @@ public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Algebraic.Basic
 public import Mathlib.FieldTheory.Perfect
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import LPS1988.OriginalProof.Section2.PlaceOfHeightOneSpectrum
+public import Mathlib.Tactic.Linter.Style
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000

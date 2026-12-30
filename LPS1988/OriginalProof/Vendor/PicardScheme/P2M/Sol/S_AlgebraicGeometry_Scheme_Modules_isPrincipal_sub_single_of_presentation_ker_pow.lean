@@ -108,8 +108,8 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
     obtain ⟨h1, h2⟩ := hplace y w hw
     simp only [Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, nsmul_eq_mul]
     by_cases hyp : pt = y
-    · rw [hord.1 hyp, if_pos (h1 hyp).symm, mul_one]
-    · rw [hord.2 hyp, if_neg (fun h => h2 hyp h.symm), mul_zero]
+    · rw [hord.1 hyp, if_pos (h1 hyp), mul_one]
+    · rw [hord.2 hyp, if_neg (fun h => h2 hyp h), mul_zero]
   constructor
   ·
     obtain ⟨D₀, φ₀, ⟨h1, h2, h3, h4, h5⟩, hf, hpin⟩ :=

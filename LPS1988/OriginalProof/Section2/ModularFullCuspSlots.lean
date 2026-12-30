@@ -921,5 +921,4 @@ theorem sourceTheorem
   exact main_exhaustion K N ζ hζ w hw
 
 alias _root_.ModularCurve.exists_slot_algHom_modularFunctionFieldFullC_of_ord_neg := sourceTheorem
-#print axioms _root_.ModularCurve.exists_slot_algHom_modularFunctionFieldFullC_of_ord_neg
 

@@ -199,7 +199,7 @@ lemma lpsChi4E2Twist_coeff_qExpansion (n : ℕ) :
   have ha := UpperHalfPlane.analyticAt_cuspFunction_zero (by norm_num : (0:ℝ)<1) hp hm hb
   let f : C(ℍ,ℂ) := ⟨fun z => lpsChi4E2Twist z,hm.continuous⟩
   symm
-  exact UpperHalfPlane.qExpansion_coeff_unique f (by norm_num : (0:ℝ)<1) ha
+  exact UpperHalfPlane.qExpansion_coeff_unique (f := f) (by norm_num : (0:ℝ)<1) ha
     (fun z => by simpa only [smul_eq_mul,f,ContinuousMap.coe_mk] using lpsChi4E2Twist_hasSum z) n
 
 

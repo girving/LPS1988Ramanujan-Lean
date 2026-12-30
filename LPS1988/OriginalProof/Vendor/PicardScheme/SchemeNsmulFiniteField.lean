@@ -48,5 +48,3 @@ theorem isFinite_schemeNsmul_of_isUnit {K : Type u} [Field K] {A : Scheme.{u}}
 
 end LPS1988.OriginalProof.Vendor.PicardScheme.FieldNsmul
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.FieldNsmul.locallyQuasiFinite_of_formallyUnramified
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.FieldNsmul.isFinite_schemeNsmul_of_isUnit

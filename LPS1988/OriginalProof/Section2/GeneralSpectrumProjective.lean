@@ -75,6 +75,3 @@ theorem negative_eigenfunction_of_multiplicity_one (a : Parameters p)
 end GeneralPGL
 
 end LPS1988.OriginalProof.Section2
-#print axioms LPS1988.OriginalProof.Section2.GeneralPSLAll.weighted_spectrum_of_representation
-#print axioms LPS1988.OriginalProof.Section2.GeneralPGL.weighted_spectrum_of_representation
-#print axioms LPS1988.OriginalProof.Section2.GeneralPGL.negative_eigenfunction_of_multiplicity_one

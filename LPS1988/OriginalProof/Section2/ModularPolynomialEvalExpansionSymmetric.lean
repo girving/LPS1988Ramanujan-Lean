@@ -59,5 +59,4 @@ theorem sourceTheorem {ℓ : ℕ} [NeZero ℓ] (data : ModularCurve.ModularPolyn
   rwa [coeffMap_eval₂_jqNModC, map_zero] at this
 
 alias _root_.ModularCurve.ModularPolynomialData.eval_jqNModC_of_mul_eq_zero := sourceTheorem
-#print axioms _root_.ModularCurve.ModularPolynomialData.eval_jqNModC_of_mul_eq_zero
 

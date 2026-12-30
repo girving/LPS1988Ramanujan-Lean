@@ -23,4 +23,3 @@ theorem AlgebraicGeometry.ProjSpace.map_preimage_basicOpen_X (R A : Type u) [Com
     ProjSpace.map R A n ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (MvPolynomial.X j)
       = Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (MvPolynomial.X j) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X.solution
 
-#print axioms AlgebraicGeometry.ProjSpace.map_preimage_basicOpen_X

@@ -254,5 +254,3 @@ end LPS1988.OriginalProof.Vendor.PicardScheme.ThreeSlice
 
 end
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.ThreeSlice.trivial_of_picard_and_fiberwise_triviality
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.ThreeSlice.group_threeSliceRigidity_of_picard_and_fiberwise_triviality

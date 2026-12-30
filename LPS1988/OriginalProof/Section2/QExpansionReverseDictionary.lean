@@ -81,7 +81,7 @@ theorem conj_mem_Gamma1 {γ x : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) (hx : x ∈ 
     exact (Gamma1_mem N x).1 hx
   haveI : (Gamma1' N).Normal := MonoidHom.normal_ker _
   have hc : (⟨γ, hγ⟩ : Gamma0 N) * ⟨x, hx0⟩ * (⟨γ, hγ⟩ : Gamma0 N)⁻¹ ∈ Gamma1' N :=
-    Subgroup.Normal.conj_mem inferInstance _ hx' _
+    Subgroup.Normal.conj_mem _ hx' _
   rw [Gamma1_to_Gamma0_mem] at hc
   exact (Gamma1_mem N _).2 hc
 
@@ -155,13 +155,13 @@ omit N H in
 
 theorem CuspForm_coe_sum {Γ : Subgroup (GL (Fin 2) ℝ)} {ι : Type*} (s : Finset ι)
     (F : ι → CuspForm Γ k) : (⇑(∑ i ∈ s, F i) : ℍ → ℂ) = ∑ i ∈ s, (⇑(F i) : ℍ → ℂ) :=
-  map_sum (FunLike.coeAddMonoidHom (CuspForm Γ k) ℍ ℂ) F s
+  map_sum (FunLike.coeAddMonoidHom (CuspForm Γ k) ℍ (fun _ ↦ ℂ)) F s
 
 omit N H in
 
 theorem ModularForm_coe_sum {Γ : Subgroup (GL (Fin 2) ℝ)} {ι : Type*} (s : Finset ι)
     (F : ι → ModularForm Γ k) : (⇑(∑ i ∈ s, F i) : ℍ → ℂ) = ∑ i ∈ s, (⇑(F i) : ℍ → ℂ) :=
-  map_sum (FunLike.coeAddMonoidHom (ModularForm Γ k) ℍ ℂ) F s
+  map_sum (FunLike.coeAddMonoidHom (ModularForm Γ k) ℍ (fun _ ↦ ℂ)) F s
 
 end Restrict
 

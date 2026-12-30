@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import Mathlib.MeasureTheory.Integral.ExpDecay
 public import LPS1988.OriginalProof.Section2.ModularFundamentalSet
 public import LPS1988.OriginalProof.Vendor.TianyiPeriods.PeriodMap
@@ -184,9 +185,7 @@ theorem W_pow_three : W ^ 3 = 1 := by
     simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem S_pow_two : ModularGroup.S ^ 2 = -1 := by
-  ext1
-  rw [Matrix.SpecialLinearGroup.coe_pow, pow_two, ModularGroup.S_mul_S_eq]
-  simp
+  rw [pow_two, ModularGroup.S_mul_S_eq]
 
 theorem S_pow_four : ModularGroup.S ^ 4 = 1 := by
   rw [show 4 = 2 * 2 from rfl, pow_mul, S_pow_two]; simp

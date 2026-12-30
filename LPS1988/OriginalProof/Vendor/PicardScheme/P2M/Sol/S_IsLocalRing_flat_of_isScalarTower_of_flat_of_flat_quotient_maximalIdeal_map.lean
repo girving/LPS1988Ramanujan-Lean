@@ -3,9 +3,12 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Tactic.Polynomial.Basic
 
 @[expose] public section
 set_option maxHeartbeats 4000000

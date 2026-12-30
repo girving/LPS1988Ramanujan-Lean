@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClos
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
 
@@ -21,4 +20,3 @@ theorem AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed
     (f : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X] [LocallyOfFiniteType f] :
     GeometricallyIntegral f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.solution
 
-#print axioms AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed

@@ -15,6 +15,9 @@ public import Mathlib.FieldTheory.RatFunc.Valuation
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Polynomial.Quotient
 public import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+public import LPS1988.OriginalProof.Section2.PlaceOfHeightOneSpectrum
+public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
+public import Mathlib.Tactic.Linter.Style
 
 /-! # The actual rational function field and its discrete places
 
@@ -183,7 +186,7 @@ theorem surjective_residueOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
 def residueFieldEquivOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
     (K[X] ⧸ w.asIdeal) ≃ₐ[K]
       (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ResidueField := by
-  refine AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq
+  refine AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq
     (ker_residueOfHeightOneSpectrum K w).symm).trans
     (RingHom.quotientKerEquivOfSurjective (surjective_residueOfHeightOneSpectrum K w))) ?_
   intro a
@@ -325,7 +328,7 @@ def congrResidueAlgEquiv (v : Place K F) :
     v.ResidueField ≃ₐ[K] (congrRingEquiv e he v).ResidueField := by
   let E : v.toValuationSubring ≃+* (congrRingEquiv e he v).toValuationSubring :=
     comapSymmRingEquiv e v.toValuationSubring
-  refine AlgEquiv.ofRingEquiv (f := IsLocalRing.ResidueField.mapEquiv E) ?_
+  refine AlgEquiv.ofCommutes (IsLocalRing.ResidueField.mapEquiv E) ?_
   intro a
   have h3 : E (algebraMap K v.toValuationSubring a) =
       algebraMap K (congrRingEquiv e he v).toValuationSubring a := by

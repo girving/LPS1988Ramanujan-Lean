@@ -15,6 +15,7 @@ public import LPS1988.OriginalProof.Section2.AnalyticJBasic
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Tactic.Linter.Style
 
 /-!
 # The actual level-one complex Hauptmodul

@@ -51,4 +51,3 @@ theorem solution
     haveI : Subsingleton Γ(V, U.1) := hUbot ▸ (inferInstance : Subsingleton Γ(V, (⊥ : V.Opens)))
     exact Module.subsingleton Γ(V, U.1) _
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_isProper.solution

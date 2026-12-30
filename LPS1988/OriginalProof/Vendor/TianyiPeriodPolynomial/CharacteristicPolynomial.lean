@@ -10,6 +10,7 @@ See provenance.json for source ranges, hashes, and exact port changes.
 -/
 module
 
+public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.RingTheory.Norm.Transitivity
 public import Mathlib.RingTheory.Complex

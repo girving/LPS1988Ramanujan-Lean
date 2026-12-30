@@ -5,9 +5,9 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_Scheme_RationalMap_exists_specializes
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -171,4 +171,3 @@ theorem solution
     ∃ z : X, z ∉ u.domain ∧ z ⤳ x ∧ ringKrullDim (X.presheaf.stalk z) ≤ 1 :=
   FltWs29.C4.main hX u x hx
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_RationalMap_exists_specializes_ringKrullDim_le_one_of_not_mem_domain.solution

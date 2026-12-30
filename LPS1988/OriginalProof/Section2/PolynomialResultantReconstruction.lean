@@ -416,5 +416,4 @@ theorem sourceTheorem
     fun G hG hG0 => eq_resultant D n hn h1 hmul hpoly G hG hG0⟩
 
 alias _root_.Polynomial.exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomial := sourceTheorem
-#print axioms _root_.Polynomial.exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomial
 

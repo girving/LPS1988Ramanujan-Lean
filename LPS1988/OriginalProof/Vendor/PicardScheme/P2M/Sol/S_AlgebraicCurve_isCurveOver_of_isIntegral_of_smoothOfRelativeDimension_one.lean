@@ -21,6 +21,10 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import LPS1988.OriginalProof.Vendor.PicardScheme.NativeCurveInterfaces
+public import Mathlib.Tactic.Basify
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -105,7 +109,7 @@ theorem rank_kaehler_adjoin {K : Type u} [Field K] {F : Type v} [Field F] [Algeb
     IsScalarTower.of_algebraMap_eq fun k => by
       simp [RingHom.algebraMap_toAlgebra]
   have e' : FractionRing (MvPolynomial s K) ≃ₐ[MvPolynomial s K] L :=
-    { e.toRingEquiv with commutes' := fun p => rfl }
+    AlgEquiv.ofCommutes e.toRingEquiv (fun p => rfl)
   haveI : IsFractionRing (MvPolynomial s K) L :=
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors (MvPolynomial s K)) e'
   haveI : Algebra.FormallyEtale (MvPolynomial s K) L :=
@@ -151,7 +155,7 @@ theorem rank_kaehler_eq_one_of_algEquiv {K : Type u} [Field K] {F : Type v} [Fie
   letI : Algebra L F := (e.symm : L →ₐ[K] F).toRingHom.toAlgebra
   haveI : IsScalarTower K L F :=
     IsScalarTower.of_algebraMap_eq fun k => by simp [RingHom.algebraMap_toAlgebra]
-  have e' : L ≃ₐ[L] F := { e.symm.toRingEquiv with commutes' := fun l => rfl }
+  have e' : L ≃ₐ[L] F := AlgEquiv.ofCommutes e.symm.toRingEquiv (fun l => rfl)
   haveI : Algebra.FormallyEtale L L := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
   haveI : Algebra.FormallyEtale L F := Algebra.FormallyEtale.of_equiv e'
   have h1 := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K L F).lift_rank_eq
@@ -167,7 +171,7 @@ theorem assembly {K : Type u} [Field K] [PerfectField K] {F : Type v} [Field F] 
       Module.rank C.functionField Ω[C.functionField⁄K] = 1) :
     IsCurveOver K F := by
   letI := (baseToFunctionField c).toAlgebra
-  let e : F ≃ₐ[K] C.functionField := AlgEquiv.ofRingEquiv (f := φ) hφ
+  let e : F ≃ₐ[K] C.functionField := AlgEquiv.ofCommutes (φ) hφ
   haveI : Algebra.EssFiniteType K F := (Algebra.EssFiniteType.iff_of_algEquiv e).mpr hA1
   exact isCurveOver_of_rank_eq_one (rank_kaehler_eq_one_of_algEquiv e hA2)
 

@@ -5,9 +5,7 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensorPow
 
@@ -26,4 +24,3 @@ open CategoryTheory MonoidalCategory AlgebraicGeometry
 theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.tensorPow {X : Scheme.{u}} {L : X.Modules}
     (hL : Scheme.Modules.IsInvertible L) (n : ℕ) : Scheme.Modules.IsInvertible (L.tensorPow n) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensorPow.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.IsInvertible.tensorPow

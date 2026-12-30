@@ -10,6 +10,7 @@ Source and exact adaptation records: verification/next-v0.7/period-normal-descen
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.ActualPeriodSpace
 
 /-!

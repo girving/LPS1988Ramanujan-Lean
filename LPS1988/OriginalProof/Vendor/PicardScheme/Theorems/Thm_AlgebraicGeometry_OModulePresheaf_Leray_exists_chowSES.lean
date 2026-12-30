@@ -28,4 +28,3 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.exists_chowSES {R : Type u} [Com
           (OModulePresheaf.Leray.relHPresheaf D.p πZ (ProjSpace.stdCoverPullback D.ιN) 0) Q),
       Q.IsCoherent ∧ Q.IsQuasicoherent ∧ Q.SupportedIn ⟨(D.U : Set Z)ᶜ, D.U.isOpen.isClosed_compl⟩ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_chowSES.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.Leray.exists_chowSES

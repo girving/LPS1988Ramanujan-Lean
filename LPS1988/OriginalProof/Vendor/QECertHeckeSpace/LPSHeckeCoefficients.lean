@@ -12,6 +12,7 @@ Modified for LPS1988 on 2026-11-26. See import-manifest.json for the
 exact source hashes and changes. The original mathematical namespace is retained.
 -/
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Vendor.QECertHeckeSpace.LPSCuspHecke
 public import LPS1988.OriginalProof.Vendor.QECert.HeckePolynomial
 
@@ -79,7 +80,7 @@ lemma lpsHeckeQParam_pow (p : ℕ) [Fact p.Prime] (z : ℍ) :
     Function.Periodic.qParam (p:ℝ) (z:ℂ)^p=Function.Periodic.qParam 1 (z:ℂ) := by
   have hpC : (p:ℂ)≠0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   simp only [Function.Periodic.qParam,Complex.ofReal_natCast,Complex.ofReal_one,div_one]
-  rw [←Complex.exp_nat_mul]
+  rw [←Complex.exp_natCast_mul]
   congr 1
   field_simp
 

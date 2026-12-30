@@ -33,4 +33,3 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.flat_of_isFinite
     Flat β.1 := by p2m_exact_reverting @_root_.P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_flat_of_isFinite.solution
 
 
-#print axioms GoodReductionJacobian.AbelianSchemePropertyBundle.flat_of_isFinite

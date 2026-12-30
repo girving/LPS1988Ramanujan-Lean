@@ -18,6 +18,12 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCu
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_one_le_deg
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_ell_add_of_forall_eq_ord
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import LPS1988.OriginalProof.Section2.AdelicSpecialtyIndex
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -58,7 +64,7 @@ theorem strongApprox_aux {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurv
         | simp only [E, Finsupp.add_apply, Finsupp.finsetSum_apply, Finsupp.smul_apply,
             Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
             Finset.sum_ite_eq]
-        | simp only [E, Finsupp.add_apply, Finsupp.finset_sum_apply, Finsupp.smul_apply,
+        | simp only [E, Finsupp.add_apply, Finsupp.finsetSum_apply, Finsupp.smul_apply,
             Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
             Finset.sum_ite_eq]
     refine adeleBdd_le_adeleSpace (D := E) (fun v => ?_)

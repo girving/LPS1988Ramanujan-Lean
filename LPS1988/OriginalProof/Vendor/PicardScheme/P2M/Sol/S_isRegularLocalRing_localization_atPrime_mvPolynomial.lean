@@ -30,4 +30,3 @@ theorem solution (k : Type*) [Field k] (n : ℕ) (q : Ideal (MvPolynomial (Fin n
   exact IsRegularRing.isRegularLocalRing_localization q
 
 
-#print axioms P2MW.S_isRegularLocalRing_localization_atPrime_mvPolynomial.solution

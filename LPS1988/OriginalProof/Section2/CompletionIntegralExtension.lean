@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 public import Mathlib.FieldTheory.Separable
+public import LPS1988.OriginalProof.Section2.AlgebraicCurveDivisors
+public import LPS1988.OriginalProof.Section2.PlaceCompletion
+public import LPS1988.OriginalProof.Section2.PlaceFiniteFiber
 
 /-! # Completed extensions preserve integrality and separability
 

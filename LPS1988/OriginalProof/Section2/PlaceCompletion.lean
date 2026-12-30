@@ -14,6 +14,7 @@ public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.RingTheory.Trace.Defs
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-! # Actual place completions and their finite extension maps
 

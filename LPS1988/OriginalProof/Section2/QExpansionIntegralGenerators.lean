@@ -201,13 +201,13 @@ theorem laurentBaseChange_le_adjoin_gensF [Γ.FiniteIndex] (hT : ModularGroup.T 
   change adjoin L _ ≤ adjoin L (gensF Γ L)
   rw [adjoin_le_iff]
   rintro _ ⟨x, hx, rfl⟩
-  have hx' : x ∈ Subfield.closure (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ) :=
-    hx
+  have hx' : x ∈ Subfield.closure (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ) := by
+    rw [← IntermediateField.adjoin_toSubfield]; exact hx
   have hmap : coeffEmb L x ∈ (Subfield.closure
       (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ)).map (coeffEmb L) :=
     ⟨x, hx', rfl⟩
   rw [RingHom.map_field_closure] at hmap
-  refine (Subfield.closure_le.mpr ?_) hmap
+  refine ((Subfield.closure_le (t := (adjoin L (gensF Γ L)).toSubfield)).mpr ?_) hmap
   rintro _ ⟨z, hz | hz, rfl⟩
   · obtain ⟨c, rfl⟩ := hz
     rw [algebraMap_laurentSeries_eq_single]

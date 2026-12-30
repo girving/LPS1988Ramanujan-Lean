@@ -32,4 +32,3 @@ theorem weightTwoHeckeBound (M p : ℕ) [NeZero M] [Fact p.Prime]
 
 end LPS1988.OriginalProof.Section2.GeneralLPS
 
-#print axioms LPS1988.OriginalProof.Section2.GeneralLPS.weightTwoHeckeBound

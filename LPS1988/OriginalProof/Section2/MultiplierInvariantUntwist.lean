@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Analysis.Complex.Liouville
 public import LPS1988.OriginalProof.Section2.PeriodPrimitiveIdentities
 public import LPS1988.OriginalProof.Section2.MeromorphicFiniteOrder
@@ -659,8 +661,8 @@ theorem Φ_decay (σ : SL(2, ℤ)) : Tendsto (fun τ : ℍ =>
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
     have hexp : ‖Complex.exp (-(2 * Real.pi * Complex.I) * ((Eσ u).re : ℂ))‖ = 1 := by
       rw [Complex.norm_exp]; simp
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.one_apply,
+    simp only [_root_.add_apply, _root_.smul_apply,
+      ContinuousLinearMap.coe_comp, Function.comp_apply, one_apply_eq_self,
       Complex.reCLM_apply, Complex.ofRealCLM_apply, smul_eq_mul]
     have hre : ‖(((deriv Eσ u * v).re : ℝ) : ℂ)‖ ≤ ‖deriv Eσ u‖ * ‖v‖ := by
       rw [Complex.norm_real, Real.norm_eq_abs, ← norm_mul]

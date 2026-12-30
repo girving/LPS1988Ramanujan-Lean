@@ -139,4 +139,3 @@ theorem solution
       ← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
       Scheme.Hom.map_appLE, Scheme.Hom.appLE_map]
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_ideal_pullback_cover_ringEquiv_quotient_appLE_of_squareZero.solution

@@ -36,4 +36,3 @@ theorem GoodReductionJacobian.RelativeGroupLaw.endDegree_schemeHomOverComp_of_is
     L.endDegree (NeronModelInfra.schemeHomOverComp β γ) = L.endDegree β * L.endDegree γ := by p2m_exact_reverting @_root_.P2MW.S_GoodReductionJacobian_RelativeGroupLaw_endDegree_schemeHomOverComp_of_isFinite_of_flat.solution
 
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.endDegree_schemeHomOverComp_of_isFinite_of_flat

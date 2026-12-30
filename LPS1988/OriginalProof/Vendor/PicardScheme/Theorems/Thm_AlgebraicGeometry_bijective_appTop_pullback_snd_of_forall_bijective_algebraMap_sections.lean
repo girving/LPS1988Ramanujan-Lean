@@ -32,4 +32,3 @@ theorem AlgebraicGeometry.bijective_appTop_pullback_snd_of_forall_bijective_alge
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     Function.Bijective (pullback.snd c t).appTop := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_forall_bijective_algebraMap_sections.solution
 
-#print axioms AlgebraicGeometry.bijective_appTop_pullback_snd_of_forall_bijective_algebraMap_sections

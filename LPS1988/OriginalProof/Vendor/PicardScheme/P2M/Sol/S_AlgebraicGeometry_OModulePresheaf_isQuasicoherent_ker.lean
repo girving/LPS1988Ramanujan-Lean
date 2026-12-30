@@ -75,4 +75,3 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.o
   AlgebraicGeometry.OModulePresheaf.G4T.isQuasicoherent_ker φ hF hG
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ker.solution

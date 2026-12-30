@@ -122,4 +122,3 @@ theorem solution {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} [IsSeparated f] [SmoothO
   AlgebraicGeometry.RelEffCartierDiv.CartierInduction.isInvertible r D
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I.solution

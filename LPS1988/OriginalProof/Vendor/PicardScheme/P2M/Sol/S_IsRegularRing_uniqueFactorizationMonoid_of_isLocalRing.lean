@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing.
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Patching_SystemTypes
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsRegularLocalRing_isDomain
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
@@ -18,6 +17,9 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Module_dept
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Module_depth_quotSMulTop_succ_eq
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.Topology.Sheaves.Presheaf
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -594,7 +596,7 @@ theorem ufd_of_ringKrullDim_le (d : ℕ) :
   have hSQ : ∀ (Q : Ideal S) [Q.IsPrime], UniqueFactorizationMonoid (Localization.AtPrime Q) := by
     intro Q hQ
     let q : Ideal R := Q.comap (algebraMap R S)
-    haveI hq : q.IsPrime := Ideal.comap_isPrime _ Q
+    haveI hq : q.IsPrime := Ideal.comap_isPrime Q _
     have hxq : x ∉ q := fun hxq =>
       hQ.ne_top (Ideal.eq_top_of_isUnit_mem _ hxq (IsLocalization.Away.algebraMap_isUnit x))
     have hqm : q < maximalIdeal R :=
@@ -678,4 +680,3 @@ theorem solution
   refine ufd_of_ringKrullDim_le (maximalIdeal R).spanFinrank R (le_of_eq ?_)
   exact (IsRegularLocalRing.spanFinrank_maximalIdeal (R := R)).symm
 
-#print axioms P2MW.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing.solution

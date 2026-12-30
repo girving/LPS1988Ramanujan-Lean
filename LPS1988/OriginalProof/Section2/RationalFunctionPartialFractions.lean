@@ -8,6 +8,7 @@ public import Mathlib.Algebra.Polynomial.PartialFractions
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Tactic.TypeStar
 
 /-! # Rational functions are spanned by polynomials and their linear pole terms
 

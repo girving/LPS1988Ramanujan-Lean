@@ -6,6 +6,9 @@ module
 
 public import LPS1988.OriginalProof.Section2.SimpleFieldPlaceFiniteResidue
 public import LPS1988.OriginalProof.Section2.FunctionFieldResidue
+public import LPS1988.OriginalProof.Section2.FunctionFieldRamification
+public import LPS1988.OriginalProof.Section2.PlaceResidueExtension
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! # Global residue finiteness for the actual level-N function field
 

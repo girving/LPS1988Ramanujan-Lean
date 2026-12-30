@@ -51,4 +51,3 @@ theorem solution
       (q.under A), Ideal.under_under]
 
 
-#print axioms P2MW.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral.solution

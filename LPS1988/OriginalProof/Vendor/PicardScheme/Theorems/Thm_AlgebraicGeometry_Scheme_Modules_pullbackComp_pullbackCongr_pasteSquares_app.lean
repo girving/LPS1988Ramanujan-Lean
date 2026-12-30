@@ -39,4 +39,3 @@ theorem AlgebraicGeometry.Scheme.Modules.pullbackComp_pullbackCongr_pasteSquares
         (Scheme.Modules.pullbackComp s₀ d ≪≫ Scheme.Modules.pullbackCongr H ≪≫
           (Scheme.Modules.pullbackComp m s).symm).hom.app M := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackComp_pullbackCongr_pasteSquares_app.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.pullbackComp_pullbackCongr_pasteSquares_app

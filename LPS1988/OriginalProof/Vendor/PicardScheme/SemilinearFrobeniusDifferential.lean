@@ -86,5 +86,3 @@ theorem exists_frobenius_endomorphism {K : Type u} [Field K] {p r : ℕ} (hp : p
 
 end LPS1988.OriginalProof.PicardFrobenius
 end
-#print axioms LPS1988.OriginalProof.PicardFrobenius.exists_frobenius_endomorphism
-#print axioms LPS1988.OriginalProof.PicardFrobenius.map_maximalIdeal_le_sq_of_forall_exists_pow

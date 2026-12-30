@@ -73,5 +73,3 @@ theorem dvd_ord_map_of_dvd_ord_pos (ι : F →ₐ[K] E) (v : Place K E) (x : F) 
   exact dvd_mul_of_dvd_right (hdiv w hwp) _
 
 end LPS1988.OriginalProof.Section2.AlgebraicCurve.Place
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.Place.exists_pullback_of_ord_pos
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.Place.dvd_ord_map_of_dvd_ord_pos

@@ -100,7 +100,8 @@ theorem periodLattice_finite : Module.Finite ℤ Λ := by
 give an integer free module, with no supplied lattice basis. -/
 theorem periodLattice_free : Module.Free ℤ Λ := by
   let : Module.Finite ℤ Λ := periodLattice_finite Γ
-  let : IsAddTorsionFree D := IsAddTorsionFree.of_isTorsionFree ℂ D
+  have : HasUniqueDiv D := .of_isTorsionFree ℂ D
+  have : IsAddTorsionFree D := inferInstance
   exact Module.free_of_finite_type_torsion_free'
 
 /-- A finite integer basis of the actual period submodule. -/

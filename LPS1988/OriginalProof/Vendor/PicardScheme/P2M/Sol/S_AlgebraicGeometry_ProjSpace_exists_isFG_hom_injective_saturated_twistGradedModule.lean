@@ -5,11 +5,13 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_ProjSpace_exists_isFG_hom_injective_s
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjTwistDatum
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -1030,9 +1032,6 @@ theorem evalLin_X_mul (v : D.M) (j : Fin (n + 1)) (p : MvPolynomial (Fin (n + 1)
     have hcoe : (⇑((Finsupp.single j 1 + e : Fin (n + 1) →₀ ℕ)) : Fin (n + 1) → ℕ) = Pi.single j 1 + ⇑e := by
       funext k
       simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, Pi.single_apply]
-      by_cases h : j = k
-      · subst h; simp
-      · simp [h, Ne.symm h]
     rw [hcoe, GradedModule.monMul_add_apply, GradedModule.monMul_single, pow_one]
   | add p q hp hq => rw [mul_add, map_add, map_add, hp, hq, ← map_add]
 
@@ -1769,4 +1768,3 @@ theorem solution
 end
 p2m_reactivate "P2MW.S_AlgebraicGeometry_ProjSpace_exists_isFG_hom_injective_saturated_twistGradedModule.AlgebraicGeometry P2MW.S_AlgebraicGeometry_ProjSpace_exists_isFG_hom_injective_saturated_twistGradedModule.AlgebraicGeometry.ProjSpace P2MW.S_AlgebraicGeometry_ProjSpace_exists_isFG_hom_injective_saturated_twistGradedModule.AlgebraicGeometry.ProjSpace.GMSec"
 
-#print axioms P2MW.S_AlgebraicGeometry_ProjSpace_exists_isFG_hom_injective_saturated_twistGradedModule.solution

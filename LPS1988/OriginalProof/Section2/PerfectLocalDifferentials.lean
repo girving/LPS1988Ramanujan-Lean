@@ -12,6 +12,7 @@ public import LPS1988.OriginalProof.Section2.PlaceSeparatingParameter
 public import LPS1988.OriginalProof.Section2.PerfectConstantCurve
 public import LPS1988.OriginalProof.Section2.RationalParameterDifferentials
 public import LPS1988.OriginalProof.Section2.PlaceDifferentialCalculus
+public import LPS1988.OriginalProof.Section2.AlgebraicCurveDifferentialCoordinates
 
 /-! # Integral local differential coefficients over perfect constants
 

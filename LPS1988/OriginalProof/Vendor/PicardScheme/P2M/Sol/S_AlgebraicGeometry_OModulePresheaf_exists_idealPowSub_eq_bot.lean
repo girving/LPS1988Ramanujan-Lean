@@ -112,4 +112,3 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.o
   AlgebraicGeometry.OModulePresheaf.G4T.exists_idealPowSub_eq_bot π Y F hFc hFq hFs U
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_idealPowSub_eq_bot.solution

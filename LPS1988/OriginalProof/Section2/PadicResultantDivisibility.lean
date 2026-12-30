@@ -143,5 +143,3 @@ theorem dvd_of_forall_norm_resultant_le (P Q : ℤ_[p][X]) (hP : P.Monic) (hQ : 
 
 end LPS1988.OriginalProof.Section2.PadicResultantDivisibility
 
-#print axioms LPS1988.OriginalProof.Section2.PadicResultantDivisibility.exponent_le_of_eventual_pow_bound
-#print axioms LPS1988.OriginalProof.Section2.PadicResultantDivisibility.dvd_of_forall_norm_resultant_le

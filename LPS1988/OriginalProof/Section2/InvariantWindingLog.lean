@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Analysis.Real.Pi.Bounds

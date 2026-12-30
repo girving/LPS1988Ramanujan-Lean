@@ -8,6 +8,7 @@ verification/jacobian-work/source/upstream/P2M/Sol/.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.QExpansionCuspLimits
 public import LPS1988.OriginalProof.Section2.QExpansionRamificationEquality
 public import LPS1988.OriginalProof.Section2.AnalyticAbelNecessity
@@ -74,6 +75,7 @@ theorem mapDomain_apply_eq_sum {α β : Type*} [DecidableEq β] (f : α → β) 
   rw [Finsupp.mapDomain, Finsupp.sum_apply]
   refine Finsupp.sum_congr fun σ _ => ?_
   rw [Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 theorem fibre_iff (D : ComplexPlaceDictionaryOf ΓH (xHFunctionField M H)) (σ τ : ℍ) :
     D.pt σ = D.pt τ ↔
@@ -119,7 +121,7 @@ theorem ModularCurve.ComplexPlaceDictionaryOf.abelJacobi_mem_periodLatticeOf_gam
     (D : ModularCurve.ComplexPlaceDictionaryOf (CohCarrier.GammaH M H) (ModularCurve.xHFunctionField M H))
     (c : ℍ →₀ ℤ)
     (hc : AlgebraicCurve.Divisor.IsPrincipal (Finsupp.mapDomain D.pt c)) :
-    (c.sum fun τ n => n • ModularCurve.periodAlongOf (CohCarrier.GammaH M H) I τ) ∈
+    (c.sum fun τ n => n • ModularCurve.periodAlongOf (CohCarrier.GammaH M H) UpperHalfPlane.I τ) ∈
       ModularCurve.periodLatticeOf (CohCarrier.GammaH M H) := by
   obtain ⟨x, hx0, hx⟩ := hc
   have hT := translation_mem_GammaH M H

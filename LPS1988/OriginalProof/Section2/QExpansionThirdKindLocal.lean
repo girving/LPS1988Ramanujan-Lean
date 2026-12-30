@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.QExpansionNativeResidues
 public import LPS1988.OriginalProof.Section2.QExpansionDifferentialCuspDecay
 public import LPS1988.OriginalProof.Section2.PerfectDifferentialSupport
@@ -125,8 +126,8 @@ theorem qL_ne_zero {k : ℤ} (f : ModularForm (CohCarrier.GammaH M H) k) (hf : f
 
 theorem formH_ne_zero : formH M H ≠ 0 := by
   intro h
-  have := congrArg (fun f : ModularForm (CohCarrier.GammaH M H) 12 => (f : ℍ → ℂ) I) h
-  exact formH_apply_ne_zero M H I (by simpa using this)
+  have := congrArg (fun f : ModularForm (CohCarrier.GammaH M H) 12 => (f : ℍ → ℂ) UpperHalfPlane.I) h
+  exact formH_apply_ne_zero M H UpperHalfPlane.I (by simpa using this)
 
 theorem qL_formG : qL M H (formG M H) =
     ((qExpansion 1 (ModularForm.E₄ : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) ^ 3 := by

@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -368,4 +370,3 @@ end
 p2m_reactivate "P2MW.S_ProjSpaceCech_GradedModule_Presentation_ker_isFG.ProjSpaceCech.GradedModule P2MW.S_ProjSpaceCech_GradedModule_Presentation_ker_isFG.ProjSpaceCech"
 
 
-#print axioms P2MW.S_ProjSpaceCech_GradedModule_Presentation_ker_isFG.solution

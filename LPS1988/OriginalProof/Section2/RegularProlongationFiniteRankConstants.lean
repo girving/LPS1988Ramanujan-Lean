@@ -263,7 +263,7 @@ theorem exists_smul_of_valuation_lt [Nonempty ι] {g w : F} (hw : w ∈ Sg R g)
   have hmem : ∀ i, c₀ • w ∈ (R i).integers := fun i => by
     have hq : c₀ / c i ∈ A := by
       rw [← A.valuation_le_one_iff, map_div₀]
-      exact div_le_one_of_le₀ (hmin i (Finset.mem_univ _)) zero_le'
+      exact div_le_one_of_le₀ (hmin i (Finset.mem_univ _)) zero_le
     have : c₀ • w = (c₀ / c i) • (c i • w) := by rw [smul_smul, div_mul_cancel₀ _ (hc0 i)]
     rw [this, Algebra.smul_def]
     exact mul_mem (constant_mem_integers (R i) hq) (hcw i)

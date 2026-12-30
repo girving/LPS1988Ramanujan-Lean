@@ -10,6 +10,7 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -66,4 +67,3 @@ theorem solution {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {ι : Type v}
     infer_instance
   exact this
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top.solution

@@ -59,18 +59,12 @@ theorem gammaH_kernel_counts_of_picard_presentation
       QExpWeilTorsion.baseChange (QExpWeilTorsion.cst kA p) ΓH (x ^ Nat.card (ZMod p))
     rw [Nat.card_zmod]
     exact QExpWeilTorsion.frobenius_baseChange kA ΓH p x
-  exact @kernel_counts_of_pointed_presentation_over_map (ZMod p) kA F₀ F
-    (inferInstanceAs (Field (ZMod p))) (inferInstanceAs (Finite (ZMod p)))
-    (inferInstanceAs (Field kA)) (ValuationSubring.isAlgClosed_residueField A)
-    (inferInstanceAs (Field F₀)) (inferInstanceAs (Field F))
-    (qExpFunctionFieldC (ZMod p) ΓH).toSubalgebra.algebra (qExpFunctionFieldC kA ΓH).toSubalgebra.algebra
-    (PrimeFieldCurve.gammaH_isCurveOver A M H p hA) (gammaH_isCurveOver A M H)
-    (QExpWeilTorsion.baseChange (QExpWeilTorsion.cst kA p) ΓH)
-    (PrimeFieldCurve.gammaH_finite_transcendental A M H p hA) hgen
-    (qExpFrobeniusModL kA ΓH p) (qExpFrobeniusModL_isIntegral kA ΓH p) hφ
-    hmodel (gammaH_frobeniusPushforward A M H p hA)
-      (gammaH_frobeniusPushforward_mk A M H p hA)
+  refine kernel_counts_of_pointed_presentation_over_map (ZMod p) kA F₀ F (QExpWeilTorsion.baseChange (QExpWeilTorsion.cst kA p) ΓH) ?_ ?_ (qExpFrobeniusModL kA ΓH p) (qExpFrobeniusModL_isIntegral kA ΓH p) ?_ ?_ (gammaH_frobeniusPushforward A M H p hA) ?_
+  · exact (PrimeFieldCurve.gammaH_finite_transcendental A M H p hA)
+  · exact hgen
+  · exact hφ
+  · exact hmodel
+  · exact (gammaH_frobeniusPushforward_mk A M H p hA)
 
 end ModularCurve.ResidualCurve
 end
-#print axioms ModularCurve.ResidualCurve.gammaH_kernel_counts_of_picard_presentation

@@ -2,6 +2,7 @@
 9e5f05a13048588eeef806e16f4cb2161801bc8a; exact sources retained in
 verification/resume-work/torsion/reduction-upstream. -/
 module
+import Mathlib.Data.Finsupp.Defs
 public import LPS1988.OriginalProof.Section2.RegularProlongationMultiDegree
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
@@ -25,13 +26,14 @@ theorem aeval_eq_linearCombination {K B : Type*} [CommRing K] [Ring B] [Algebra 
   simp only [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.sum_def,
     Polynomial.support_ofFinsupp, Polynomial.coeff_ofFinsupp, Finsupp.linearCombination_apply,
     Finsupp.sum, Algebra.smul_def]
+  rfl
 
 theorem linearIndependent_pow_of_transcendental {K B : Type*} [Field K] [Ring B] [Algebra K B]
     {x : B} (hx : Transcendental K x) : LinearIndependent K (fun j : ℕ => x ^ j) := by
   rw [linearIndependent_iff]
   rw [transcendental_iff] at hx
   intro l hl
-  have := hx ⟨.ofCoeff l⟩ (by rw [aeval_eq_linearCombination]; exact hl)
+  have := hx (Polynomial.ofFinsupp (AddMonoidAlgebra.ofCoeff l)) (by rw [aeval_eq_linearCombination]; exact hl)
   exact AddMonoidAlgebra.ofCoeff_eq_zero.mp (Polynomial.ofFinsupp_eq_zero.mp this)
 
 variable {L : Type*} [Field L] {A : ValuationSubring L}

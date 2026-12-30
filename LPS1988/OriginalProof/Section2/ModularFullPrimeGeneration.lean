@@ -545,8 +545,6 @@ theorem sourceTheorem {K : Type*} [Field K]
     jqNModC K M ∈ modularFunctionFieldC K (M * p) :=
   ModularCurve.jqNModC_mem_modularFunctionFieldC_mul_prime M p ζ hζ hall
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.jqNModC_mem_modularFunctionFieldC_mul_prime := sourceTheorem
-#print axioms _root_.ModularCurve.jqNModC_mem_modularFunctionFieldC_mul_prime
 

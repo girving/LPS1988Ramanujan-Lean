@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_RingHom_finiteDimensional_adjoin_range_of_finite_of_
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
 
@@ -19,4 +18,3 @@ theorem RingHom.finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
     (χ' : S →+* K) (h : ∀ r : R, χ' (algebraMap R S r) ∈ (algebraMap E K).range) :
     FiniteDimensional E (IntermediateField.adjoin E (Set.range χ')) := by p2m_exact_reverting @_root_.P2MW.S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range.solution
 
-#print axioms RingHom.finiteDimensional_adjoin_range_of_finite_of_forall_mem_range

@@ -9,6 +9,9 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -219,4 +222,3 @@ theorem solution {R : Type u} [CommRing R]
   FPRank.finitePresentation_of_rankAtStalk_eq h
 
 
-#print axioms P2MW.S_Module_finitePresentation_of_rankAtStalk_eq.solution

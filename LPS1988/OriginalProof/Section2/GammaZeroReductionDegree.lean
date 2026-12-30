@@ -102,5 +102,3 @@ theorem degree_eq (p : ℕ) [Fact p.Prime] [CharP kk p] (hpM : ¬ p ∣ M) :
   exact ⟨hchar, hres, le_antisymm (IntermediateField.relfinrank_eq_one_iff.mp hrelone) hFE⟩
 
 end ModularCurve.GammaZeroReductionDegree
-#print axioms ModularCurve.GammaZeroReductionDegree.full_le_qExp
-#print axioms ModularCurve.GammaZeroReductionDegree.degree_eq

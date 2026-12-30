@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_Algebra_exists_monic_irreducible_map_algebraicClosure_h
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Algebra_exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -624,4 +623,3 @@ theorem solution
       (∀ c : C, ∃ n : ℕ, IsIntegral (Algebra.adjoin R (Set.range z)) (r ^ n • c)) :=
   P2mHypModel.main k hgi
 
-#print axioms P2MW.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.solution

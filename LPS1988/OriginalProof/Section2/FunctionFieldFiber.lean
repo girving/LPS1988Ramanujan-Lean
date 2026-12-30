@@ -8,6 +8,7 @@ public import LPS1988.OriginalProof.Section2.PlaceFiniteFiber
 public import LPS1988.OriginalProof.Section2.PlaceGaloisFiber
 public import LPS1988.OriginalProof.Section2.FunctionFieldPlaceAction
 public import LPS1988.OriginalProof.Section2.FunctionFieldResidue
+public import LPS1988.OriginalProof.Section2.LevelNExactDegree
 
 /-! # Finite fibers and transitivity for the actual level-N function field
 

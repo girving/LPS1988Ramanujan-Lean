@@ -44,4 +44,3 @@ theorem solution
   rw [RelPicard.BaseChange.baseChangeSnd_fst' (cc := c) (ψ := ψ), ψ.2]
   exact IsPullback.of_hasPullback c t'
 
-#print axioms P2MW.S_AlgebraicGeometry_RelPicard_isPullback_baseChangeSnd.solution

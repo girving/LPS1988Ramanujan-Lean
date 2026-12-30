@@ -98,5 +98,4 @@ theorem sourceTheorem
   exact hmem ⟨V, fun x hx => hx.elim (fun ⟨c, hc⟩ => hc ▸ hL c) (fun hx => hx ▸ hfV)⟩
 
 alias _root_.Algebra.exists_adjoin_ne_zero_mul_forall_valuationSubring_mem := sourceTheorem
-#print axioms _root_.Algebra.exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
 

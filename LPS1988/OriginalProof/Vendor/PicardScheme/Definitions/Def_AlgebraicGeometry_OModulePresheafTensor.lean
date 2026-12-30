@@ -126,4 +126,3 @@ end AlgebraicGeometry.OModulePresheaf
 end
 
 
-#print axioms AlgebraicGeometry.OModulePresheaf.tensor_algebraMap_smul

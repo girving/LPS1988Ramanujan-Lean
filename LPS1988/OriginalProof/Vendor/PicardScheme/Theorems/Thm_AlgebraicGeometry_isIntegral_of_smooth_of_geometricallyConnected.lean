@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_isIntegral_of_smooth_of_geometrica
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_geometricallyConnected
 
@@ -26,4 +25,3 @@ theorem AlgebraicGeometry.isIntegral_of_smooth_of_geometricallyConnected
     (e : Spec (CommRingCat.of k) ⟶ X) (he : e ≫ t = 𝟙 _) :
     IsIntegral X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIntegral_of_smooth_of_geometricallyConnected.solution
 
-#print axioms AlgebraicGeometry.isIntegral_of_smooth_of_geometricallyConnected

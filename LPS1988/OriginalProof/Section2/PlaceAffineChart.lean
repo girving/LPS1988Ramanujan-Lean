@@ -10,6 +10,8 @@ and LocalDifferential localization dictionary supply the proofs.
 module
 
 public import LPS1988.OriginalProof.Section2.PlaceLocalDifferentialAux
+public import LPS1988.OriginalProof.Section2.PlaceCenter
+public import Mathlib.Tactic.Linter.HaveILetI
 
 /-! # The original place on an affine Dedekind chart
 

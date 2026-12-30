@@ -15,6 +15,11 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.RingTheory.TensorProduct.Free
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -47,7 +52,7 @@ theorem exists_det_submatrix_ne_zero_of_le_rank
   haveI : Fintype ιc := Fintype.ofInjective ac hacinj
   have hcard_c : r + 1 ≤ Fintype.card ιc := by
     have hc := finrank_span_eq_card hcli
-    rw [hcspan, ← Matrix.rank_eq_finrank_span_cols] at hc
+    rw [hcspan, Matrix.finrank_span_range_col] at hc
     omega
   obtain ⟨ec⟩ : Nonempty (Fin (r + 1) ↪ ιc) :=
     Function.Embedding.nonempty_of_card_le (by simpa using hcard_c)
@@ -62,7 +67,7 @@ theorem exists_det_submatrix_ne_zero_of_le_rank
       Matrix.mulVec_injective_iff]
     exact hNcol
   have hNrk : N.rank = r + 1 := by
-    rw [Matrix.rank_eq_finrank_span_cols, ← Matrix.range_mulVecLin,
+    rw [← Matrix.finrank_span_range_col, ← Matrix.range_mulVecLin,
       LinearMap.finrank_range_of_inj hNinj, Module.finrank_fintype_fun_eq_card,
       Fintype.card_fin]
   have hrow_span : Module.finrank K (Submodule.span K (Set.range N.row)) = r + 1 := by

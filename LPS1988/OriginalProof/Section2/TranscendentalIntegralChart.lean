@@ -12,6 +12,7 @@ module
 public import LPS1988.OriginalProof.Section2.PlaceAffineChart
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.Valuation.LocalSubring
 
 /-! # An integral affine chart for a separating transcendental parameter
 

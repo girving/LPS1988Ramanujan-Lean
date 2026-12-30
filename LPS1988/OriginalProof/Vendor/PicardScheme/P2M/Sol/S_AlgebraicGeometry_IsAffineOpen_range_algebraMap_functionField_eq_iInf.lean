@@ -10,6 +10,8 @@ module
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000

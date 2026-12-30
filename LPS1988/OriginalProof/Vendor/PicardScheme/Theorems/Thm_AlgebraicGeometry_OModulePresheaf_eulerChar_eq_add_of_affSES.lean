@@ -36,4 +36,3 @@ theorem AlgebraicGeometry.OModulePresheaf.eulerChar_eq_add_of_affSES
     F₂.eulerChar K = F₁.eulerChar K + F₃.eulerChar K := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_eulerChar_eq_add_of_affSES.solution
 
 
-#print axioms AlgebraicGeometry.OModulePresheaf.eulerChar_eq_add_of_affSES

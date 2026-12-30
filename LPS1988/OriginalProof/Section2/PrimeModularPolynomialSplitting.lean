@@ -364,8 +364,6 @@ open ModularCurve in open _root_.LPS1988.OriginalProof.Section2.PrimeModularPoly
 theorem sourceTheorem {K : Type*} [Field K] [Algebra ℚ K] (p : ℕ) [hp : Fact (Nat.Prime p)] (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) p) (data : ModularPolynomialData p) : data.Φ.map (((coeffEmb K).comp (qExpand ℚ p)).comp evalAtJ) = phiProd p (conj p ζ) :=
   ModularCurve.PhiGen.splits_of_prime p ζ hζ data
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.splits_of_prime := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.splits_of_prime
 

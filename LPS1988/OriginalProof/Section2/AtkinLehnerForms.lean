@@ -8,6 +8,7 @@ S_ModularCurve_exists_algEquiv_atkinLehner_heckeAlphaHBar_heckeBetaHBar.
 This file constructs the actual modular-form maps and their quasi-inverses.
 -/
 module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.QExpansionDegeneracy
 
 @[expose] public section
@@ -443,6 +444,3 @@ end Compose
 
 end A2K1A
 
-#print axioms A2K1A.alForm_γ₁_restrict
-#print axioms A2K1A.alForm_γ₁_levelRaise
-#print axioms A2K1A.alForm_γ₁_alForm_γ₁'

@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_IsIntegrallyClosed_isDiscreteValuationRing_localizat
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
 
@@ -19,4 +18,3 @@ theorem IsIntegrallyClosed.isDiscreteValuationRing_localization_of_mem_associate
     (hP : P ∈ associatedPrimes B (B ⧸ Ideal.span {x})) :
     IsDiscreteValuationRing (Localization.AtPrime P) := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes.solution
 
-#print axioms IsIntegrallyClosed.isDiscreteValuationRing_localization_of_mem_associatedPrimes

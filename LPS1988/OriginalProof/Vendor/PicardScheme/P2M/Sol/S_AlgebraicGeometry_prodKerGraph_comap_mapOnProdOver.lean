@@ -69,4 +69,3 @@ theorem solution
   AlgebraicGeometry.ProdKerGraphNaturality.prodKerGraph_comap a ha φ hφ
 
 
-#print axioms P2MW.S_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver.solution

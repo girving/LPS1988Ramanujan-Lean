@@ -35,4 +35,3 @@ theorem isUnit_arithmeticTate (M : ℕ) (H : Subgroup (ZMod M)ˣ)
 
 end ModularCurve.JH
 
-#print axioms ModularCurve.JH.isUnit_arithmeticTate

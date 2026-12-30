@@ -122,4 +122,3 @@ theorem identify_of_kernel_counts
 
 end LPS1988.OriginalProof.Section2.PurePolynomialKernelIdentification
 
-#print axioms LPS1988.OriginalProof.Section2.PurePolynomialKernelIdentification.identify_of_kernel_counts

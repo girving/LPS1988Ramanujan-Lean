@@ -258,7 +258,7 @@ lemma lpsQuadraticE2Twist_coeff_qExpansion (q : ℕ) [Fact q.Prime] (hq2 : q≠2
   have ha := UpperHalfPlane.analyticAt_cuspFunction_zero (by norm_num : (0:ℝ)<1) hp hm hb
   let f : C(ℍ,ℂ) := ⟨fun z => lpsQuadraticE2Twist q z,hm.continuous⟩
   symm
-  exact UpperHalfPlane.qExpansion_coeff_unique f (by norm_num : (0:ℝ)<1) ha
+  exact UpperHalfPlane.qExpansion_coeff_unique (f := f) (by norm_num : (0:ℝ)<1) ha
     (fun z => by simpa only [smul_eq_mul,f,ContinuousMap.coe_mk] using lpsQuadraticE2Twist_hasSum q hq2 z) n
 
 end QEC.Coding.TannerLiftedProduct

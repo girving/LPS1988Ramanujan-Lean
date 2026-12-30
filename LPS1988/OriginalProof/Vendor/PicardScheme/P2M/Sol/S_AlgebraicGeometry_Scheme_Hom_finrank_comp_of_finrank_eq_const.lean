@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.RingTheory.Artinian.Module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -150,4 +152,3 @@ theorem solution
   exact Eq.mp (congrArg (fun z' : Z => (f ≫ g).finrank z' = m * g.finrank z') hz) key
 
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const.solution

@@ -5,10 +5,11 @@ Pinned source: P2M/Sol/S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isP
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -616,7 +617,7 @@ theorem radical_span_isPrime_of_away {A : Type v} [CommRing A] (f₀ F : A)
           _ = (P.map φ).comap φ := by rw [Ideal.IsPrime.radical ‹_›]
           _ = P := hunder
     rw [heq]
-    exact Ideal.comap_isPrime φ 𝔓
+    exact Ideal.comap_isPrime 𝔓 φ
 
 theorem irredHyp
     (k : Type u) [Field k] [IsAlgClosed k] {A : Type v} [CommRing A] [IsDomain A] [Algebra k A]
@@ -866,4 +867,3 @@ theorem solution
     ∃ f : A, f ∈ m₀ ∧ f ∈ m₁ ∧ f ≠ 0 ∧ (Ideal.span {f}).radical.IsPrime :=
   P2mIrredHyp.irredHyp k hA m₀ m₁ hne
 
-#print axioms P2MW.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.solution

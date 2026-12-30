@@ -25,4 +25,3 @@ theorem isRegularLocalRing_localization_atPrime_of_etale_of_comap
     IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.P2MW.S_isRegularLocalRing_localization_atPrime_of_etale_of_comap.solution
 
 
-#print axioms isRegularLocalRing_localization_atPrime_of_etale_of_comap

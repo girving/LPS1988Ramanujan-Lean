@@ -53,5 +53,4 @@ theorem sourceTheorem (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (τ : UpperHa
   ModularCurve.E4_cube_div_discriminant_smul' γ τ
 
 alias _root_.ModularCurve.E4_cube_div_discriminant_smul := sourceTheorem
-#print axioms _root_.ModularCurve.E4_cube_div_discriminant_smul
 

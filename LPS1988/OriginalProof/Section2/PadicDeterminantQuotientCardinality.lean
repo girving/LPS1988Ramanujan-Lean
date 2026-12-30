@@ -123,5 +123,4 @@ theorem sourceTheorem (p : ℕ) [Fact p.Prime]
   P2MSnf716.main p f hf
 
 alias _root_.PadicInt.natCard_quotient_range_eq_pow_valuation_det := sourceTheorem
-#print axioms _root_.PadicInt.natCard_quotient_range_eq_pow_valuation_det
 

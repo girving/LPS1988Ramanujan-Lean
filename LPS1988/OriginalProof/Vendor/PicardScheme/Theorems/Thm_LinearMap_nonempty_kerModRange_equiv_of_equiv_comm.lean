@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm.l
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
 
@@ -27,4 +26,3 @@ theorem LinearMap.nonempty_kerModRange_equiv_of_equiv_comm
       ((LinearMap.ker (d (i + 1)) ⧸ (LinearMap.range (d i)).comap (LinearMap.ker (d (i + 1))).subtype) ≃ₗ[R]
        (LinearMap.ker (d' (i + 1)) ⧸ (LinearMap.range (d' i)).comap (LinearMap.ker (d' (i + 1))).subtype)) := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm.solution
 
-#print axioms LinearMap.nonempty_kerModRange_equiv_of_equiv_comm

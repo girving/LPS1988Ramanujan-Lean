@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in LICENSE.
 module
 public import LPS1988.OriginalProof.Section2.RationalNativeLocalResidues
 public import LPS1988.OriginalProof.Section2.RationalFunctionPartialFractions
+public import LPS1988.OriginalProof.Section2.NativeResidueFunctional
+public import Mathlib.Tactic.Polynomial.Basic
 
 /-! # Native global residue theorem for the rational function field
 

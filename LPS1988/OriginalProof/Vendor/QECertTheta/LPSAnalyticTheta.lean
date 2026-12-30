@@ -159,7 +159,7 @@ theorem tsum_coeff_integerThetaSeries_eq_jacobiTheta
         _ = Complex.exp ((n : ℂ) * (Real.pi * Complex.I * τ)) := by
           rw [z.2]
         _ = q ^ n := by simpa [q] using
-          (Complex.exp_nat_mul (Real.pi * Complex.I * τ) n)
+          (Complex.exp_natCast_mul n (Real.pi * Complex.I * τ))
     rw [tsum_fintype]
     simp_rw [hExp]
     have hCard : Fintype.card {z : ℤ | z.natAbs ^ 2 = n} =
@@ -262,7 +262,7 @@ theorem tsum_coeff_scaledIntegerThetaSeries_eq_jacobiTheta
         _ = Complex.exp ((n : ℂ) * (Real.pi * Complex.I * τ)) := by
           rw [z.2]
         _ = q ^ n := by simpa [q] using
-          (Complex.exp_nat_mul (Real.pi * Complex.I * τ) n)
+          (Complex.exp_natCast_mul n (Real.pi * Complex.I * τ))
     rw [tsum_fintype]
     simp_rw [hExp]
     have hCard : Fintype.card {z : ℤ | m ^ 2 * z.natAbs ^ 2 = n} =
@@ -583,7 +583,7 @@ theorem coeff_qExpansion_lpsStandardTheta
       ((PowerSeries.coeff n (lpsTraceThetaSeries r) : ℕ) : ℂ) := by
   symm
   exact UpperHalfPlane.qExpansion_coeff_unique
-    (lpsStandardThetaContinuousMap r hr)
+    (f := lpsStandardThetaContinuousMap r hr)
     (by norm_num : (0 : ℝ) < 1)
     (analyticAt_cuspFunction_lpsStandardTheta r hr)
     (hasSum_lpsStandardTheta_coeff_smul r hr) n

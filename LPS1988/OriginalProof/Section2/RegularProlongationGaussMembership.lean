@@ -140,7 +140,7 @@ theorem sourceTheorem
   have hqAmap : qA.map A.subtype = q := by
     ext j
     simp only [hqAdef, Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C,
-      Polynomial.map_pow, Polynomial.map_X, Polynomial.finset_sum_coeff,
+      Polynomial.map_pow, Polynomial.map_X, Polynomial.finsetSum_coeff,
       Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_ite_eq q.support j]
     by_cases hj : j ∈ q.support
@@ -187,5 +187,4 @@ theorem sourceTheorem
         (aux_mem_integers_iff A R₂ f hf₂ htr₂ q hqf qA hqAmap hqbar_ne e p hep).symm
 
 alias _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.mem_adjoin_iff_mem_integers_iff_of_transcendental_residue := sourceTheorem
-#print axioms _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
 

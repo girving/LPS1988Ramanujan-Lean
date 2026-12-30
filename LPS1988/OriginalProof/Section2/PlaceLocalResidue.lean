@@ -10,6 +10,8 @@ module
 
 public import LPS1988.OriginalProof.Section2.AlgebraicCurveDifferentialCoordinates
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
+public import Mathlib.Tactic.Linter.Style
 
 /-! # Original local residue data from linear extensions
 The simple-pole residue map extends to the field. A correction on the quotient

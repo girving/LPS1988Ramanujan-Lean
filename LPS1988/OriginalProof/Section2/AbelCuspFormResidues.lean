@@ -8,6 +8,7 @@ The full source is retained under verification/torsion-work/analytic/upstream/.
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.AbelResidueTrace
 public import Mathlib.NumberTheory.ModularForms.Bounds
 

@@ -8,6 +8,10 @@ public import LPS1988.OriginalProof.Section2.FunctionFieldDifferentials
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 public import Mathlib.FieldTheory.Perfect
+public import LPS1988.OriginalProof.Section2.LevelNFixedField
+public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
+public import LPS1988.OriginalProof.Section2.TranscendentalKaehlerBasis
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! # Native differentials of local parameters in the actual Fricke field
 

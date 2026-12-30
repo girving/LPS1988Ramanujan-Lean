@@ -10,6 +10,7 @@ module
 
 public import LPS1988.OriginalProof.Section2.DivisorFunctionSpaceFinite
 public import LPS1988.OriginalProof.Section2.AlgebraicCurveStructure
+public import LPS1988.OriginalProof.Section2.DivisorFunctionSpace
 
 /-! # Original bounded adeles, principal diagonals and specialty index
 These are the original submodules of functions on the existing places, with
@@ -28,7 +29,7 @@ def adeleBdd (D : Divisor K F) : Submodule K (Place K F → F) where
   carrier := {α | ∀ v : Place K F, v.adicValuation (α v) ≤ WithZero.exp (D v)}
   add_mem' := fun {α β} hα hβ v =>
     (v.adicValuation.map_add (α v) (β v)).trans (max_le (hα v) (hβ v))
-  zero_mem' := fun v => by rw [Pi.zero_apply, Valuation.map_zero]; exact zero_le'
+  zero_mem' := fun v => by rw [Pi.zero_apply, Valuation.map_zero]; exact zero_le
   smul_mem' := fun c α hα v => by
     rw [Pi.smul_apply, Algebra.smul_def, Valuation.map_mul]
     calc v.adicValuation (algebraMap K F c) * v.adicValuation (α v)

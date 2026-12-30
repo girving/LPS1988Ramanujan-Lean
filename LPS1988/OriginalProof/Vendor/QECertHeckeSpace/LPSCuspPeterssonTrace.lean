@@ -12,6 +12,7 @@ Modified for LPS1988 on 2026-11-26. See import-manifest.json for the
 exact source hashes and changes. The original mathematical namespace is retained.
 -/
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Vendor.QECertHeckeSpace.LPSPeterssonMeasure
 public import Mathlib.Data.Finset.Lattice.Fold
 

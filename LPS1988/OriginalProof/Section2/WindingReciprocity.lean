@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LogDerivativeWedge
 public import LPS1988.OriginalProof.Section2.InvariantWindingLog
 public import LPS1988.OriginalProof.Section2.DbarCuspBoundary
@@ -205,8 +206,8 @@ theorem dbarL_comp_smul (T : ℂ →L[ℝ] ℂ) (d : ℂ) :
     have h2 : T ((w.im : ℂ) * I) = (w.im : ℂ) * T I := by
       rw [show ((w.im : ℂ) * I) = (w.im : ℝ) • I by simp, T.map_smul]; simp
     rw [h1, h2]
-  simp only [dbarL, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul, mul_one]
+  simp only [dbarL, ContinuousLinearMap.comp_apply, _root_.smul_apply,
+    one_apply_eq_self, smul_eq_mul, mul_one]
   rw [hlin d, hlin (d * I)]
   apply Complex.ext <;> simp <;> ring
 
@@ -751,7 +752,7 @@ theorem main (hneg : (-1 : SL(2, ℤ)) ∈ Γ) (Φ : ℂ → ℂ) (S : Finset �
       have hfL : fderiv ℝ Φ₀ z = Φ₀ z • fderiv ℝ L z := by
         rw [(hLd τ).fderiv, smul_smul, mul_inv_cancel₀ hΦ₀z, one_smul]
       have hdb : dbar Φ z = Φ₀ z * dbar V z + V z * (Φ₀ z * dbar L z) := by
-        simp only [dbar, hfd, hfL, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+        simp only [dbar, hfd, hfL, _root_.add_apply, _root_.smul_apply,
           smul_eq_mul]
         ring
       rw [hdb, hΦz]

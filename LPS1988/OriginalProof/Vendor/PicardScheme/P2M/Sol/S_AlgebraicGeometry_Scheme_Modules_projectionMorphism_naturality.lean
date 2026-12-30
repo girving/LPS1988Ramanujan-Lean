@@ -11,6 +11,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfM
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesProjectionMorphism
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.CategoryTheory.Monoidal.Mon
 
 @[expose] public section
 set_option maxHeartbeats 4000000

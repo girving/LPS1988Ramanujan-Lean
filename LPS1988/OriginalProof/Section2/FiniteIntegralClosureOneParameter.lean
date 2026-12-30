@@ -256,5 +256,4 @@ theorem sourceTheorem
     (FiniteIntegralClosureAdjoinSingleton.fg_toSubmodule_integralClosure x hx hfd)
 
 alias _root_.Algebra.finite_integralClosure_adjoin_singleton_of_isAlgClosed := sourceTheorem
-#print axioms _root_.Algebra.finite_integralClosure_adjoin_singleton_of_isAlgClosed
 

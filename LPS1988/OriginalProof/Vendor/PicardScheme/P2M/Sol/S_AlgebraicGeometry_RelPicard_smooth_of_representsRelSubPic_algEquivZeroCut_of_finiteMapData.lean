@@ -27,6 +27,12 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -222,7 +228,8 @@ theorem _root_.AlgebraicGeometry.RelPicard.smooth_of_representsRelSubPic_algEqui
     have hw'_over : w' ≫ (D.P.affineCover.f i ≫ D.toBase) =
         Spec.map (CommRingCat.ofHom (algebraMap R B)) := by
       rw [← Category.assoc, hw']; exact g'.2
-    refine ⟨⟨(Scheme.ΓSpecIso (CommRingCat.of B)).hom.hom.comp w'.appTop.hom, fun r => ?_⟩, ?_⟩
+    refine ⟨{ toRingHom := (Scheme.ΓSpecIso (CommRingCat.of B)).hom.hom.comp w'.appTop.hom,
+              commutes' := fun r => ?_ }, ?_⟩
     ·
       show (Scheme.ΓSpecIso (CommRingCat.of B)).hom.hom (w'.appTop.hom (φ r)) =
         algebraMap (Γ(Spec (CommRingCat.of R), ⊤)) B r
@@ -291,4 +298,3 @@ theorem solution
   obtain ⟨𝔉, -⟩ := h𝔉 1
   exact smooth_of_representsRelSubPic_algEquivZeroCut_of_twoAffineOpenCover R c ε 𝔉.twoAffineOpenCover D h
 
-#print axioms P2MW.S_AlgebraicGeometry_RelPicard_smooth_of_representsRelSubPic_algEquivZeroCut_of_finiteMapData.solution

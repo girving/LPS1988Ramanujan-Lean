@@ -395,10 +395,7 @@ open LPS1988.OriginalProof.Section2.JPositiveCoefficients.Source.ModularCurve
 theorem sourceTheorem (n : ℕ) : (1 : ℚ) ≤ ModularCurve.jq.coeff (n : ℤ) :=
   ModularCurve.one_le_coeff_jq' n
 
-#print axioms sourceTheorem
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.one_le_coeff_jq := sourceTheorem
-#print axioms _root_.ModularCurve.one_le_coeff_jq
 

@@ -16,6 +16,8 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
 
 /-!
 # Restriction of discrete places and ramification index

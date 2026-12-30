@@ -72,9 +72,3 @@ theorem negative_eigenfunction (a : Parameters p) (f : PGL(2,ZMod a.q) → ℝ)
 end GeneralPGL
 
 end LPS1988.OriginalProof.Section2
-#print axioms LPS1988.OriginalProof.Section2.GeneralPSLAll.weighted_spectrum
-#print axioms LPS1988.OriginalProof.Section2.GeneralPSLAll.weighted_generates
-#print axioms LPS1988.OriginalProof.Section2.GeneralPGL.weighted_spectrum
-#print axioms LPS1988.OriginalProof.Section2.GeneralPGL.weighted_generates
-#print axioms LPS1988.OriginalProof.Section2.GeneralPGL.negative_eigenfunction
-#print axioms LPS1988.OriginalProof.Section2.GeneralLPS.representation_asymptotic

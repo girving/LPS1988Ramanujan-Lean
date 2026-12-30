@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_Ideal_height_eq_one_of_isDiscreteValuationRing_local
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
 
@@ -17,4 +16,3 @@ theorem Ideal.height_eq_one_of_isDiscreteValuationRing_localization_atPrime
     {R : Type*} [CommRing R] [IsDomain R] (p : Ideal R) [p.IsPrime]
     (h : IsDiscreteValuationRing (Localization.AtPrime p)) : p.height = 1 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime.solution
 
-#print axioms Ideal.height_eq_one_of_isDiscreteValuationRing_localization_atPrime

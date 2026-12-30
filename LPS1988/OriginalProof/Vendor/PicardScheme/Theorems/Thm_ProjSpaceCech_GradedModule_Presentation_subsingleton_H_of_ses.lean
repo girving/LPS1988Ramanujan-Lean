@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_ProjSpaceCech_GradedModule_Presentation_subsingleton
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -24,4 +23,3 @@ theorem ProjSpaceCech.GradedModule.Presentation.subsingleton_H_of_ses {R : Type 
     (hF : Subsingleton (ProjSpaceCech.GradedModule.H σ.F i)) (hK : Subsingleton (ProjSpaceCech.GradedModule.H σ.ker (i + 1))) :
     Subsingleton (ProjSpaceCech.GradedModule.H D i) := by p2m_exact_reverting @_root_.P2MW.S_ProjSpaceCech_GradedModule_Presentation_subsingleton_H_of_ses.solution
 
-#print axioms ProjSpaceCech.GradedModule.Presentation.subsingleton_H_of_ses

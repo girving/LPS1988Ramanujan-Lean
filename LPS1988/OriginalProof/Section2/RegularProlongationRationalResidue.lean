@@ -83,7 +83,7 @@ lemma liftA_map (g : L[X]) (hg : ∀ j, g.coeff j ∈ A) :
     (liftA A g hg).map A.subtype = g := by
   ext j
   simp only [liftA, Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C,
-    Polynomial.map_pow, Polynomial.map_X, Polynomial.finset_sum_coeff,
+    Polynomial.map_pow, Polynomial.map_X, Polynomial.finsetSum_coeff,
     Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_eq g.support j]
   by_cases hj : j ∈ g.support
@@ -197,5 +197,4 @@ theorem sourceTheorem
   exact mul_mem hp_mem_adjoin (inv_mem hq_mem_adjoin)
 
 alias _root_.GaussProlongation.residue_mem_adjoin_residue_of_mem_adjoin_integers := sourceTheorem
-#print axioms _root_.GaussProlongation.residue_mem_adjoin_residue_of_mem_adjoin_integers
 

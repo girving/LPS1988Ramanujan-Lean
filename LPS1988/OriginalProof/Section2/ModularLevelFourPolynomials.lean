@@ -94,5 +94,3 @@ theorem fourValue_eq_zero {K : Type*} [Field K] {x b z : K}
   rw [elimination_identity, hxb, hnb, mul_zero, mul_zero, add_zero]
 
 end ModularCurve.LevelFour
-#print axioms ModularCurve.LevelFour.elimination_identity
-#print axioms ModularCurve.LevelFour.fourValue_eq_zero

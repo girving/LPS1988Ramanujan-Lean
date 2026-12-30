@@ -55,5 +55,3 @@ theorem exists_place_picardPresentation_of_existence_and_degree
 
 end ModularCurve.ResidualCurve
 end
-#print axioms ModularCurve.ResidualCurve.gammaH_picardPresentation_of_existence_and_degree
-#print axioms ModularCurve.ResidualCurve.exists_place_picardPresentation_of_existence_and_degree

@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_isSMulRegular_iff_of_free.lean
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_isSMulRegular_iff_of_free
 
@@ -16,4 +15,3 @@ set_option synthInstance.maxHeartbeats 60000
 theorem isSMulRegular_iff_of_free {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M] [Nontrivial M] {r : R} :
     IsSMulRegular M r ↔ IsSMulRegular R r := by p2m_exact_reverting @_root_.P2MW.S_isSMulRegular_iff_of_free.solution
 
-#print axioms isSMulRegular_iff_of_free

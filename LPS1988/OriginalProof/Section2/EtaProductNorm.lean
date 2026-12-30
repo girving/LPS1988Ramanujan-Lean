@@ -482,6 +482,5 @@ theorem sourceTheorem {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] (ζ : Kˣ)
         (p + 1) :=
   ModularCurve.StarBank.deltaNorm p ζ hζ
 
-#print axioms sourceTheorem
 
 end LPS1988.OriginalProof.Section2.EtaProductNorm.Source

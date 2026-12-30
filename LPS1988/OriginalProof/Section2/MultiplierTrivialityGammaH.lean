@@ -63,6 +63,7 @@ theorem mapDomain_apply_eq_sum {α β M : Type*} [AddCommMonoid M] [DecidableEq 
   refine Finsupp.sum_congr ?_
   intro a _
   rw [Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 theorem mem_sup_zpowers_neg_one_iff (Γ : Subgroup SL(2, ℤ)) (γ : SL(2, ℤ)) :
     γ ∈ Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ)) ↔ γ ∈ Γ ∨ -γ ∈ Γ := by

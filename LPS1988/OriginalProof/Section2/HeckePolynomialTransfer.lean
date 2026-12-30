@@ -5,6 +5,8 @@ Authors: Xizhi Liu
 -/
 module
 
+import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly

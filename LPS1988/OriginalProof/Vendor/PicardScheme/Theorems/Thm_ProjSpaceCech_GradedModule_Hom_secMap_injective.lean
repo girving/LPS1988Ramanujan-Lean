@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_ProjSpaceCech_GradedModule_Hom_secMap_injective.lean
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -23,4 +22,3 @@ theorem ProjSpaceCech.GradedModule.Hom.secMap_injective {R : Type u} [CommRing R
     (hinj : Function.Injective φ.toLinearMap) (I : Finset (Fin (n + 1))) :
     Function.Injective (ProjSpaceCech.GradedModule.Hom.secMap φ I) := by p2m_exact_reverting @_root_.P2MW.S_ProjSpaceCech_GradedModule_Hom_secMap_injective.solution
 
-#print axioms ProjSpaceCech.GradedModule.Hom.secMap_injective

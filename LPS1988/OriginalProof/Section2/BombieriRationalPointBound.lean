@@ -327,7 +327,6 @@ theorem card_le_of_fn (Q : Place k F) {R : ℕ} {x : F} (hx0 : x ≠ 0)
     · by_cases h : v = Q
       · subst h; simp
       · simp [h, Ne.symm h]
-    · rw [Finset.sum_ite_eq' (S.erase Q) v (fun _ => (1 : ℤ))]
   have hxE : x ∈ LSpace E := by
     rw [mem_lSpace_iff_ord, or_iff_right hx0]
     intro v

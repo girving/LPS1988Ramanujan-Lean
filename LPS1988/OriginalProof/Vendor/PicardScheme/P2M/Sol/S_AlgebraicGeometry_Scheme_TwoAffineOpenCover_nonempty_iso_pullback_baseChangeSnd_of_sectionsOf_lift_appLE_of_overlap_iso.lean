@@ -358,4 +358,3 @@ theorem solution
         σ'.injective (by rw [LinearEquiv.apply_symm_apply, hσ']),
       hiso01_r1, he1_gen]
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_pullback_baseChangeSnd_of_sectionsOf_lift_appLE_of_overlap_iso.solution

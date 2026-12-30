@@ -76,5 +76,4 @@ theorem sourceTheorem (p : ℕ) [Fact p.Prime]
   ModularCurve.ModularPolynomialData.natDegree_coeff_le' p data k
 
 alias _root_.ModularCurve.ModularPolynomialData.natDegree_coeff_le := sourceTheorem
-#print axioms _root_.ModularCurve.ModularPolynomialData.natDegree_coeff_le
 

@@ -13,6 +13,7 @@ public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.FieldTheory.RatFunc.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import LPS1988.OriginalProof.Section2.AlgebraicCurvePlaces
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -74,7 +75,7 @@ def ffAlgEquiv (M : CurveModel K L) :
     letI := M.functionFieldAlgebra
     L ≃ₐ[K] M.C.functionField :=
   letI := M.functionFieldAlgebra
-  AlgEquiv.ofRingEquiv (f := M.ffEquiv) M.ffEquiv_algebraMap
+  AlgEquiv.ofCommutes (M.ffEquiv) M.ffEquiv_algebraMap
 
 theorem ffAlgEquiv_apply (M : CurveModel K L) (f : L) : M.ffAlgEquiv f = M.ffEquiv f := rfl
 

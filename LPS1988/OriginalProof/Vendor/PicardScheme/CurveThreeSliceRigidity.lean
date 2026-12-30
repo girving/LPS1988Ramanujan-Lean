@@ -5,7 +5,6 @@ Adapted from P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_nonempty_iso_tensorUnit_
 at commit 9e5f05a13048588eeef806e16f4cb2161801bc8a. The proper Picard representation is explicit.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
@@ -314,4 +313,3 @@ end LPS1988.OriginalProof.Vendor.PicardScheme.CurveThreeSlice
 
 end
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.CurveThreeSlice.trivial_of_three_slices_of_proper_picard_representation

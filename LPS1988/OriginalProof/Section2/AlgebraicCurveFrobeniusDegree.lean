@@ -6,6 +6,7 @@ module
 
 public import LPS1988.OriginalProof.Section2.AlgebraicCurveFrobenius
 public import LPS1988.OriginalProof.Section2.FrobeniusFieldRank
+public import LPS1988.OriginalProof.Section2.AlgebraicCurveCorrespondence
 
 /-! # The actual field degree of relative Frobenius
 

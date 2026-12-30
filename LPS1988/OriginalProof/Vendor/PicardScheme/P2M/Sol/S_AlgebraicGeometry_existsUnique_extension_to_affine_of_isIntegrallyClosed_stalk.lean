@@ -5,9 +5,14 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_existsUnique_extension_to_affine_of_i
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.RingTheory.KrullDimension.Field
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -434,4 +439,3 @@ theorem solution
     ∃! φ : T ⟶ Y, V.ι ≫ φ = v :=
   AlgebraicGeometry.HartogsAffine.hartogs hT V hV v
 
-#print axioms P2MW.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk.solution

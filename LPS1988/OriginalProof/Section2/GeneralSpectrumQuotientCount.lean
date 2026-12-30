@@ -522,4 +522,3 @@ theorem theta_eq_twice_heckeCoeff (a : ProjectiveQuotient p G) (n : ℕ) :
     (lpsAlternatingReducedWordToQuaternionShell_surjective (auxiliaryPrime a) n)
 
 end LPS1988.OriginalProof.Section2.LabelledHecke
-#print axioms LPS1988.OriginalProof.Section2.LabelledHecke.theta_eq_twice_heckeCoeff

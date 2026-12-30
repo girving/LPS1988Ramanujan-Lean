@@ -10,6 +10,7 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_iff_isLocalizedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -115,4 +116,3 @@ theorem solution
   exact TildeOfLoc.isLocalizedModule_of_locClauses M f (PrimeSpectrum.basicOpen f)
     (Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen (M := M) f le_rfl) h
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_isLocalization_basicOpen.solution

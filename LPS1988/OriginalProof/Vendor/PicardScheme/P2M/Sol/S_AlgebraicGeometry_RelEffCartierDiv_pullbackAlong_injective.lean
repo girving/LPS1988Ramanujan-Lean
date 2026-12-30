@@ -45,4 +45,3 @@ theorem solution
     (Scheme.IdealSheafData.comap_injective_of_flat_of_surjective (mapOnProdOver f φ hφ) hI)
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_injective.solution

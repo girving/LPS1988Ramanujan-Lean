@@ -51,4 +51,3 @@ theorem solution
     (MvPolynomial (Fin m) k) B q hbase
 
 
-#print axioms P2MW.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth.solution

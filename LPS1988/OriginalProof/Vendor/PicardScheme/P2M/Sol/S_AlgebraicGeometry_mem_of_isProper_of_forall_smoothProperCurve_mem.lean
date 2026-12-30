@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_mem_of_isProper_of_forall_smoothPrope
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -191,4 +190,3 @@ theorem solution
     (y₁ : Spec (CommRingCat.of k) ⟶ Y) (hy₁ : y₁ ≫ y = 𝟙 _) : y₁ ∈ S :=
   P2mCurveConnect.main y S y₀ hy₀ h₀ hS y₁ hy₁
 
-#print axioms P2MW.S_AlgebraicGeometry_mem_of_isProper_of_forall_smoothProperCurve_mem.solution

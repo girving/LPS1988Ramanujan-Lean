@@ -648,4 +648,3 @@ theorem AlgebraicCurve.RegularProlongation.exists_forall_finrank_residueSpan_inf
   exact hM₀ M hM
 end LPS1988.OriginalProof.Section2
 
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_forall_finrank_residueSpan_inf_add_card_le_of_isAlgClosed

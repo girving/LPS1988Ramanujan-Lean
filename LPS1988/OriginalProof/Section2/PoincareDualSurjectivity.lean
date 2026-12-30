@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.ModularFundamentalSet
 public import LPS1988.OriginalProof.Section2.SL2CoefficientCocycles
 public import LPS1988.OriginalProof.Vendor.TianyiPeriods.PeriodMap
@@ -46,9 +47,7 @@ def gam (M : SL(2, ℤ)) (q : Q) : Γ := ⟨_, gam_mem M q⟩
     ((gam M q : Γ) : SL(2, ℤ)) = (Quotient.out (M • q))⁻¹ * M * Quotient.out q := rfl
 
 theorem S_pow_two : ModularGroup.S ^ 2 = -1 := by
-  ext1
-  rw [Matrix.SpecialLinearGroup.coe_pow, pow_two, ModularGroup.S_mul_S_eq]
-  simp
+  rw [pow_two, ModularGroup.S_mul_S_eq]
 
 theorem ST_pow_three : (ModularGroup.S * ModularGroup.T) ^ 3 = -1 := by
   ext i j

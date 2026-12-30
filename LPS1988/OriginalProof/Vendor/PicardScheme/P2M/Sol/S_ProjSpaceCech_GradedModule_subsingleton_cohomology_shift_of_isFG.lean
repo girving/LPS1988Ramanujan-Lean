@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_ProjSpaceCech_GradedModule_subsingleton_cohomology_shif
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le
@@ -15,6 +14,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCech_GradedModule_Presentation_subsingleton_H_of_ses
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCech_GradedModule_Presentation_ker_isFG
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Algebra.Order.Star.Int
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -203,4 +203,3 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {n : ℕ}
 
 end
 
-#print axioms P2MW.S_ProjSpaceCech_GradedModule_subsingleton_cohomology_shift_of_isFG.solution

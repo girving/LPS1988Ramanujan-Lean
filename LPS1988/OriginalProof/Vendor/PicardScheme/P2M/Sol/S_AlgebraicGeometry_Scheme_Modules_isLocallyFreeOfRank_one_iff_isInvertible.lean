@@ -65,4 +65,3 @@ theorem solution {X : Scheme.{u}} (M : X.Modules) :
     Scheme.Modules.IsLocallyFreeOfRank 1 M ↔ Scheme.Modules.IsInvertible M :=
   AlgebraicGeometry.Scheme.Modules.RankOne.iff X M
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible.solution

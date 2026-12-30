@@ -49,4 +49,3 @@ theorem representation_deviation_bound_of_hecke (p q : ℕ) [Fact p.Prime] [Fact
     positivity
 
 end LPS1988.OriginalProof.Section2.GeneralLPS
-#print axioms LPS1988.OriginalProof.Section2.GeneralLPS.representation_deviation_bound_of_hecke

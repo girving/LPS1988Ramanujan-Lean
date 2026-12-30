@@ -25,4 +25,3 @@ theorem AlgebraicGeometry.OModulePresheaf.subsingleton_HSucc_of_isQuasicoherent
     (F : OModulePresheaf π) (hF : F.IsQuasicoherent) (K : V.OrderedAffineCover) (i : ℕ) :
     Subsingleton (F.HSucc K i) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_of_isQuasicoherent.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.subsingleton_HSucc_of_isQuasicoherent

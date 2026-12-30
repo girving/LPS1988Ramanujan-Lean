@@ -206,7 +206,7 @@ theorem real_add (k l : (FunctionField N)) : real N (k + l) =ᶠ[𝓕] fun z => 
   have h : algebraMap (ring N) (FunctionField N) (num N k * den N l + num N l * den N k) /
       algebraMap (ring N) (FunctionField N) (den N k * den N l) = k + l := by
     conv_rhs => rw [← num_div_den N k, ← num_div_den N l]
-    rw [map_add, map_mul, map_mul, map_mul]
+    rw [RingHom.map_add, RingHom.map_mul, RingHom.map_mul, RingHom.map_mul]
     field_simp
   filter_upwards [real_eventuallyEq N (a := num N k * den N l + num N l * den N k)
     (b := den N k * den N l) hb h, eventually_ne_zero N (den N k).2 (den_ne_zero N k),

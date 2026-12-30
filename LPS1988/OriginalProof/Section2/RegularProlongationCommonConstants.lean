@@ -238,7 +238,7 @@ theorem mem_of_monic_relation {K : Type*} [Field K] (V : ValuationSubring K) (u 
           exact (V.valuation_le_one_iff _).2 (hc k)
       _ < 1 := by
           rw [one_mul]
-          exact pow_lt_one₀ zero_le' hlt hpos.ne'
+          exact pow_lt_one₀ zero_le hlt hpos.ne'
   have hone : V.valuation (1 : K) < 1 := by
     have h1 : (1 : K) = -∑ k : Fin m, c k * (u⁻¹) ^ (m - k) := eq_neg_of_add_eq_zero_left key
     rw [h1, Valuation.map_neg]

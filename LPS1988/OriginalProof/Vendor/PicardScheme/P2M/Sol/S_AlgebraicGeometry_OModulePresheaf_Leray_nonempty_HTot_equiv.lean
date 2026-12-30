@@ -366,4 +366,3 @@ theorem solution
         ≃ₗ[R] (OModulePresheaf.unit (p ≫ πZ)).HSucc K' n) :=
   ⟨⟨Stair.HTotZeroEquiv p πZ K K'⟩, fun n => ⟨Stair.HTotSuccEquiv p πZ K K' n⟩⟩
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv.solution

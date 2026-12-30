@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import Mathlib.Analysis.Complex.Liouville
 public import LPS1988.OriginalProof.Section2.ModularFundamentalGreen
 public import LPS1988.OriginalProof.Section2.ModularSidePairing
@@ -575,7 +576,7 @@ theorem setIntegral_fd_mul_im_sq (H : ℍ → ℂ) :
     ⟨measurable_coe, by rw [measurableEmbedding_coe.map_comap]⟩
   have hmeas : Measurable fun z : ℍ => (1 / NNReal.mk z.im z.im_pos.le : ℝ≥0) ^ 2 := by
     refine Measurable.pow_const (Measurable.const_div ?_ 1) 2
-    exact UpperHalfPlane.continuous_im.measurable.subtype_mk
+    fun_prop
   calc ∫ τ in ModularGroup.fd, H τ * ((τ.im : ℝ) : ℂ) ^ 2
       = ∫ τ in ModularGroup.fd, (1 / NNReal.mk τ.im τ.im_pos.le : ℝ≥0) ^ 2 •
           (H τ * ((τ.im : ℝ) : ℂ) ^ 2) ∂(volume.comap UpperHalfPlane.coe) := by

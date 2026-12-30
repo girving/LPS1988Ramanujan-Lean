@@ -434,5 +434,4 @@ theorem sourceTheorem (data : ModularPolynomialData 2) : data.Φ = phiTwo :=
   ModularCurve.PhiTwoCalc.ModularPolynomialData.phi_eq_phiTwo' data
 
 alias _root_.ModularCurve.ModularPolynomialData.phi_eq_phiTwo := sourceTheorem
-#print axioms _root_.ModularCurve.ModularPolynomialData.phi_eq_phiTwo
 

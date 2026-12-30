@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotien
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 
@@ -243,7 +242,7 @@ theorem main : ∀ (n : ℕ) {A : Type v} [CommRing A] [IsDomain A] [Algebra k A
     obtain ⟨Q, hQ, hQ0, hQ1, hQdim⟩ := ih (n - 1) (by omega) hq (by omega)
       (n₀.map (Ideal.Quotient.mk P')) (n₁.map (Ideal.Quotient.mk P'))
     haveI := hQ
-    refine ⟨Q.comap (Ideal.Quotient.mk P'), Ideal.comap_isPrime _ Q, comap_mk_le h0 hQ0,
+    refine ⟨Q.comap (Ideal.Quotient.mk P'), Ideal.comap_isPrime Q _, comap_mk_le h0 hQ0,
       comap_mk_le h1' hQ1, ?_⟩
     rw [ringKrullDim_quotient_comap_mk, hQdim]
   by_cases heq : m₀ = m₁
@@ -269,4 +268,3 @@ theorem solution
     exact_mod_cast hA
   exact P2mBertiniHyp.main k n hn h1 m₀ m₁
 
-#print axioms P2MW.S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one.solution

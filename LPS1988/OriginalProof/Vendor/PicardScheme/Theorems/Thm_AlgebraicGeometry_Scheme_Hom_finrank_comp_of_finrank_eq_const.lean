@@ -31,4 +31,3 @@ theorem AlgebraicGeometry.Scheme.Hom.finrank_comp_of_finrank_eq_const
     (f ≫ g).finrank z = m * g.finrank z := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const.solution
 
 
-#print axioms AlgebraicGeometry.Scheme.Hom.finrank_comp_of_finrank_eq_const

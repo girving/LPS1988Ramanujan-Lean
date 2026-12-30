@@ -63,5 +63,4 @@ theorem sourceTheorem (P : Polynomial ℤ) (n : ℕ)
   ModularCurve.eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero' P n hP h
 
 alias _root_.ModularCurve.eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero := sourceTheorem
-#print axioms _root_.ModularCurve.eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero
 

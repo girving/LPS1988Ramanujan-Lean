@@ -13,6 +13,7 @@ module
 public import LPS1988.OriginalProof.Section2.AlgebraicCurveDivisors
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option autoImplicit false

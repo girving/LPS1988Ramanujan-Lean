@@ -104,4 +104,3 @@ theorem solution
   · exact cechFinite_of_supportedIn_empty π K F (Set.not_nonempty_iff_eq_empty.mp hYne) hFs
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_forall_integral.solution

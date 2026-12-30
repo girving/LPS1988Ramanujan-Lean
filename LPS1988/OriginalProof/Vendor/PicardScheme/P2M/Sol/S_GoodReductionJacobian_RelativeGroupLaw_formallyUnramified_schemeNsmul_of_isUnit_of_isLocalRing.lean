@@ -13,6 +13,9 @@ public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_forall_sqZero
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -162,15 +165,15 @@ theorem kw_rglcktf_trivLift_apply (x : B) :
 
 theorem kw_rglcktf_mem_kerφ_of_mem_augIdeal (kR : B →ₐ[R] R')
     (hk : ∀ x, φ (kR x) = φ (kwTrivLift ε₀ x))
-    {a : B} (ha : a ∈ RingHom.ker ε₀) : kR a ∈ RingHom.ker φ := by
+    {a : B} (ha : a ∈ RingHom.ker (ε₀ : B →+* R)) : kR a ∈ RingHom.ker φ := by
   have _ := kw_rglcktf_axiomAnchor
   rw [RingHom.mem_ker, hk a, kw_rglcktf_trivLift_apply]
-  rw [RingHom.mem_ker] at ha
+  replace ha : ε₀ a = 0 := ha
   rw [ha, map_zero, map_zero]
 
 theorem kw_rglcktf_eq_zero_of_mem_sq (hkerφ : RingHom.ker φ ^ 2 = ⊥)
     (kR : B →ₐ[R] R') (hk : ∀ x, φ (kR x) = φ (kwTrivLift ε₀ x))
-    {a : B} (ha : a ∈ (RingHom.ker ε₀) ^ 2) : kR a = 0 := by
+    {a : B} (ha : a ∈ (RingHom.ker (ε₀ : B →+* R)) ^ 2) : kR a = 0 := by
   rw [pow_two] at ha
   refine Submodule.mul_induction_on ha (fun x hx y hy => ?_) (fun x y hx hy => ?_)
   · have : kR x * kR y ∈ RingHom.ker φ ^ 2 := by
@@ -182,12 +185,14 @@ theorem kw_rglcktf_eq_zero_of_mem_sq (hkerφ : RingHom.ker φ ^ 2 = ⊥)
   · rw [map_add, hx, hy, add_zero]
 
 theorem kw_rglcktf_sub_algebraMap_mem_augIdeal (x : B) :
-    x - algebraMap R B (ε₀ x) ∈ RingHom.ker ε₀ := by
+    x - algebraMap R B (ε₀ x) ∈ RingHom.ker (ε₀ : B →+* R) := by
   have _ := kw_rglcktf_axiomAnchor
-  simp [RingHom.mem_ker, map_sub, AlgHom.commutes]
+  change ε₀ (x - algebraMap R B (ε₀ x)) = 0
+  rw [map_sub, AlgHom.commutes]
+  exact sub_self _
 
 theorem kw_rglcktf_eq_trivLift_of_forall_augIdeal_eq_zero (kR : B →ₐ[R] R')
-    (h0 : ∀ a ∈ RingHom.ker ε₀, kR a = 0) : kR = kwTrivLift ε₀ := by
+    (h0 : ∀ a ∈ RingHom.ker (ε₀ : B →+* R), kR a = 0) : kR = kwTrivLift ε₀ := by
   have _ := kw_rglcktf_axiomAnchor
   ext x
   have key : kR (x - algebraMap R B (ε₀ x)) = 0 :=
@@ -268,8 +273,8 @@ abbrev kwTensorPair (p q : B →ₐ[R] C) : (B ⊗[R] B) →ₐ[R] C :=
   Algebra.TensorProduct.lift p q (fun _ _ => mul_comm _ _)
 
 theorem kw_rglcktfm_fourTerm_tensorPair (ε₀ : B →ₐ[R] R) {J : Ideal C} (hJ2 : J ^ 2 = ⊥)
-    (p q : B →ₐ[R] C) (hp : ∀ a ∈ RingHom.ker ε₀, p a ∈ J)
-    (hq : ∀ a ∈ RingHom.ker ε₀, q a ∈ J) (z : B ⊗[R] B) :
+    (p q : B →ₐ[R] C) (hp : ∀ a ∈ RingHom.ker (ε₀ : B →+* R), p a ∈ J)
+    (hq : ∀ a ∈ RingHom.ker (ε₀ : B →+* R), q a ∈ J) (z : B ⊗[R] B) :
     kwTensorPair p q z - kwTensorPair p (kwTrivLift ε₀) z
       - kwTensorPair (kwTrivLift ε₀) q z
       + kwTensorPair (kwTrivLift ε₀) (kwTrivLift ε₀) z = 0 := by
@@ -785,4 +790,3 @@ theorem solution
         G n hn R' S' φ hφ hker t k hk hnk)
 
 
-#print axioms P2MW.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.solution

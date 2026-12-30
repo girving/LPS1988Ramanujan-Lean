@@ -16,6 +16,12 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_one_le_deg
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import LPS1988.OriginalProof.Vendor.PicardScheme.NativeCurveInterfaces
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -83,10 +89,10 @@ theorem solution
     by_cases hw : w = v
     · subst hw; exact w.mem_iff_adicValuation_le_one.mp hfv
     · have h := hfD' w
-      have hDw : D w = 0 := by rw [hD, Finsupp.single_apply, if_neg (Ne.symm hw)]
+      have hDw : D w = 0 := by rw [hD, Finsupp.single_apply, if_neg hw]
       rwa [hDw, WithZero.exp_zero] at h
   · intro w hw
     have h := hfD' w
-    have hDw : D w = 0 := by rw [hD, Finsupp.single_apply, if_neg (Ne.symm hw)]
+    have hDw : D w = 0 := by rw [hD, Finsupp.single_apply, if_neg hw]
     rw [hDw, WithZero.exp_zero] at h
     exact w.mem_iff_adicValuation_le_one.mpr h

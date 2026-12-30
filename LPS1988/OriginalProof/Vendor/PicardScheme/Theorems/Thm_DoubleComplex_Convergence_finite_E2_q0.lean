@@ -30,4 +30,3 @@ theorem DoubleComplex.Convergence.finite_E2_q0 {R : Type u} [CommRing R] [IsNoet
     (p : ℕ) (hp : p ≤ N) : Module.Finite R (E₂ p 0) := by p2m_exact_reverting @_root_.P2MW.S_DoubleComplex_Convergence_finite_E2_q0.solution
 
 
-#print axioms DoubleComplex.Convergence.finite_E2_q0

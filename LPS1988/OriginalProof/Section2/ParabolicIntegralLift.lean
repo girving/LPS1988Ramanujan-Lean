@@ -601,7 +601,7 @@ theorem eq_one_or_eq_neg_one_of_mem_center {z : SL(2, ℤ)} (hz : z ∈ Subgroup
 
 theorem S_mul_S : (S : SL(2, ℤ)) * S = -1 :=
   Subtype.ext (by
-    rw [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.S_mul_S_eq, Matrix.SpecialLinearGroup.coe_neg,
+    rw [ModularGroup.S_mul_S_eq, Matrix.SpecialLinearGroup.coe_neg,
       Matrix.SpecialLinearGroup.coe_one])
 
 theorem trace_conj_T_zpow (δ : SL(2, ℤ)) (k : ℤ) :
@@ -902,5 +902,4 @@ theorem sourceTheorem
   P2mKuroshTor.main Γ n φ hφ
 
 alias _root_.ModularCurve.Period.exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder := sourceTheorem
-#print axioms _root_.ModularCurve.Period.exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
 

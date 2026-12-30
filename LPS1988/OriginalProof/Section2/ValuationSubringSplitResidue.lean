@@ -116,7 +116,7 @@ theorem sum_ne_zero (hV : V.comap (algebraMap F F') = O) (hW : W.comap (algebraM
       have hjk : j + 1 ≤ k := (Finset.mem_Ico.mp hk).1
       rw [map_mul, map_pow]
       refine mul_lt_one_aux (le_one hV ⟨c k, hc k⟩) ?_
-      exact pow_lt_one₀ zero_le' hyV (by omega)
+      exact pow_lt_one₀ zero_le hyV (by omega)
     have hcj : V.valuation (algebraMap F F' (c j)) = 1 := (eq_one_iff hV _).mpr hj
     rw [Valuation.map_add_eq_of_lt_left V.valuation (lt_of_lt_of_eq hrest hcj.symm), hcj]
 
@@ -180,7 +180,7 @@ theorem eq_of_le [Algebra.IsAlgebraic F F'] (hV : V.comap (algebraMap F F') = O)
             mul_le_mul' le_rfl (hmax k hk)
         _ = 1 := inv_mul_cancel₀ hv0
     · rw [Polynomial.notMem_support_iff.mp hk, map_zero, mul_zero]
-      exact zero_le'
+      exact zero_le
   have hck0 : O.valuation (c k0) = 1 := by
     simp only [hc, map_mul, map_inv₀]
     exact inv_mul_cancel₀ hv0
@@ -255,7 +255,7 @@ theorem sourceTheorem
       intro h
       have h1 := hmax o1 (Finset.mem_univ o1)
       rw [h, map_zero] at h1
-      exact ho1 ((Valuation.zero_iff _).mp (le_antisymm h1 zero_le'))
+      exact ho1 ((Valuation.zero_iff _).mp (le_antisymm h1 zero_le))
     have hv0 : O.valuation (c o0) ≠ 0 := (Valuation.ne_zero_iff _).mpr hc0
 
     obtain ⟨d, hdO, hd0, hdsum⟩ : ∃ d : Option ι → F, (∀ o, d o ∈ O) ∧ d o0 = 1 ∧
@@ -354,5 +354,4 @@ theorem sourceTheorem
   omega
 
 alias _root_.ValuationSubring.exists_sub_mem_nonunits_of_finrank_le_card := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_sub_mem_nonunits_of_finrank_le_card
 

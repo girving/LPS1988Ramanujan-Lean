@@ -7,6 +7,7 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Properties
@@ -15,6 +16,8 @@ public import Mathlib.Tactic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgHom_injective_of_finite_of_isFractionRing
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -140,4 +143,3 @@ theorem solution
   P2mWs11DimEndo.main h hov x
 
 
-#print axioms P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism.solution

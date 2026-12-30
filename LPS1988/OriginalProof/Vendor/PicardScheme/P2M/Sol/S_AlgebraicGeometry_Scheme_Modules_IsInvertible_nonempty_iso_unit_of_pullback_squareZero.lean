@@ -128,4 +128,3 @@ theorem solution
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_pullback_squareZero.solution

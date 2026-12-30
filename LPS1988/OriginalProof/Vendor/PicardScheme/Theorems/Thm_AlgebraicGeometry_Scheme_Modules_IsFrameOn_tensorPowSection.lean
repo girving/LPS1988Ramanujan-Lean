@@ -5,11 +5,9 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPow
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_PresheafOfModules_InternalHom
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPowSection
@@ -28,4 +26,3 @@ theorem AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorPowSection
     AlgebraicGeometry.Scheme.Modules.IsFrameOn
       (AlgebraicGeometry.Scheme.Modules.tensorPowSection s n) V := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPowSection.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorPowSection

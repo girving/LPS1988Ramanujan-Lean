@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.QExpansionCuspLimits
 public import LPS1988.OriginalProof.Section2.PerfectLocalDifferentials
 public import LPS1988.OriginalProof.Section2.PlaceOfOrderMap
@@ -194,7 +196,7 @@ theorem translateSL_ne_zero (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)
   have h1 : (⇑f ∣[k] A) = 0 := by
     rw [← coe_translateSL Γ f A, h0]; rfl
   rw [SlashAction.slash_eq_zero_iff] at h1
-  exact (ModularForm.coe_eq_zero_iff f).mp h1
+  exact ModularForm.coe_eq_zero_iff.mp h1
 
 theorem div_slash_eq (g h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) (σ : SL(2, ℤ)) (τ : ℍ) :
     (⇑g ∣[k] σ) τ / (⇑h ∣[k] σ) τ = g (σ • τ) / h (σ • τ) := by
@@ -482,9 +484,9 @@ theorem coe_H : ((H Γ : ModularForm _ 12) : ℍ → ℂ) = ModularForm.discrimi
 
 theorem H_ne_zero : H Γ ≠ 0 := by
   intro h
-  have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
+  have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) UpperHalfPlane.I) h
   simp only [coe_H, ModularForm.coe_zero, Pi.zero_apply] at this
-  exact ModularForm.discriminant_ne_zero I this
+  exact ModularForm.discriminant_ne_zero UpperHalfPlane.I this
 
 theorem qL_G : qL (G Γ) =
     ((qExpansion 1 (ModularForm.E₄ : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) ^ 3 := by

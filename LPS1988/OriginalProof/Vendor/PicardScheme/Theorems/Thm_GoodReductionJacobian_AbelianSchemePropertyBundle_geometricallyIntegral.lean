@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_ge
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_JacJ1Iface
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
@@ -23,4 +22,3 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.geometricallyIntegral
     {k : Type u} [Field k] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)}
     (hA : AbelianSchemePropertyBundle k f) : GeometricallyIntegral f := by p2m_exact_reverting @_root_.P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral.solution
 
-#print axioms GoodReductionJacobian.AbelianSchemePropertyBundle.geometricallyIntegral

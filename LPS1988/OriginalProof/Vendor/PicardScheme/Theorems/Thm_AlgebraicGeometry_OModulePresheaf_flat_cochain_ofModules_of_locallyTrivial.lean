@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofMod
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -26,4 +25,3 @@ theorem AlgebraicGeometry.OModulePresheaf.flat_cochain_ofModules_of_locallyTrivi
     (K : V.OrderedAffineCover) (i : ℕ) :
     Module.Flat R ((OModulePresheaf.ofModules π M).cochain K i) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModules_of_locallyTrivial.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.flat_cochain_ofModules_of_locallyTrivial

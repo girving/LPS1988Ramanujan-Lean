@@ -72,8 +72,6 @@ open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.PrimeModularPolyn
 theorem sourceTheorem (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] : ∃ data : ModularPolynomialData ℓ, PhiIrreducible data ∧ EvalSymm data.Φ :=
   ModularCurve.exists_phiIrreducible_evalSymm ℓ
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.exists_phiIrreducible_evalSymm := sourceTheorem
-#print axioms _root_.ModularCurve.exists_phiIrreducible_evalSymm
 

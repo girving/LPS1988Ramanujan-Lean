@@ -55,4 +55,3 @@ theorem solution
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_finrank_baseChange_sections_eq_one_of_locallyTrivial.solution

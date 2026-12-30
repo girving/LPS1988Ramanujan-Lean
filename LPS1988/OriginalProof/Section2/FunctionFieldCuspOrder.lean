@@ -268,7 +268,7 @@ theorem realq_add (k l : (FunctionField N)) :
   have h : algebraMap (ring N) (FunctionField N) (num N k * den N l + num N l * den N k) /
       algebraMap (ring N) (FunctionField N) (den N k * den N l) = k + l := by
     conv_rhs => rw [← num_div_den N k, ← num_div_den N l]
-    rw [map_add, map_mul, map_mul, map_mul]
+    rw [RingHom.map_add, RingHom.map_mul, RingHom.map_mul, RingHom.map_mul]
     field_simp
   filter_upwards [realq_eventuallyEq N δ (a := num N k * den N l + num N l * den N k)
     (b := den N k * den N l) hb h,

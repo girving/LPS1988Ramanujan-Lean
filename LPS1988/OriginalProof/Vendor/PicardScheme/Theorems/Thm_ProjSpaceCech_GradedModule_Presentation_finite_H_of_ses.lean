@@ -31,4 +31,3 @@ theorem ProjSpaceCech.GradedModule.Presentation.finite_H_of_ses {R : Type u} [Co
     Module.Finite R (ProjSpaceCech.GradedModule.H D i) := by p2m_exact_reverting @_root_.P2MW.S_ProjSpaceCech_GradedModule_Presentation_finite_H_of_ses.solution
 
 
-#print axioms ProjSpaceCech.GradedModule.Presentation.finite_H_of_ses

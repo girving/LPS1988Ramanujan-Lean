@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.AbelPathMap
 
 /-!
@@ -89,7 +90,7 @@ abbrev PeriodQuotient :=
 variable [Γ.FiniteIndex]
 
 def pointIntegral (τ : ℍ) : PeriodQuotient Γ :=
-  Submodule.Quotient.mk (ModularCurve.periodAlongOf Γ I τ)
+  Submodule.Quotient.mk (ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ)
 
 theorem pointIntegral_smul (γ : Γ) (τ : ℍ) :
     pointIntegral Γ ((γ : SL(2, ℤ)) • τ) = pointIntegral Γ τ := by

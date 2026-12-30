@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_Leray_exists_chowSES.
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafLerayBicomplex
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
@@ -252,4 +251,3 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R]
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_chowSES.solution

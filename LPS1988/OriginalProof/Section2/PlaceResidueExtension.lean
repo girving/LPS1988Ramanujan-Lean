@@ -13,6 +13,7 @@ module
 public import LPS1988.OriginalProof.Section2.PlaceRestriction
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
 /-!
 # Finite residue extensions of places

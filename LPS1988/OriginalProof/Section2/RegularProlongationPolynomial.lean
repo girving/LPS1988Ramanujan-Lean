@@ -8,6 +8,7 @@ Complete supplier sources retained under verification/resume-work/torsion/reduct
 -/
 module
 
+import Mathlib.Algebra.Polynomial.Basic
 public import LPS1988.OriginalProof.Section2.RegularProlongation
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.Algebra.Polynomial.Reverse
@@ -67,7 +68,7 @@ theorem AlgebraicCurve.RegularProlongation.transcendental_of_residue_transcenden
     rw [hq']
     ext j
     simp only [Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow,
-      Polynomial.map_X, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul,
+      Polynomial.map_X, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul,
       Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero, Polynomial.coeff_smul,
       smul_eq_mul]
     rw [Finset.sum_ite_eq q.support j]
@@ -77,7 +78,7 @@ theorem AlgebraicCurve.RegularProlongation.transcendental_of_residue_transcenden
 
   have hq'j₀ : q'.coeff j₀ = ⟨1, A.one_mem⟩ := by
     rw [hq']
-    simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
       mul_ite, mul_one, mul_zero]
     rw [Finset.sum_ite_eq q.support j₀, if_pos hj₀]
     refine Subtype.ext ?_
@@ -185,7 +186,7 @@ theorem AlgebraicCurve.RegularProlongation.coeff_mem_of_aeval_mem_integers
   have hc'map : c'.map A.subtype = s • c := by
     rw [hc']; ext j
     simp only [Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow,
-      Polynomial.map_X, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul,
+      Polynomial.map_X, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul,
       Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero, Polynomial.coeff_smul, smul_eq_mul]
     rw [Finset.sum_ite_eq c.support j]
     by_cases hj : j ∈ c.support
@@ -194,7 +195,7 @@ theorem AlgebraicCurve.RegularProlongation.coeff_mem_of_aeval_mem_integers
 
   have hc'j₀ : c'.coeff j₀ = 1 := by
     rw [hc']
-    simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
       mul_ite, mul_one, mul_zero]
     rw [Finset.sum_ite_eq c.support j₀, if_pos hj₀]
     exact Subtype.ext (show s * c.coeff j₀ = 1 from by rw [hs, inv_mul_cancel₀ hcj₀])

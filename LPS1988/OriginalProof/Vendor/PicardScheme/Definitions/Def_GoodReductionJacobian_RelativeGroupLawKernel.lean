@@ -9,6 +9,7 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -141,4 +142,3 @@ end RelativeGroupLaw
 end GoodReductionJacobian
 
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.nsmul_natural

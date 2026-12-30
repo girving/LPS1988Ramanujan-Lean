@@ -5,11 +5,14 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_is
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCover
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCech_GradedModule_finite_cohomology_of_isFG
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.Order.Interval.Finset.Box
+public import Mathlib.RingTheory.WittVector.IsPoly
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -1301,4 +1304,3 @@ theorem solution {A : Type u} [CommRing A] [IsNoetherianRing A] {n : ℕ} {W : A
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isClosedImmersion_proj.solution

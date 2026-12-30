@@ -31,4 +31,3 @@ theorem solution (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] (n : ℕ
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X.solution

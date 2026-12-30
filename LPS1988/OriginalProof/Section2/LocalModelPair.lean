@@ -35,18 +35,18 @@ def dbar (f : ℂ → ℂ) (z : ℂ) : ℂ := (fderiv ℝ f z 1 + I * fderiv ℝ
 theorem dbar_eq (f : ℂ → ℂ) (z : ℂ) : dbar f z = dbarL (fderiv ℝ f z) := rfl
 
 theorem dbarL_add (T T' : ℂ →L[ℝ] ℂ) : dbarL (T + T') = dbarL T + dbarL T' := by
-  simp only [dbarL, ContinuousLinearMap.add_apply]; ring
+  simp only [dbarL, _root_.add_apply]; ring
 
 theorem dbarL_smul (c : ℂ) (T : ℂ →L[ℝ] ℂ) : dbarL (c • T) = c * dbarL T := by
-  simp only [dbarL, ContinuousLinearMap.smul_apply, smul_eq_mul]; ring
+  simp only [dbarL, _root_.smul_apply, smul_eq_mul]; ring
 
 theorem dbarL_neg (T : ℂ →L[ℝ] ℂ) : dbarL (-T) = -dbarL T := by
-  simp only [dbarL, ContinuousLinearMap.neg_apply]; ring
+  simp only [dbarL, _root_.neg_apply]; ring
 
 theorem dbarL_of_hasDerivAt {q : ℂ → ℂ} {q' z : ℂ} (h : HasDerivAt q q' z) :
     dbarL (fderiv ℝ q z) = 0 := by
   rw [h.complexToReal_fderiv.fderiv]
-  simp only [dbarL, ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply, smul_eq_mul]
+  simp only [dbarL, _root_.smul_apply, one_apply_eq_self, smul_eq_mul]
   ring_nf; simp [I_sq]
 
 section Core
@@ -174,7 +174,7 @@ theorem Dχ_eq_zero {z : ℂ} (hz : z ∈ O) : Dχ χ z = 0 := by
     filter_upwards [hO.mem_nhds hz] with w hw
     simp [χC, hχ1 w hw]
   simp only [Dχ, dbar, hev.fderiv_eq, fderiv_fun_const, Pi.zero_apply,
-    ContinuousLinearMap.zero_apply, mul_zero, add_zero, zero_div]
+    _root_.zero_apply, mul_zero, add_zero, zero_div]
 
 include hχ in
 theorem continuous_Dχ : Continuous (Dχ χ) := by
@@ -214,7 +214,7 @@ theorem support_Ffun_subset : Function.support (Ffun b s χ) ⊆ K := by
     have hz' : z ∉ tsupport (χC χ) := by rw [tsupport_χC]; exact fun h => hzK (hχK h)
     have hev : χC χ =ᶠ[𝓝 z] fun _ => (0 : ℂ) := notMem_tsupport_iff_eventuallyEq.1 hz'
     simp only [Dχ, dbar, hev.fderiv_eq, fderiv_fun_const, Pi.zero_apply,
-      ContinuousLinearMap.zero_apply, mul_zero, add_zero, zero_div]
+      _root_.zero_apply, mul_zero, add_zero, zero_div]
   simp [Ffun, this]
 
 include hχK hK in

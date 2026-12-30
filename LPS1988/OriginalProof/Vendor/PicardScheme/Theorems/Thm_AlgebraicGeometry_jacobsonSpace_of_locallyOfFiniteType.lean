@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteTy
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType
 
@@ -23,4 +22,3 @@ theorem AlgebraicGeometry.jacobsonSpace_of_locallyOfFiniteType
     {k : Type u} [Field k] {X : Scheme.{u}} (t : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType t] :
     JacobsonSpace X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType.solution
 
-#print axioms AlgebraicGeometry.jacobsonSpace_of_locallyOfFiniteType

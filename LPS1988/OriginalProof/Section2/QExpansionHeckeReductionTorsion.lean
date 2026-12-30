@@ -78,9 +78,10 @@ theorem reduction_hecke_of_torsion
       (IsLocalRing.ResidueField A) (CohCarrier.GammaH M ⊤) p hfg (Pic0.mk _) +
     qExpFrobeniusPullbackOfTranscendental
       (IsLocalRing.ResidueField A) (CohCarrier.GammaH M ⊤) p hfg (Pic0.mk _)
-  set_option backward.isDefEq.respectTransparency false in
-    rw [qExpFrobeniusPushforwardOfTranscendental_mk,
-      qExpFrobeniusPullbackOfTranscendental_mk, ← Pic0.mk_add]
+  refine Eq.trans ?_ (congrArg₂ (· + ·)
+    (qExpFrobeniusPushforwardOfTranscendental_mk (IsLocalRing.ResidueField A) (CohCarrier.GammaH M ⊤) p hfg _).symm
+    (qExpFrobeniusPullbackOfTranscendental_mk (IsLocalRing.ResidueField A) (CohCarrier.GammaH M ⊤) p hfg _).symm)
+  refine Eq.trans ?_ (Pic0.mk_add _ _)
   apply congrArg Pic0.mk
   apply Subtype.ext
   exact heq
@@ -133,7 +134,4 @@ theorem reduction_tateMap_quadratic
 
 end ModularCurve.HeckeReduction
 
-#print axioms ModularCurve.HeckeReduction.reduction_hecke_of_torsion
-#print axioms ModularCurve.HeckeReduction.reduction_tateMap_hecke
 
-#print axioms ModularCurve.HeckeReduction.reduction_tateMap_quadratic

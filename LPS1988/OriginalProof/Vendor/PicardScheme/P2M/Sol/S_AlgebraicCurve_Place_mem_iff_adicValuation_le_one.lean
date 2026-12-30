@@ -2,6 +2,7 @@
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.NativeCore
 public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
+public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 
 @[expose] public section
 p2m_native_aliases

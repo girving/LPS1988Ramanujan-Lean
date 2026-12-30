@@ -3,13 +3,8 @@ Copyright 2026 Anthropic, PBC. See retained upstream NOTICE and LICENSE.
 From FLT 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_CurveModel
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_Correspondence
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_IsCurveOver
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_FrobeniusEndo
 public import LPS1988.OriginalProof.Vendor.PicardScheme.NativeFrobeniusRestriction
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_Pic0Congr
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_isFrobeniusEndo_and_bijective_restrictAlong_of_apply_algebraMap_eq_pow_card
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicCurve_CurveModel_exists_iso_comp_toBase_eq_placeOfPoint_congr_eq
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
@@ -210,7 +205,7 @@ theorem rootTwist_algebraMap_pow (h : IsFrobeniusEndo (Nat.card k) φ) {p r : �
 
 def theta (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime] [CharP F p] [CharP K p]
     (hq : Nat.card k = p ^ r) : F ≃ₐ[K] Twist F (basePow (k := k) (K := K) hq) :=
-  AlgEquiv.ofRingEquiv (f := ((rootTwistEquiv φ h hq).symm : F ≃+* F)) (fun c => by
+  AlgEquiv.ofCommutes (((rootTwistEquiv φ h hq).symm : F ≃+* F)) (fun c => by
     show (rootTwistEquiv φ h hq).symm (algebraMap K F c) = algebraMap K F (basePow (k := k) hq c)
     rw [RingEquiv.symm_apply_eq, rootTwistEquiv_apply, basePow_apply, rootTwist_algebraMap_pow])
 

@@ -32,4 +32,3 @@ theorem PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf
     ((J.W (A := AddCommGrpCat.{u})).inverseImage
       (PresheafOfModules.toPresheaf (𝒪 ⋙ forget₂ CommRingCat RingCat))).IsMonoidal := by p2m_exact_reverting @_root_.P2MW.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf.solution
 
-#print axioms PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf

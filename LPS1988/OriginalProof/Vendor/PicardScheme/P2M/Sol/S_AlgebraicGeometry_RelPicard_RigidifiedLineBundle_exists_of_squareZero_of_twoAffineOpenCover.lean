@@ -197,4 +197,3 @@ theorem solution
   refine ⟨M', ⟨?_⟩⟩
   exact isoL
 
-#print axioms P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover.solution

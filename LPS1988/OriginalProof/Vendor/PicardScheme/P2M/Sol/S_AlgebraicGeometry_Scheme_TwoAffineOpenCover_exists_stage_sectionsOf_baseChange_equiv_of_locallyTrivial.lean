@@ -413,4 +413,3 @@ theorem solution
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_sectionsOf_baseChange_equiv_of_locallyTrivial.solution

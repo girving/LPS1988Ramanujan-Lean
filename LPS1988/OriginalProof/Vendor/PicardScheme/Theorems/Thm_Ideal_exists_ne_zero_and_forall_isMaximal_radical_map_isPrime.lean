@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_Ideal_exists_ne_zero_and_forall_isMaximal_radical_ma
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
 
@@ -27,4 +26,3 @@ theorem Ideal.exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
     ∃ r : R, r ≠ 0 ∧ ∀ n : Ideal R, n.IsMaximal → r ∉ n →
       n.map (algebraMap R C) = ⊤ ∨ (n.map (algebraMap R C)).radical.IsPrime := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime.solution
 
-#print axioms Ideal.exists_ne_zero_and_forall_isMaximal_radical_map_isPrime

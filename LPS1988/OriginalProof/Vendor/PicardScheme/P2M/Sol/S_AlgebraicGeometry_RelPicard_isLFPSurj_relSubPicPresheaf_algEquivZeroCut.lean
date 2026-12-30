@@ -28,6 +28,8 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_RelPicard_isLFPSurj_relPicardPresheaf
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_RelPicard_isOpen_setOf_isAlgEquivZero_fibre
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_RelPicard_isOpen_setOf_isAlgEquivZero_fibre
+public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 
 @[expose] public section
 set_option maxHeartbeats 1200000

@@ -33,4 +33,3 @@ theorem AlgebraicCurve.CurveModel.nonempty_of_perfectField
     Nonempty (CurveModel K L) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_CurveModel_nonempty_of_perfectField.solution
 
 
-#print axioms AlgebraicCurve.CurveModel.nonempty_of_perfectField

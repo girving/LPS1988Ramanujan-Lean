@@ -50,4 +50,3 @@ theorem exists_smooth_relative_dimension {K : Type u} [Field K] [IsAlgClosed K]
 
 end LPS1988.OriginalProof.PicardFrobenius
 end
-#print axioms LPS1988.OriginalProof.PicardFrobenius.exists_smooth_relative_dimension

@@ -11,6 +11,7 @@ public import Mathlib.Tactic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_DoubleComplex
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -110,4 +111,3 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R]
 end
 
 
-#print axioms P2MW.S_DoubleComplex_Convergence_finite_E2_q0.solution

@@ -29,9 +29,7 @@ open scoped LPS1988.OriginalProof.Section2.PrincipalCuspWidth
 namespace LPS1988.OriginalProof.Section2.PrincipalTraceIndex
 
 theorem S_sq : ModularGroup.S * ModularGroup.S = (-1 : SL(2, ℤ)) := by
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul]
-  simpa using ModularGroup.S_mul_S_eq
+  exact ModularGroup.S_mul_S_eq
 
 theorem ST_pow_three : (ModularGroup.S * ModularGroup.T) ^ 3 = (-1 : SL(2, ℤ)) := by
   apply Subtype.ext

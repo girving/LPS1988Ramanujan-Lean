@@ -5,8 +5,6 @@ Pinned source: Theorems/Thm_GoodReductionJacobian_RelativeGroupLaw_surjective_an
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_JacJ1Iface
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
@@ -30,4 +28,3 @@ theorem GoodReductionJacobian.RelativeGroupLaw.surjective_and_endDegree_eq_finra
     Function.Surjective β.1 ∧ 0 < L.endDegree β ∧
       ∀ x : A, L.endDegree β = Scheme.Hom.finrank β.1 x := by p2m_exact_reverting @_root_.P2MW.S_GoodReductionJacobian_RelativeGroupLaw_surjective_and_endDegree_eq_finrank_of_isFinite_of_flat.solution
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.surjective_and_endDegree_eq_finrank_of_isFinite_of_flat

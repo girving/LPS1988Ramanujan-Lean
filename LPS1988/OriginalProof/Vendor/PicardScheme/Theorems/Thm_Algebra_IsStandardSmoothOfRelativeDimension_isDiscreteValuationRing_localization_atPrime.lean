@@ -10,6 +10,7 @@ module
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 set_option maxHeartbeats 1200000

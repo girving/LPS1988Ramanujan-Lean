@@ -16,6 +16,7 @@ public import Mathlib.RingTheory.Unramified.LocalRing
 public import Mathlib.RingTheory.Kaehler.Polynomial
 public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.FieldTheory.Perfect
+public import LPS1988.OriginalProof.Section2.PlaceRamificationSum
 
 /-! # Integral coefficients of differentials at a rational uniformizer
 

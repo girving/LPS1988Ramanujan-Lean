@@ -45,5 +45,3 @@ theorem gammaH_exists_pointed_curveModel :
 
 end ModularCurve.ResidualCurve
 
-#print axioms ModularCurve.ResidualCurve.gammaH_exists_curveModel_point_of_place
-#print axioms ModularCurve.ResidualCurve.gammaH_exists_pointed_curveModel

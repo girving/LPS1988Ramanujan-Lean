@@ -10,8 +10,10 @@ external-audit/adapter-v0.15/weierstrass-torsion-q-expansion/.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.WeierstrassTorsionCoefficients
 public import LPS1988.OriginalProof.Section2.FrickeHolomorphy
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The actual torsion Weierstrass q-expansion
@@ -185,7 +187,7 @@ theorem qExpansion_wp_coeff {N : ℕ} [NeZero N] {a : Fin 2 → ZMod N}
     rw [← wp_eq_wpNormSeries ha] at h
     refine h.congr_fun fun m ↦ ?_
     simp only [smul_eq_mul, Function.Periodic.qParam, qN, Complex.ofReal_natCast]
-  exact (qExpansion_coeff_unique f' hN hfan hf n).symm
+  exact (qExpansion_coeff_unique (f := f') hN hfan hf n).symm
 
 theorem hasSum_qExpansion_wp {N : ℕ} [NeZero N] {a : Fin 2 → ZMod N}
     (ha : a ≠ 0) (τ : ℍ) :
@@ -198,7 +200,7 @@ lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
@@ -226,7 +228,7 @@ theorem qExpansion_coeff_width (f : ℍ → ℂ) {N : ℕ} (hN : N ≠ 0)
     · refine h1.congr_fun fun m ↦ ?_
       simp only [Function.comp_apply, hc, Nat.dvd_mul_right, ite_true,
         Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hN), qParam_one_eq_pow hN, ← pow_mul]
-  exact (qExpansion_coeff_unique f' hN' hfan hf n).symm
+  exact (qExpansion_coeff_unique (f := f') hN' hfan hf n).symm
 
 theorem wp_eq_imp {N : ℕ} [NeZero N] {a b : Fin 2 → ZMod N}
     (ha : a ≠ 0) (hb : b ≠ 0) (h : wp N a = wp N b) : b = a ∨ b = -a := by

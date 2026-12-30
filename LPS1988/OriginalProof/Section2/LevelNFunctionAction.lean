@@ -10,6 +10,7 @@ external-audit/adapter-v0.14/leveln-function-action/.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LevelNFunctionField
 public import LPS1988.OriginalProof.Section2.FrickeModularity
 public import Mathlib.FieldTheory.Galois.Basic

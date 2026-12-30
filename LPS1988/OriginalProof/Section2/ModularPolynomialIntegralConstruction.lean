@@ -197,8 +197,6 @@ open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.ModularPolynomial
 theorem sourceTheorem {K : Type*} [Field K] [Algebra ℚ K] {ℓ : ℕ} [hℓ : Fact (Nat.Prime ℓ)] {ζ : Kˣ} {c : ℕ → LaurentSeries ℚ} (hc : PhiGenDescends ℓ ζ c) (hint : ∀ k, IntCoeffs (c k)) (hmem : ∀ k, c k ∈ Algebra.adjoin ℚ {jq}) : ∃ data : ModularPolynomialData ℓ, ∀ k, evalAtJ (data.Φ.coeff k) = c k :=
   ModularCurve.PhiGen.exists_modularPolynomialData_coeff_eq hc hint hmem
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.exists_modularPolynomialData_coeff_eq := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.exists_modularPolynomialData_coeff_eq
 

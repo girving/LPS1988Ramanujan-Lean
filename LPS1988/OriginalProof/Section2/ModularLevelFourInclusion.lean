@@ -35,4 +35,3 @@ theorem exists_model_map_gammaZero (h2 : (2 : K) ≠ 0)
   exact (full_degeneracyC_le K h4N).trans (GammaZeroReductionDegree.full_le_qExp K N)
 
 end ModularCurve.LevelFour
-#print axioms ModularCurve.LevelFour.exists_model_map_gammaZero

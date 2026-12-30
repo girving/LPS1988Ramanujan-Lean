@@ -12,6 +12,7 @@ module
 
 public import LPS1988.OriginalProof.Section2.PlaceOrderBasics
 public import Mathlib.RingTheory.Kaehler.Basic
+public import LPS1988.OriginalProof.Section2.AlgebraicCurvePlaces
 
 /-! # Original differential coordinates and regular differentials
 

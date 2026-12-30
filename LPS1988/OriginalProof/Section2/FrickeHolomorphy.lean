@@ -10,6 +10,7 @@ See external-audit/adapter-v0.14/fricke-holomorphy/ for source and provenance.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.WeierstrassTorsionHolomorphy
 public import Mathlib.Tactic.FinCases
 

@@ -8,6 +8,7 @@ The full supplier is retained in verification/jacobian-work/source/upstream/.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.AbelFibreSums
 public import LPS1988.OriginalProof.Section2.AbelFibreLocalization
 public import LPS1988.OriginalProof.Section2.AbelOrbifoldStabilizer
@@ -1216,25 +1217,25 @@ theorem sum_circleIntegral_deriv_eq_zero (hR : GoodRadius Γ F t₀ ι ρ)
     (hE : ∀ τ : ℍ, HasDerivAt (E ∘ ofComplex) (f τ) ↑τ) :
     ∑ ξ ∈ ι, ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ))⁻¹ *
       ∮ z in C(eC ξ.out ρ, eR ξ.out ρ),
-        deriv (fun w : ℂ => E (ofComplex w) - E I) z / (Φ F z - t) = 0 := by
+        deriv (fun w : ℂ => E (ofComplex w) - E UpperHalfPlane.I) z / (Φ F z - t) = 0 := by
   classical
   obtain ⟨c, hloc, hinv, hsupp, hres⟩ :=
     LPS1988.OriginalProof.Section2.AbelCuspFormResidues.exists_residue_cuspForm_div_sub Γ f F hF hΓ t
       (fun τ => ord_le_one hF hΓ hnc hR ht τ) ht.cusp
   have h1 : ∀ ξ ∈ ι,
       (∮ z in C(eC ξ.out ρ, eR ξ.out ρ),
-          deriv (fun w : ℂ => E (ofComplex w) - E I) z / (Φ F z - t)) =
+          deriv (fun w : ℂ => E (ofComplex w) - E UpperHalfPlane.I) z / (Φ F z - t)) =
         2 * Real.pi * Complex.I *
           ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ) * ∑ r ∈ Sf Γ F t ξ.out ρ, c r) := by
     intro ξ hξ
     rw [← sum_Zf_eq hF hΓ hnc hR ht hξ c (fun h hh z _ => forall_mem_sup hinv _ h.2 z),
       ← circle_residue hF hΓ hnc hR ht hξ f c hloc]
     refine circleIntegral.integral_congr (eR_pos ξ.out hR.pos).le fun w hw => ?_
-    exact forall_sphere (P := fun w => deriv (fun w : ℂ => E (ofComplex w) - E I) w /
+    exact forall_sphere (P := fun w => deriv (fun w : ℂ => E (ofComplex w) - E UpperHalfPlane.I) w /
         (Φ F w - t) = f (ofComplex w) / (Φ F w - t))
       (fun z _ => by
-        show deriv (fun w : ℂ => E (ofComplex w) - E I) ↑z / (Φ F ↑z - t) = _
-        rw [primitive_deriv f hE (E I) z, ofComplex_apply]) w hw
+        show deriv (fun w : ℂ => E (ofComplex w) - E UpperHalfPlane.I) ↑z / (Φ F ↑z - t) = _
+        rw [primitive_deriv f hE (E UpperHalfPlane.I) z, ofComplex_apply]) w hw
 
   set S : Finset ℍ := ι.biUnion fun ξ => Sf Γ F t ξ.out ρ with hS_def
   have hS1 : ∀ τ : ℍ, c τ ≠ 0 → ∃ σ ∈ S, ∃ γ ∈ Γ, γ • σ = τ := by
@@ -1263,7 +1264,7 @@ theorem sum_circleIntegral_deriv_eq_zero (hR : GoodRadius Γ F t₀ ι ρ)
     rw [h3, hres S hS1 hS2, mul_zero]
   have h2 : ∑ ξ ∈ ι, ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ))⁻¹ *
       (∮ z in C(eC ξ.out ρ, eR ξ.out ρ),
-        deriv (fun w : ℂ => E (ofComplex w) - E I) z / (Φ F z - t)) =
+        deriv (fun w : ℂ => E (ofComplex w) - E UpperHalfPlane.I) z / (Φ F z - t)) =
       2 * Real.pi * Complex.I * ∑ ξ ∈ ι, ∑ r ∈ Sf Γ F t ξ.out ρ, c r := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun ξ hξ => ?_
@@ -1283,13 +1284,13 @@ theorem circle_value (hR : GoodRadius Γ F t₀ ι ρ) (ht : GoodParam Γ F t₀
     (hξ : ξ ∈ ι) (f : CuspForm Γ 2) {E : ℍ → ℂ}
     (hE : ∀ τ : ℍ, HasDerivAt (E ∘ ofComplex) (f τ) ↑τ) :
     (∮ z in C(eC ξ.out ρ, eR ξ.out ρ),
-        (E (ofComplex z) - E I) * deriv (Φ F) z / (Φ F z - t)) =
-      2 * Real.pi * Complex.I * ∑ z ∈ Zf F t ξ.out ρ, (E z - E I) := by
+        (E (ofComplex z) - E UpperHalfPlane.I) * deriv (Φ F) z / (Φ F z - t)) =
+      2 * Real.pi * Complex.I * ∑ z ∈ Zf F t ξ.out ρ, (E z - E UpperHalfPlane.I) := by
   classical
   have hA := hR.R1 ξ hξ
-  have key := circleIntegral_mul_logDeriv_eq (Φ := Φ F) (G := fun w => E (ofComplex w) - E I)
+  have key := circleIntegral_mul_logDeriv_eq (Φ := Φ F) (G := fun w => E (ofComplex w) - E UpperHalfPlane.I)
     (eR_pos ξ.out hR.pos) t ((Zf F t ξ.out ρ).image ((↑) : ℍ → ℂ)) ?_ (forall_closedBall hA)
-    (forall_closedBall fun z _ => primitive_analyticAt f hE (E I) z) ?_ (fun _ => 1) ?_
+    (forall_closedBall fun z _ => primitive_analyticAt f hE (E UpperHalfPlane.I) z) ?_ (fun _ => 1) ?_
   · rw [key, Finset.sum_image fun x _ y _ h => UpperHalfPlane.ext h]
     congr 1
     refine Finset.sum_congr rfl fun z _ => ?_
@@ -1308,17 +1309,17 @@ theorem circle_value (hR : GoodRadius Γ F t₀ ι ρ) (ht : GoodParam Γ F t₀
 theorem circle_value₀ (hR : GoodRadius Γ F t₀ ι ρ) {ξ : X} (hξ : ξ ∈ ι) (f : CuspForm Γ 2)
     {E : ℍ → ℂ} (hE : ∀ τ : ℍ, HasDerivAt (E ∘ ofComplex) (f τ) ↑τ) :
     (∮ z in C(eC ξ.out ρ, eR ξ.out ρ),
-        (E (ofComplex z) - E I) * deriv (Φ F) z / (Φ F z - t₀)) =
+        (E (ofComplex z) - E UpperHalfPlane.I) * deriv (Φ F) z / (Φ F z - t₀)) =
       2 * Real.pi * Complex.I *
-        ((ModularCurve.valueMultiplicity F t₀ ξ.out : ℂ) * (E ξ.out - E I)) := by
+        ((ModularCurve.valueMultiplicity F t₀ ξ.out : ℂ) * (E ξ.out - E UpperHalfPlane.I)) := by
   classical
   have hA := hR.R1 ξ hξ
   obtain ⟨k, -, hk⟩ := ord_eq_coe_of_pos_of_ne_top (hR.fib ξ hξ) (hnc t₀ ξ.out)
   have hvm : ModularCurve.valueMultiplicity F t₀ ξ.out = k :=
     ModularCurve.valueMultiplicity_of_eq_coe hk
-  have key := circleIntegral_mul_logDeriv_eq (Φ := Φ F) (G := fun w => E (ofComplex w) - E I)
+  have key := circleIntegral_mul_logDeriv_eq (Φ := Φ F) (G := fun w => E (ofComplex w) - E UpperHalfPlane.I)
     (eR_pos ξ.out hR.pos) t₀ {(ξ.out : ℂ)} ?_ (forall_closedBall hA)
-    (forall_closedBall fun z _ => primitive_analyticAt f hE (E I) z) ?_ (fun _ => k) ?_
+    (forall_closedBall fun z _ => primitive_analyticAt f hE (E UpperHalfPlane.I) z) ?_ (fun _ => k) ?_
   · rw [key, Finset.sum_singleton, ofComplex_apply, hvm]
   · intro a ha
     rw [Finset.mem_singleton] at ha
@@ -1348,9 +1349,9 @@ theorem ord_pos_of_valueMultiplicity_ne_zero {t : ℂ} {τ : ℍ}
 theorem sum_periodAlong_eq (hR : GoodRadius Γ F t₀ ι ρ) {ε : ℝ} (hε : 0 < ε)
     (hgood : ∀ s ∈ Metric.ball t₀ ε, s ≠ t₀ → GoodParam Γ F t₀ ι ρ s)
     (ht : t ∈ Metric.ball t₀ ε) (htne : t ≠ t₀) :
-    ∑ ξ ∈ ι, ∑ r ∈ Sf Γ F t ξ.out ρ, ModularCurve.periodAlongOf Γ I r =
+    ∑ ξ ∈ ι, ∑ r ∈ Sf Γ F t ξ.out ρ, ModularCurve.periodAlongOf Γ UpperHalfPlane.I r =
       ∑ ξ ∈ ι, ((ModularCurve.valueMultiplicity F t₀ ξ.out : ℂ) /
-        (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ)) • ModularCurve.periodAlongOf Γ I ξ.out := by
+        (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ)) • ModularCurve.periodAlongOf Γ UpperHalfPlane.I ξ.out := by
   have htg := hgood t ht htne
   apply LinearMap.ext fun f => ?_
   obtain ⟨E, hE⟩ := ModularCurve.exists_hasEquivariantPrimitiveOf Γ f
@@ -1358,9 +1359,9 @@ theorem sum_periodAlong_eq (hR : GoodRadius Γ F t₀ ι ρ) {ε : ℝ} (hε : 0
   have hT := sum_circleIntegral_eq_of_deriv_eq_zero ι
     (fun ξ => ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ))⁻¹)
     (fun ξ => eC ξ.out ρ) (fun ξ => eR ξ.out ρ) (fun ξ _ => eR_pos ξ.out hR.pos)
-    (Φ := Φ F) (G := fun w => E (ofComplex w) - E I) (t₀ := t₀) hε
+    (Φ := Φ F) (G := fun w => E (ofComplex w) - E UpperHalfPlane.I) (t₀ := t₀) hε
     (fun ξ hξ => forall_sphere fun z hz => hR.R1 ξ hξ z (Metric.sphere_subset_closedBall hz))
-    (fun ξ _ => forall_sphere fun z _ => primitive_analyticAt f hE1 (E I) z)
+    (fun ξ _ => forall_sphere fun z _ => primitive_analyticAt f hE1 (E UpperHalfPlane.I) z)
     (fun s hs ξ hξ => forall_sphere (P := fun w => Φ F w ≠ s) fun z hz => by
       by_cases hs0 : s = t₀
       · rw [hs0]
@@ -1373,29 +1374,29 @@ theorem sum_periodAlong_eq (hR : GoodRadius Γ F t₀ ι ρ) {ε : ℝ} (hε : 0
 
   have hL : ∀ ξ ∈ ι, ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ))⁻¹ *
       (∮ z in C(eC ξ.out ρ, eR ξ.out ρ),
-        (E (ofComplex z) - E I) * deriv (Φ F) z / (Φ F z - t)) =
-      2 * Real.pi * Complex.I * ∑ r ∈ Sf Γ F t ξ.out ρ, (E r - E I) := by
+        (E (ofComplex z) - E UpperHalfPlane.I) * deriv (Φ F) z / (Φ F z - t)) =
+      2 * Real.pi * Complex.I * ∑ r ∈ Sf Γ F t ξ.out ρ, (E r - E UpperHalfPlane.I) := by
     intro ξ hξ
     have he : (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ) ≠ 0 :=
       Nat.cast_ne_zero.mpr (orbifoldIndexOf_pos Γ ξ.out).ne'
-    rw [circle_value hF hΓ hnc hR htg hξ f hE1, sum_Zf_eq hF hΓ hnc hR htg hξ (fun z => E z - E I)]
+    rw [circle_value hF hΓ hnc hR htg hξ f hE1, sum_Zf_eq hF hΓ hnc hR htg hξ (fun z => E z - E UpperHalfPlane.I)]
     · calc ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ))⁻¹ * (2 * Real.pi * Complex.I *
-            ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ) * ∑ r ∈ Sf Γ F t ξ.out ρ, (E r - E I)))
-          = 2 * Real.pi * Complex.I * (∑ r ∈ Sf Γ F t ξ.out ρ, (E r - E I)) *
+            ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ) * ∑ r ∈ Sf Γ F t ξ.out ρ, (E r - E UpperHalfPlane.I)))
+          = 2 * Real.pi * Complex.I * (∑ r ∈ Sf Γ F t ξ.out ρ, (E r - E UpperHalfPlane.I)) *
               (((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ))⁻¹ *
                 (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ)) := by ring
         _ = _ := by rw [inv_mul_cancel₀ he, mul_one]
     · intro h hh z _
       obtain ⟨g, hg, hgact⟩ := exists_mem_smul_eq (Γ := Γ) h.2
       have hgc : g • ξ.out = ξ.out := by rw [← hgact]; exact hh
-      rw [hgact z, ← periodAlong_eq_sub f hE1 I (g • z), ← periodAlong_eq_sub f hE1 I z,
+      rw [hgact z, ← periodAlong_eq_sub f hE1 UpperHalfPlane.I (g • z), ← periodAlong_eq_sub f hE1 UpperHalfPlane.I z,
         periodAlong_smul_of_smul_eq hg hgc z]
   have hR' : ∀ ξ ∈ ι, ((ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ))⁻¹ *
       (∮ z in C(eC ξ.out ρ, eR ξ.out ρ),
-        (E (ofComplex z) - E I) * deriv (Φ F) z / (Φ F z - t₀)) =
+        (E (ofComplex z) - E UpperHalfPlane.I) * deriv (Φ F) z / (Φ F z - t₀)) =
       2 * Real.pi * Complex.I *
         ((ModularCurve.valueMultiplicity F t₀ ξ.out : ℂ) /
-          (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ) * (E ξ.out - E I)) := by
+          (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ) * (E ξ.out - E UpperHalfPlane.I)) := by
     intro ξ hξ
     rw [circle_value₀ hF hΓ hnc hR hξ f hE1, div_eq_mul_inv]
     ring
@@ -1410,7 +1411,7 @@ theorem sum_periodAlong_eq (hR : GoodRadius Γ F t₀ ι ρ) {ε : ℝ} (hε : 0
 theorem abelFibreSum_eq₀ (hR : GoodRadius Γ F t₀ ι ρ) :
     ModularCurve.abelFibreSumOf Γ F t₀ =
       ∑ ξ ∈ ι, ((ModularCurve.valueMultiplicity F t₀ ξ.out : ℂ) /
-        (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ)) • ModularCurve.periodAlongOf Γ I ξ.out := by
+        (ModularCurve.orbifoldIndexOf Γ ξ.out : ℂ)) • ModularCurve.periodAlongOf Γ UpperHalfPlane.I ξ.out := by
   rw [ModularCurve.abelFibreSumOf_def]
   apply finsum_eq_sum_of_support_subset
   intro ξ hξ
@@ -1425,7 +1426,7 @@ open scoped Classical in
 
 theorem abelFibreSum_eq (hR : GoodRadius Γ F t₀ ι ρ) (ht : GoodParam Γ F t₀ ι ρ t) :
     ModularCurve.abelFibreSumOf Γ F t =
-      ∑ σ ∈ ι.biUnion (fun ξ => Sf Γ F t ξ.out ρ), ModularCurve.periodAlongOf Γ I (πq σ).out := by
+      ∑ σ ∈ ι.biUnion (fun ξ => Sf Γ F t ξ.out ρ), ModularCurve.periodAlongOf Γ UpperHalfPlane.I (πq σ).out := by
   classical
   set S : Finset ℍ := ι.biUnion fun ξ => Sf Γ F t ξ.out ρ with hS_def
   have hinj : ∀ x ∈ S, ∀ y ∈ S, πq x = πq y → x = y := by

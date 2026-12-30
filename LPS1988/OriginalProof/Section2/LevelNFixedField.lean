@@ -11,6 +11,7 @@ external-audit/adapter-v0.14/leveln-fixed-field/.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LevelNFunctionAction
 public import LPS1988.OriginalProof.Section2.FixedFraction
 

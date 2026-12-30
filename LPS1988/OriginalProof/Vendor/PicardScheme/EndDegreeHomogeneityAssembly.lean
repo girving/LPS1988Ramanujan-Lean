@@ -6,7 +6,6 @@ at commit 9e5f05a13048588eeef806e16f4cb2161801bc8a. The two geometric
 inputs to the final assembly are explicit theorem arguments.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_JacJ1Iface
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
@@ -15,10 +14,34 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_flat_of_isFinite
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_endDegree_schemeHomOverComp_of_isFinite_of_flat
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_MvPolynomial_isHomogeneous_of_forall_eval_intCast_mul_eq_pow_mul
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.SchemeNsmulFiniteFlatField
+public import LPS1988.OriginalProof.Section2.MultivariatePolynomialFromLines
+public import LPS1988.OriginalProof.Section2.MultivariatePolynomialHomogeneity
+public import Mathlib.Algebra.Order.Floor.Extended
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Algebra.Order.Interval.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.Normed.Unbundled.GelfandRadiusNorm
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+public import Mathlib.Data.NNRat.Floor
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Euclidean.Volume.Basic
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.NumberTheory.LucasLehmer
+public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Radical.NatInt
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.WittVector.IsPoly
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -432,7 +455,3 @@ end LPS1988.OriginalProof.Vendor.PicardScheme.EndDegreeHomogeneity
 
 end
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.EndDegreeHomogeneity.endDegree_comp
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.EndDegreeHomogeneity.endDegree_inv
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.EndDegreeHomogeneity.endDegree_zpow
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.EndDegreeHomogeneity.exists_isHomogeneous_eval_eq_endDegree_of_oneParam_and_nsmul

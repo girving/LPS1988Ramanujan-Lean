@@ -3,9 +3,11 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
 
 @[expose] public section
 set_option maxHeartbeats 4000000

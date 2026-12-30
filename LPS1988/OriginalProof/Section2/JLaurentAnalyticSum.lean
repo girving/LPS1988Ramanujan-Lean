@@ -60,5 +60,4 @@ theorem sourceTheorem (τ : UpperHalfPlane) : HasSum (fun m : ℤ => ((ModularCu
 end
 
 alias _root_.ModularCurve.hasSum_jq_qParam := sourceTheorem
-#print axioms _root_.ModularCurve.hasSum_jq_qParam
 

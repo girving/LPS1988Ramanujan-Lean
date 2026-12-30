@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_i
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent
@@ -145,7 +144,7 @@ theorem radical_eq_comap_nilradical {C : Type*} [CommRing C] (I : Ideal C) :
 theorem comap_mem_minimalPrimes {C : Type*} [CommRing C] (I : Ideal C) {Qb : Ideal (C ⧸ I)}
     (hQb : Qb ∈ minimalPrimes (C ⧸ I)) : Qb.comap (Ideal.Quotient.mk I) ∈ I.minimalPrimes := by
   haveI : Qb.IsPrime := hQb.1.1
-  refine ⟨⟨Ideal.comap_isPrime _ Qb, ?_⟩, ?_⟩
+  refine ⟨⟨Ideal.comap_isPrime Qb _, ?_⟩, ?_⟩
   · intro x hx
     rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]
     exact zero_mem _
@@ -498,4 +497,3 @@ theorem solution
       n.map (algebraMap R C) = ⊤ ∨ (n.map (algebraMap R C)).radical.IsPrime :=
   P2mGenIrredAff.main k hgi
 
-#print axioms P2MW.S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime.solution

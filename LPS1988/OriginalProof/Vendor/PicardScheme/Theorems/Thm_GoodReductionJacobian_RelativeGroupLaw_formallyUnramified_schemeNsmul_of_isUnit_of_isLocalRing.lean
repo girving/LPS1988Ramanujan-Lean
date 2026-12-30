@@ -33,4 +33,3 @@ theorem GoodReductionJacobian.RelativeGroupLaw.formallyUnramified_schemeNsmul_of
     FormallyUnramified (G.schemeNsmul n) := by p2m_exact_reverting @_root_.P2MW.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.solution
 
 
-#print axioms GoodReductionJacobian.RelativeGroupLaw.formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing

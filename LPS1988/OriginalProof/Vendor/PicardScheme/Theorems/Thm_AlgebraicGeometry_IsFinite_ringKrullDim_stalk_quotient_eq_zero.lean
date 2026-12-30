@@ -28,4 +28,3 @@ theorem AlgebraicGeometry.IsFinite.ringKrullDim_stalk_quotient_eq_zero
       (maximalIdeal (Y.presheaf.stalk (g.base x))).map (g.stalkMap x).hom) = 0 := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero.solution
 
 
-#print axioms AlgebraicGeometry.IsFinite.ringKrullDim_stalk_quotient_eq_zero

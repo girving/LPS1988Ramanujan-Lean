@@ -25,4 +25,3 @@ universe u
 theorem DoubleComplex.boundedSpectralSequence : DoubleComplex.BoundedSpectralSequence.{u} := by p2m_exact_reverting @_root_.P2MW.S_DoubleComplex_boundedSpectralSequence.solution
 
 
-#print axioms DoubleComplex.boundedSpectralSequence

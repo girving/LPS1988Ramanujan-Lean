@@ -179,6 +179,3 @@ end Counting
 
 end TateModule
 
-#print axioms TateModule.kerMulPEquiv
-#print axioms TateModule.liftFun_mem
-#print axioms TateModule.proj_surjective

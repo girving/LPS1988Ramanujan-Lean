@@ -29,4 +29,3 @@ theorem AlgebraicGeometry.Smooth.isRegularLocalRing_stalk
     IsRegularLocalRing (X.presheaf.stalk x) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk.solution
 
 
-#print axioms AlgebraicGeometry.Smooth.isRegularLocalRing_stalk

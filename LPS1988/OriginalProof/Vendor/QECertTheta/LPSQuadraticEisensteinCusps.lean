@@ -55,7 +55,7 @@ lemma lpsE2_tendsto_one : Tendsto EisensteinSeries.E2 UpperHalfPlane.atImInfty (
   have ha := UpperHalfPlane.analyticAt_cuspFunction_zero (by norm_num : (0:ℝ)<1)
     hp E2_mdifferentiable EisensteinSeries.isBoundedAtImInfty_E2
   let f : C(ℍ,ℂ) := ⟨EisensteinSeries.E2,E2_mdifferentiable.continuous⟩
-  have hcoeff := UpperHalfPlane.qExpansion_coeff_unique f (by norm_num : (0:ℝ)<1) ha
+  have hcoeff := UpperHalfPlane.qExpansion_coeff_unique (f := f) (by norm_num : (0:ℝ)<1) ha
     (fun z => by simpa only [Function.Periodic.qParam,Complex.ofReal_one,div_one,f,
       ContinuousMap.coe_mk] using EisensteinSeries.hasSum_qExpansion_E2 (z:=z)) 0
   have hc : UpperHalfPlane.cuspFunction 1 EisensteinSeries.E2 0=1 := by

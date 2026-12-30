@@ -3,10 +3,15 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.RingTheory.Extension.Presentation.Core
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Tactic.Lemma
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -697,7 +702,7 @@ theorem flat_localization_of_model₀ {R₀ A₀ B₀ : Type} {R A B : Type*} [C
       intro r b
       simp only [AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
         Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
-        AlgEquiv.coe_algHom, Algebra.TensorProduct.congr_apply, AlgEquiv.coe_refl]
+        AlgEquiv.coe_toAlgHom, Algebra.TensorProduct.congr_apply, AlgEquiv.coe_refl]
       rw [hχB, show eB' (R₁s.val r ⊗ₜ[R₀] b) = algebraMap R B (R₁s.val r) * algebraMap B₀ B b from
         Algebra.IsPushout.equiv_tmul .., IsScalarTower.algebraMap_apply R₁ R B]
       congr 2
@@ -764,7 +769,8 @@ theorem solution
     haveI : PA.HasCoeffs R₀ := ⟨Set.subset_union_left.trans hθ⟩
     let ψ : PA.ModelOfHasCoeffs R₀ →ₐ[R₀] A :=
       Ideal.Quotient.liftₐ _ (MvPolynomial.aeval PA.val) (by
-        simp_rw [← RingHom.mem_ker, ← SetLike.le_def, Ideal.span_le]
+        rw [← RingHom.coe_coe]
+        simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem, Ideal.span_le]
         rintro a ⟨i, rfl⟩
         simp)
     have hψ : ∀ y, ψ (Ideal.Quotient.mk _ y) = MvPolynomial.aeval PA.val y := fun y => rfl
@@ -796,7 +802,8 @@ theorem solution
     haveI : PB.HasCoeffs A₀ := ⟨hcoeffB⟩
     let ψ : PB.ModelOfHasCoeffs A₀ →ₐ[A₀] B :=
       Ideal.Quotient.liftₐ _ (MvPolynomial.aeval PB.val) (by
-        simp_rw [← RingHom.mem_ker, ← SetLike.le_def, Ideal.span_le]
+        rw [← RingHom.coe_coe]
+        simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem, Ideal.span_le]
         rintro a ⟨i, rfl⟩
         simp)
     have hψ : ∀ y, ψ (Ideal.Quotient.mk _ y) = MvPolynomial.aeval PB.val y := fun y => rfl

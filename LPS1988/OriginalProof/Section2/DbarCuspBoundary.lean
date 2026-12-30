@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.ModularFundamentalGreen
 public import LPS1988.OriginalProof.Section2.ModularSidePairing
 public import LPS1988.OriginalProof.Section2.ModularFundamentalUnfolding
@@ -101,8 +103,8 @@ theorem dbarL_comp_smul (T : ℂ →L[ℝ] ℂ) (d : ℂ) :
     have h2 : T ((w.im : ℂ) * I) = (w.im : ℂ) * T I := by
       rw [show ((w.im : ℂ) * I) = (w.im : ℝ) • I by simp, T.map_smul]; simp
     rw [h1, h2]
-  simp only [dbarL, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul, mul_one]
+  simp only [dbarL, ContinuousLinearMap.comp_apply, _root_.smul_apply,
+    one_apply_eq_self, smul_eq_mul, mul_one]
   rw [hlin d, hlin (d * I)]
   apply Complex.ext <;> simp <;> ring
 
@@ -388,8 +390,8 @@ theorem I_smul_Φt'_sub (z : ℂ) :
       2 * I * (slashC g σ z * (conj (dsm σ z) * dbarL (L' (sm σ z)))) := by
   rw [I_smul_sub_eq, ← dbarL_Fd]
   congr 1
-  simp only [dbarL, Φt', Gd, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul, mul_one]
+  simp only [dbarL, Φt', Gd, _root_.add_apply, _root_.smul_apply,
+    one_apply_eq_self, smul_eq_mul, mul_one]
   have : I * I = -1 := Complex.I_mul_I
   linear_combination (Lt L σ z * deriv (slashC g σ) z / 2) * this
 
@@ -588,7 +590,7 @@ theorem setIntegral_fd_mul_im_sq (H : ℍ → ℂ) :
     ⟨measurable_coe, by rw [measurableEmbedding_coe.map_comap]⟩
   have hmeas : Measurable fun z : ℍ => (1 / NNReal.mk z.im z.im_pos.le : ℝ≥0) ^ 2 := by
     refine Measurable.pow_const (Measurable.const_div ?_ 1) 2
-    exact UpperHalfPlane.continuous_im.measurable.subtype_mk
+    fun_prop
   calc ∫ τ in ModularGroup.fd, H τ * ((τ.im : ℝ) : ℂ) ^ 2
       = ∫ τ in ModularGroup.fd, (1 / NNReal.mk τ.im τ.im_pos.le : ℝ≥0) ^ 2 •
           (H τ * ((τ.im : ℝ) : ℂ) ^ 2) ∂(volume.comap UpperHalfPlane.coe) := by

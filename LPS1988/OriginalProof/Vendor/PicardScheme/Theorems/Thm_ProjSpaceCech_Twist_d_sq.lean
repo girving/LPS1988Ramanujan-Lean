@@ -27,4 +27,3 @@ theorem ProjSpaceCech.Twist.d_sq (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (
     ProjSpaceCech.Twist.d R n d (i + 1) ∘ₗ ProjSpaceCech.Twist.d R n d i = 0 := by p2m_exact_reverting @_root_.P2MW.S_ProjSpaceCech_Twist_d_sq.solution
 
 
-#print axioms ProjSpaceCech.Twist.d_sq

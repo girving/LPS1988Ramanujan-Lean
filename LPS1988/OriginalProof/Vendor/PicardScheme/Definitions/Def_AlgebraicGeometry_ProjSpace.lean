@@ -7,11 +7,14 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
 
 
 @[expose] public section
@@ -49,7 +52,7 @@ def grad0Equiv : R ≃+* (𝒜 0) where
     ext d
     rcases eq_or_ne d 0 with rfl | hd
     · simp [MvPolynomial.constantCoeff]
-    · rw [MvPolynomial.coeff_C, if_neg (Ne.symm hd)]
+    · rw [MvPolynomial.coeff_C, if_neg hd]
       by_contra h
       refine hd (Finsupp.ext fun i => ?_)
 
@@ -384,7 +387,7 @@ theorem irrelevant_le_map_mvMapGraded :
         (by simpa [Finsupp.degree] using hi0.symm)
   obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr (Finsupp.support_eq_empty.not.mpr hd0)
   obtain ⟨q, hq⟩ : (X j : MvPolynomial (Fin (n + 1)) A) ∣ monomial d (a.coeff d) :=
-    X_dvd_monomial.mpr (Or.inr (Finsupp.mem_support_iff.mp hj))
+    MvPolynomial.X_dvd_monomial.mpr (Or.inr (Finsupp.mem_support_iff.mp hj))
   rw [hq, show (X j : MvPolynomial (Fin (n + 1)) A)
       = (mvMapGraded R A n).toRingHom (X j) from (map_X _ j).symm]
   exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _

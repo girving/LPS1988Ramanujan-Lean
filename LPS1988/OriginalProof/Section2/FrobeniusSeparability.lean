@@ -10,6 +10,8 @@ module
 
 public import Mathlib.RingTheory.Unramified.Field
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
 
 /-! # A separating element detected by the Frobenius image -/
 

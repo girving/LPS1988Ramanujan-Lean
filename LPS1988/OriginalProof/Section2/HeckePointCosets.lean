@@ -44,10 +44,11 @@ def Gamma0Upper (ℓ : ℕ) : Subgroup SL(2, ℤ) where
     ring
   inv_mem' := by
     intro a ha
-    simp only [Set.mem_setOf_eq] at *
-    rw [SL2_inv_expl a]
-    simp only [cons_val_zero, cons_val_one, Int.cast_neg, neg_eq_zero] at *
-    exact ha
+    change ((a 0 1 : ℤ) : ZMod ℓ) = 0 at ha
+    change (((a⁻¹) 0 1 : ℤ) : ZMod ℓ) = 0
+    have h : (a⁻¹) 0 1 = -a 0 1 := by
+      simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+    rw [h, Int.cast_neg, ha, neg_zero]
 
 @[simp]
 theorem mem_Gamma0Upper {ℓ : ℕ} {A : SL(2, ℤ)} : A ∈ Gamma0Upper ℓ ↔ (A 0 1 : ZMod ℓ) = 0 :=
@@ -323,7 +324,7 @@ theorem cover (g : Γ) :
     refine ⟨some ⟨z.val, z.val_lt⟩, some_mem_idxSet M ℓ _, ?_⟩
     rw [mem_upper_iff]
     simp only [rep, Subgroup.coe_mul, InvMemClass.coe_inv, SL_mul_apply01, coe_Tpow,
-      ← zpow_neg, (T_zpow_apply _).2.1, (T_zpow_apply _).2.2.2]
+      ← _root_.zpow_neg, (T_zpow_apply _).2.1, (T_zpow_apply _).2.2.2]
     push_cast
     rw [ZMod.natCast_val, ZMod.cast_id', id, ← hz]; ring
 

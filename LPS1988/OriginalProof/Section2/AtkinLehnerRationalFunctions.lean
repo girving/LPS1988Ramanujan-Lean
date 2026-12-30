@@ -27,7 +27,7 @@ variable (N : ℕ) [NeZero N]
 theorem qParam_eq_pow_mul (h : ℕ) [NeZero h] (τ : ℍ) :
     Periodic.qParam h τ = Periodic.qParam ((N * h : ℕ) : ℝ) τ ^ N := by
   simp only [Periodic.qParam]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   have hh : (h : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne h)
@@ -437,4 +437,3 @@ theorem ModularCurve.exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd (M
       ((fun τ : UpperHalfPlane => G (γ • τ)) * ModularForm.discriminant ^ m)).coeff n = (r : ℂ) :=
   X1DiamondRational.cardKAtkin M ℓ m G hG hinv hbd hrat γ hγ hγℓ n
 
-#print axioms ModularCurve.exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd

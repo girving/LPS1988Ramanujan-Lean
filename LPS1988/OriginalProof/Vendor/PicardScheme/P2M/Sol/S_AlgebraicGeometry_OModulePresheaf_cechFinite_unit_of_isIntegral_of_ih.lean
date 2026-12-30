@@ -127,4 +127,3 @@ theorem solution
     (OModulePresheaf.unit πZ).CechFinite K :=
   AlgebraicGeometry.OModulePresheaf.Leray.cechFinite_unit_of_isIntegral_of_ih' πZ K ih
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isIntegral_of_ih.solution

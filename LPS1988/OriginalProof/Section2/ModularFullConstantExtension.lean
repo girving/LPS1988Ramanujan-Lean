@@ -61,5 +61,3 @@ theorem modularFullDegree_of_charP
   rw [← LaurentConstantExtension.fullDegree_baseChange (AlgebraicClosure K) M]
   exact modularFullDegree_of_isAlgClosed (AlgebraicClosure K) ℓ M hℓM
 end ModularCurve
-#print axioms ModularCurve.LaurentConstantExtension.fullDegree_baseChange
-#print axioms ModularCurve.modularFullDegree_of_charP

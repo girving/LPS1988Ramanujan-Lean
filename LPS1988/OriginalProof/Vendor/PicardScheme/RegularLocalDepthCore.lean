@@ -7,6 +7,11 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.Algebra.Module.SpanRankOperations
+import Mathlib.Data.ENat.Defs
+import Mathlib.RingTheory.Ideal.Defs
+import Mathlib.RingTheory.KrullDimension.Field
+import Mathlib.RingTheory.KrullDimension.PID
 public import Mathlib.RingTheory.RegularLocalRing.Polynomial
 public import Mathlib.RingTheory.KrullDimension.Regular
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
@@ -18,6 +23,41 @@ public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Patching_SystemTypes
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Tactic.Measurability.Init
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -85,7 +125,7 @@ lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
   clear this
   simp only [WithBot.coe_le_coe, ge_iff_le]
   induction n using Nat.strong_induction_on generalizing M with
-  | h n IH =>
+  | ind n IH =>
     rw [depth, sSup_le_iff]
     rintro _ ⟨l, hl, hl', rfl⟩
     apply WithTop.coe_le_coe.mpr ?_
@@ -1290,7 +1330,7 @@ theorem Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes :
   · intro hmem
     by_contra hne
     have hpos : 0 < Module.depth R M :=
-      zero_lt_one.trans_le (ENat.one_le_iff_ne_zero.mpr hne)
+      zero_lt_one.trans_le (Order.one_le_iff_ne_zero.mpr hne)
     exact Module.maximalIdeal_notMem_associatedPrimes_of_depth_pos R M hpos hmem
 
 theorem Module.depth_pos_iff_not_isAssociatedPrime_maximalIdeal :
@@ -2411,7 +2451,7 @@ theorem exists_parameter_notMem_minimalPrimes
         (IsLocalRing.maximalIdeal_le_jacobson _))
       rwa [Ideal.smul_eq_mul, ← pow_two]
     ·
-      have hp_prime : I.IsPrime := Ideal.minimalPrimes_isPrime hI
+      have hp_prime : I.IsPrime := Ideal.IsMinimalPrime.isPrime hI
       have heq : I = maximalIdeal R :=
         (IsLocalRing.le_maximalIdeal hp_prime.ne_top).antisymm hle
       rw [heq] at hI
@@ -2426,7 +2466,7 @@ theorem exists_parameter_notMem_minimalPrimes
     rw [Set.Finite.mem_toFinset, Set.mem_insert_iff] at hIs
     rcases hIs with rfl | hI
     · exact absurd rfl hI₁
-    · exact Ideal.minimalPrimes_isPrime hI
+    · exact Ideal.IsMinimalPrime.isPrime hI
 
   rw [hfin.coe_toFinset] at havoid
   obtain ⟨x, hxm, hxout⟩ := Set.not_subset.mp havoid
@@ -2605,7 +2645,7 @@ theorem isDomain_of_isRegularLocalRing_aux :
     haveI := hprime
     obtain ⟨p, hp_min, hp_le⟩ :=
       Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal R)) (J := Ideal.span {x}) bot_le
-    have hp_prime : p.IsPrime := Ideal.minimalPrimes_isPrime hp_min
+    have hp_prime : p.IsPrime := Ideal.IsMinimalPrime.isPrime hp_min
     have hxp : x ∉ p := hx_min p hp_min
 
     have hple : p ≤ (maximalIdeal R) • p := by
@@ -2676,4 +2716,3 @@ p2m_reactivate "P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim.Ws14Port.Po
 end Ws14Port
 end P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim
 
-#print axioms P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim.Ws14Port.No4PatchingCore.free_of_depth_eq_ringKrullDim_unconditional

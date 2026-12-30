@@ -13,6 +13,9 @@ module
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Fixed fractions under finite group actions

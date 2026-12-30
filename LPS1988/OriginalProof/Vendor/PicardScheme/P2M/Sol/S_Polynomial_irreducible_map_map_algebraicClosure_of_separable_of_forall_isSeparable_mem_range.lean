@@ -5,9 +5,13 @@ Pinned source: P2M/Sol/S_Polynomial_irreducible_map_map_algebraicClosure_of_sepa
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Algebra.AffineMonoid.UniqueSums
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Polynomial.Basic
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -464,4 +468,3 @@ theorem solution
     Irreducible (F.map (MvPolynomial.map (algebraMap K (AlgebraicClosure K)))) :=
   P2mAbsIrred.main hsc x hx y F hFm hFirr hFsep hroot
 
-#print axioms P2MW.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range.solution

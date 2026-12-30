@@ -64,6 +64,3 @@ theorem actualJH_natCard_torsionBy (n : ℕ) :
 
 end LPS1988.OriginalProof.Section2.AnalyticOrbitPicard
 
-#print axioms LPS1988.OriginalProof.Section2.AnalyticOrbitPicard.actualJHTateBasis
-#print axioms LPS1988.OriginalProof.Section2.AnalyticOrbitPicard.actualJHTate_projection_surjective
-#print axioms LPS1988.OriginalProof.Section2.AnalyticOrbitPicard.actualJH_natCard_torsionBy

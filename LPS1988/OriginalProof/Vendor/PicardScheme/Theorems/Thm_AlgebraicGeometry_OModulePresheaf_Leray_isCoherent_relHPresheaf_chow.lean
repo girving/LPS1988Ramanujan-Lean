@@ -25,4 +25,3 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.isCoherent_relHPresheaf_chow {R 
     {Z : Scheme.{u}} (πZ : Z ⟶ Spec (.of R)) [IsProper πZ] (D : ChowDatumProj πZ) (b : ℕ) :
     (OModulePresheaf.Leray.relHPresheaf D.p πZ (ProjSpace.stdCoverPullback D.ιN) b).IsCoherent := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_isCoherent_relHPresheaf_chow.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.Leray.isCoherent_relHPresheaf_chow

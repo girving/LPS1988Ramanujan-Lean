@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tenso
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
@@ -13,6 +12,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Monotonicity.Lemmas
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -352,4 +352,3 @@ theorem solution
   obtain ⟨N', 𝔔, hψ⟩ := hM
   exact P2mSegre.finiteBySections_tensor 𝔓 𝔔 hφ hψ
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tensor.solution

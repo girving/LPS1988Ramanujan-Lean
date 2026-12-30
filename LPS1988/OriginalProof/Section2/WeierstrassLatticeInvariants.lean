@@ -7,6 +7,8 @@ Exact supplier retained under verification/resume-work/abel/upstream.
 -/
 module
 
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 
 @[expose] public section

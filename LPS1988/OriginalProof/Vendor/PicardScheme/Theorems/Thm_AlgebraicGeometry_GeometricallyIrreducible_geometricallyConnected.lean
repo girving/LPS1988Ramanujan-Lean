@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_GeometricallyIrreducible_geometric
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
 
@@ -19,4 +18,3 @@ open CategoryTheory AlgebraicGeometry
 theorem AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected {X Y : Scheme.{u}} (f : X ⟶ Y)
     [GeometricallyIrreducible f] : GeometricallyConnected f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected.solution
 
-#print axioms AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected

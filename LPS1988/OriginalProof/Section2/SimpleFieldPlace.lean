@@ -15,6 +15,7 @@ public import LPS1988.OriginalProof.Section2.PlaceRestriction
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.RingTheory.Algebraic.Basic
+public import LPS1988.OriginalProof.Section2.PlaceOfHeightOneSpectrum
 
 /-! # Normalized places on a simple transcendental field
 

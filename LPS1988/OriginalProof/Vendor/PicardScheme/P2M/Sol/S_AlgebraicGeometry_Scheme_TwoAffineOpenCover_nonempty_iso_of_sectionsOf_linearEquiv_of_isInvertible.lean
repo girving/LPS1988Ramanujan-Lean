@@ -740,4 +740,3 @@ theorem solution
   exact nonempty_iso 𝒱.U0 𝒱.U1 𝒱.isAffineOpen_U0 𝒱.isAffineOpen_U1 𝒱.isAffineOpen_inf L L' hL hL'
     e0 e1 e01 he0 he1 span0 span1 𝒱.sup_eq_top
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible.solution

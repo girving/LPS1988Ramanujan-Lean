@@ -30,4 +30,3 @@ theorem AlgebraicGeometry.OModulePresheaf.cechFinite_unit_of_isIntegral_of_ih
       ∀ Y' < (⊤ : TopologicalSpace.Closeds Z), F.SupportedIn Y' → F.CechFinite K) :
     (OModulePresheaf.unit πZ).CechFinite K := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isIntegral_of_ih.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.cechFinite_unit_of_isIntegral_of_ih

@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -120,4 +121,3 @@ theorem solution
   CategoryTheory.MorphismProperty.widePullback_base_aux X f hf
 
 
-#print axioms P2MW.S_CategoryTheory_MorphismProperty_widePullback_base.solution

@@ -58,4 +58,3 @@ theorem cayley_generates_of_spectral {p : ℕ} (a : LPSResiduePrime p)
   nlinarith [Real.sq_sqrt (le_trans zero_le_one hp.le), sq_pos_of_pos (sub_pos.mpr hroot)]
 
 end LPS1988.OriginalProof.Section2.GeneralLPS
-#print axioms LPS1988.OriginalProof.Section2.GeneralLPS.cayley_zeroSumBound_of_representation

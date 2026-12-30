@@ -7,6 +7,35 @@ module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.NativeRiemannRoch
 public import LPS1988.OriginalProof.Section2.DivisorFunctionSpaceFinite
 public import LPS1988.OriginalProof.Section2.AdelicWeilRankOne
+public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
 @[expose] public section
 p2m_native_aliases
 noncomputable section
@@ -64,16 +93,9 @@ theorem exists_genus_riemannIndex_of_stichtenothGenusExists {K F : Type*} [Field
 
 end AlgebraicCurve.NativeAdelicInterfaces
 
-#print axioms AlgebraicCurve.NativeAdelicInterfaces.finiteDimensional_lSpace
 
-#print axioms AlgebraicCurve.NativeAdelicInterfaces.omegaSpace_finite_of_genusReached
 
-#print axioms AlgebraicCurve.NativeAdelicInterfaces.adeleSpace_eq_of_genusReached
 
-#print axioms AlgebraicCurve.NativeAdelicInterfaces.indexOfSpecialty_eq_of_genusReached
 
-#print axioms AlgebraicCurve.NativeAdelicInterfaces.RiemannGenusReachedAt.eq_of_ge
 
-#print axioms AlgebraicCurve.NativeAdelicInterfaces.one_le_deg
 
-#print axioms AlgebraicCurve.NativeAdelicInterfaces.exists_genus_riemannIndex_of_stichtenothGenusExists

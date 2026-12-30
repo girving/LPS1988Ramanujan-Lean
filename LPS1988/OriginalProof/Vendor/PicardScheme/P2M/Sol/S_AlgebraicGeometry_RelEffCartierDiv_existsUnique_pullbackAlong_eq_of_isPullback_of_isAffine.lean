@@ -345,4 +345,3 @@ theorem solution
   exact ⟨⟨DYI, ‹_›, ‹_›, ‹_›, hrkY⟩, RelEffCartierDiv.ext key⟩
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_existsUnique_pullbackAlong_eq_of_isPullback_of_isAffine.solution

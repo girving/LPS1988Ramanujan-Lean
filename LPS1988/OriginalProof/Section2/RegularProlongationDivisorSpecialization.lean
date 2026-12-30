@@ -67,7 +67,7 @@ theorem mapDomain_eq_sum_filter [DecidableEq κ] (r : ι → κ) (D : ι →₀ 
     Finsupp.mapDomain r D Q = ∑ P ∈ D.support with r P = Q, D P := by
   rw [Finsupp.mapDomain, Finsupp.sum_apply, Finsupp.sum, Finset.sum_filter]
   refine Finset.sum_congr rfl fun P _ => ?_
-  simp only [Finsupp.single_apply]
+  simp only [Finsupp.single_apply, eq_comm]
 
 theorem mapDomain_eq_of_chart (r : ι → κ) (D : ι →₀ ℤ) (Q : κ) (Dom : ι → Prop)
     (Red : ι → κ → Prop) (hfib : ∀ P, r P = Q ↔ Dom P ∧ Red P Q) (n : ℤ)

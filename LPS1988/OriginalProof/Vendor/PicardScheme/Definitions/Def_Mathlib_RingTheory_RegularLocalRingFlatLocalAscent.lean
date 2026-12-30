@@ -7,6 +7,7 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.Regular.Flat
 public import Mathlib.RingTheory.RegularLocalRing.Polynomial
 public import Mathlib.RingTheory.KrullDimension.Regular
@@ -20,6 +21,7 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_IsRegularLocalRing_isDomain
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RegularLocalRingRegularSequenceAscent
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -286,4 +288,3 @@ end RegularFlatLocalAscent
 end
 
 
-#print axioms RegularFlatLocalAscent.isRegularLocalRing_of_flat_of_isRegularLocalRing_quotient

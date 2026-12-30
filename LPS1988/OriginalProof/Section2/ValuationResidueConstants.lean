@@ -46,7 +46,7 @@ theorem IsGood.valuation_eval_eq_one {t : L[X]} (ht : IsGood A t) {c : L}
     rw [map_mul, map_pow]
     calc A.valuation (t.coeff (j + 1)) * A.valuation c ^ (j + 1)
         ≤ 1 * A.valuation c ^ (j + 1) := by gcongr; exact ht.valuation_le A _
-      _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le' hc (Nat.succ_ne_zero j)
+      _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le hc (Nat.succ_ne_zero j)
 
 theorem IsGood.one_lt_valuation_of_isRoot {t : L[X]} (ht : IsGood A t) {ρ : L}
     (hρ : t.IsRoot ρ) : 1 < A.valuation ρ := by
@@ -95,7 +95,7 @@ theorem IsGood.exists_eq_C_mul_prod [IsAlgClosed L] {t : L[X]} (ht : IsGood A t)
     ht.one_lt_valuation_of_isRoot A ((mem_roots ht0).mp hρ)
   have hroots0 : ∀ ρ ∈ t.roots, ρ ≠ 0 := by
     intro ρ hρ h; have := hroots ρ hρ; rw [h, map_zero] at this
-    exact absurd this (not_lt.mpr zero_le')
+    exact absurd this (not_lt.mpr zero_le)
   refine ⟨t.leadingCoeff * (t.roots.map fun ρ => -ρ).prod, t.roots.map fun ρ => ρ⁻¹, ?_, ?_, ?_⟩
   · refine mul_ne_zero (leadingCoeff_ne_zero.mpr ht0) ?_
     rw [ne_eq, Multiset.prod_eq_zero_iff, Multiset.mem_map]
@@ -151,7 +151,7 @@ theorem valuation_aeval_eq_one_of_lt (V : ValuationSubring F) (hV : ∀ c : L, a
     rw [map_mul, map_pow]
     calc V.valuation (algebraMap L F (t.coeff (j + 1))) * V.valuation g ^ (j + 1)
         ≤ 1 * V.valuation g ^ (j + 1) := by gcongr; exact valuation_algebraMap_le_one V hV _
-      _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le' hg (Nat.succ_ne_zero j)
+      _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le hg (Nat.succ_ne_zero j)
 
 theorem valuation_aeval_eq_one_of_sub_lt (V : ValuationSubring F)
     (hV : ∀ c : L, algebraMap L F c ∈ V) {g : F} {c : L} (hc : A.valuation c < 1)
@@ -187,8 +187,8 @@ theorem valuation_aeval_eq_one_of_sub_lt (V : ValuationSubring F)
         rw [map_mul, map_pow, map_pow]
         calc V.valuation g ^ i * V.valuation (algebraMap L F c) ^ (j - 1 - i) ≤ 1 * 1 := by
               gcongr
-              · exact pow_le_one₀ zero_le' hg1
-              · exact pow_le_one₀ zero_le' (valuation_algebraMap_le_one V hV c)
+              · exact pow_le_one₀ zero_le hg1
+              · exact pow_le_one₀ zero_le (valuation_algebraMap_le_one V hV c)
           _ = 1 := one_mul 1
       calc V.valuation (∑ i ∈ Finset.range j, g ^ i * algebraMap L F c ^ (j - 1 - i)) *
             V.valuation (g - algebraMap L F c) ≤ 1 * V.valuation (g - algebraMap L F c) := by

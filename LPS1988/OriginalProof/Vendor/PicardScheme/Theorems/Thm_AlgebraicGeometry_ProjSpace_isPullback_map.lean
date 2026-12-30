@@ -22,4 +22,3 @@ theorem AlgebraicGeometry.ProjSpace.isPullback_map (R A : Type u) [CommRing R] [
     IsPullback (ProjSpace.map R A n) (ProjSpace.π A n) (ProjSpace.π R n)
       (Spec.map (CommRingCat.ofHom (algebraMap R A))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_ProjSpace_isPullback_map.solution
 
-#print axioms AlgebraicGeometry.ProjSpace.isPullback_map

@@ -40,7 +40,7 @@ def valuationRingEquivLocalization (w : HeightOneSpectrum R) :
         (HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring (K := F) w).symm)
   let l := IsLocalization.algEquiv w.asIdeal.primeCompl W
     (Localization.AtPrime w.asIdeal)
-  refine AlgEquiv.ofRingEquiv (f := e.trans l.toRingEquiv) ?_
+  refine AlgEquiv.ofCommutes (e.trans l.toRingEquiv) ?_
   intro a
   have ha : e (algebraMap K _ a) = algebraMap R W (algebraMap K R a) := by
     apply Subtype.ext

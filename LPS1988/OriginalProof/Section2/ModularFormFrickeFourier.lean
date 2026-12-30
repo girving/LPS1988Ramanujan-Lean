@@ -104,7 +104,7 @@ theorem exists_mvPolynomial_map {ι : Type*} (K : IntermediateField ℚ ℂ) (R 
   rw [map_sum]
   ext mo'
   simp only [MvPolynomial.map_monomial, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hm
   · rfl
   · rw [MvPolynomial.notMem_support_iff] at hm; exact hm.symm

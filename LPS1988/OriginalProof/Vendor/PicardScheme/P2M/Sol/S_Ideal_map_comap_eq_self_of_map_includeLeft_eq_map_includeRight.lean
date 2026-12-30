@@ -10,6 +10,7 @@ module
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -198,4 +199,3 @@ theorem solution
   Ideal.map_comap_eq_self_of_descentCondition I hI
 
 
-#print axioms P2MW.S_Ideal_map_comap_eq_self_of_map_includeLeft_eq_map_includeRight.solution

@@ -148,4 +148,3 @@ theorem solution
   Ws14MiracleFlat.main R S hfib hdim
 
 
-#print axioms P2MW.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero.solution

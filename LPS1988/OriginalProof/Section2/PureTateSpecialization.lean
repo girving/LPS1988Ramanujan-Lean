@@ -77,4 +77,3 @@ theorem aeval_eq_zero_of_geometric_kernel_counts
 
 end LPS1988.OriginalProof.Section2.PureTateSpecialization
 
-#print axioms LPS1988.OriginalProof.Section2.PureTateSpecialization.aeval_eq_zero_of_geometric_kernel_counts

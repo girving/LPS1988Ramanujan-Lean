@@ -622,4 +622,3 @@ theorem solution
       Scheme.Modules.zeroSchemeIdeal (Scheme.Modules.pullbackSection F s) :=
   ZeroSchemeBC.comap_zeroSchemeIdeal_eq F s hM
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal.solution

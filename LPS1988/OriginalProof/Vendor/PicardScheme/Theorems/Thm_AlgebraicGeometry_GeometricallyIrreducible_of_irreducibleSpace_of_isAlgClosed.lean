@@ -21,4 +21,3 @@ theorem AlgebraicGeometry.GeometricallyIrreducible.of_irreducibleSpace_of_isAlgC
     (f : X ⟶ Spec (CommRingCat.of k)) [IrreducibleSpace X] :
     GeometricallyIrreducible f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed.solution
 
-#print axioms AlgebraicGeometry.GeometricallyIrreducible.of_irreducibleSpace_of_isAlgClosed

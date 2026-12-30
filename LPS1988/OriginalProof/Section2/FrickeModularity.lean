@@ -10,6 +10,7 @@ and local kernel evidence are retained in external-audit/adapter-v0.14/fricke-mo
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LevelNFunctionRing
 public import LPS1988.OriginalProof.Section2.FrickeIndexAction
 public import Mathlib.Tactic.LinearCombination

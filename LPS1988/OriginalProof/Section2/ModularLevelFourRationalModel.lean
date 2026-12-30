@@ -76,5 +76,3 @@ theorem fourValue_model :
   fourValue_jZero_jTwo _ RatFunc.X_ne_zero (X_sub_one_ne_zero K)
 
 end ModularCurve.LevelFour
-#print axioms ModularCurve.LevelFour.transcendental_jZero_X
-#print axioms ModularCurve.LevelFour.finrank_jZero_X_le

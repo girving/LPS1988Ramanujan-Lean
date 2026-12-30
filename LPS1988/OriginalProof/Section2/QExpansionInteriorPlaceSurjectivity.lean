@@ -8,6 +8,7 @@ Exact supplier sources retained in verification/resume-work/torsion/reduction-up
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.HolomorphicQuotientIntegralOverJ
 public import LPS1988.OriginalProof.Section2.IntegralIntermediateField
 public import LPS1988.OriginalProof.Section2.QExpansionComplexPlaces
@@ -187,8 +188,8 @@ theorem qL_ne_zero [hT : Fact (ModularGroup.T ∈ Γ)] {k : ℤ} (f : ModularFor
 
 theorem H_ne_zero : H Γ ≠ 0 := by
   intro h
-  have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
-  exact H_apply_ne_zero Γ I (by simpa using this)
+  have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) UpperHalfPlane.I) h
+  exact H_apply_ne_zero Γ UpperHalfPlane.I (by simpa using this)
 
 theorem qL_G : qL Γ (G Γ) =
     ((qExpansion 1 (ModularForm.E₄ : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) ^ 3 := by
@@ -224,7 +225,7 @@ theorem isBoundedUnder_realizeOf_jqModC [hT : Fact (ModularGroup.T ∈ Γ)] (τ 
   exact hbd.mono nhdsWithin_le_nhds
 
 theorem coe_ne_zero {k : ℤ} (h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) (hh : h ≠ 0) :
-    (h : ℍ → ℂ) ≠ 0 := fun e => hh ((ModularForm.coe_eq_zero_iff h).mp e)
+    (h : ℍ → ℂ) ≠ 0 := fun e => hh (ModularForm.coe_eq_zero_iff.mp e)
 
 theorem eventually_ne_zero {k : ℤ} (h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) (hh : h ≠ 0)
     (τ : ℍ) : ∀ᶠ z in 𝓝[≠] τ, (h : ℍ → ℂ) z ≠ 0 := by

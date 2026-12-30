@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.FunctionField
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Basic.NNReal.Defs
 
 @[expose] public section
 set_option maxHeartbeats 1200000

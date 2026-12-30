@@ -91,4 +91,3 @@ theorem solution
 end
 
 
-#print axioms P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_flat_of_isFinite.solution

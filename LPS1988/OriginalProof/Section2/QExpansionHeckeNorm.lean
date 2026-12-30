@@ -365,4 +365,3 @@ theorem qExpand_norm_beta_top (M : ℕ) [NeZero M] (p : ℕ) [Fact p.Prime]
   exact hn
 end ModularCurve.HeckeCorrespondence
 
-#print axioms ModularCurve.HeckeCorrespondence.qExpand_norm_beta_top

@@ -32,4 +32,3 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.dual
     AlgebraicGeometry.Scheme.Modules.IsInvertible (AlgebraicGeometry.Scheme.Modules.dual L) ∧
       Nonempty (L ⊗ AlgebraicGeometry.Scheme.Modules.dual L ≅ 𝟙_ X.Modules) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.IsInvertible.dual

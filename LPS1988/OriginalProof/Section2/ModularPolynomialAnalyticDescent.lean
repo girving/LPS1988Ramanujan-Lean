@@ -62,5 +62,4 @@ theorem sourceTheorem (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : (Cyclotomi
 end
 
 alias _root_.ModularCurve.PhiGen.mem_adjoin_jq_of_phiGenDescends := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.mem_adjoin_jq_of_phiGenDescends
 

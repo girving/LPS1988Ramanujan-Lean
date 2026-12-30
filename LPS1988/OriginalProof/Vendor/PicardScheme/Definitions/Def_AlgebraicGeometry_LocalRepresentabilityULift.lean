@@ -7,8 +7,38 @@ TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 Mathematical body initially retained verbatim; import paths and visibility adapted.
 -/
 module
+public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import Mathlib.AlgebraicGeometry.Sites.Representability
 public import Mathlib.Tactic
+public import Aesop.Main
+public import Mathlib.AlgebraicGeometry.GluingOneHypercover
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Measurability.Init
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -188,7 +218,7 @@ instance : Sheaf.IsLocallyInjective (uliftYonedaGluedToSheaf hf) where
 variable [Presheaf.IsLocallySurjective Scheme.zariskiTopology (Sigma.desc f)]
 
 instance : IsIso (uliftYonedaGluedToSheaf hf) := by
-  rw [← Sheaf.isLocallyBijective_iff_isIso (uliftYonedaGluedToSheaf hf)]
+  rw [← CategoryTheory.Sheaf.isLocallyBijective_iff_isIso (uliftYonedaGluedToSheaf hf)]
   constructor <;> infer_instance
 
 noncomputable def uliftYonedaIsoSheaf :
@@ -210,4 +240,3 @@ end Scheme
 end AlgebraicGeometry
 
 
-#print axioms AlgebraicGeometry.Scheme.LocalRepresentabilityULift.isRepresentable

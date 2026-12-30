@@ -5,9 +5,13 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_ProjSpace_isPullback_map.lean
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
+import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpace
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -137,7 +141,7 @@ theorem exponent_inj (N : ℕ) :
 
   refine DFunLike.ext _ _ fun k => ?_
   have := DFunLike.congr_fun h k.1
-  simp only [Finsupp.add_apply, Finsupp.single_apply, if_neg (Ne.symm k.2), add_zero,
+  simp only [Finsupp.add_apply, Finsupp.single_apply, if_neg k.2, add_zero,
     Finsupp.mapDomain_apply_of_injective Subtype.val_injective] at this
   exact this
 
@@ -216,10 +220,12 @@ theorem aeval_ratio_injective :
       AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hcoef
     rw [Finset.sum_congr rfl (fun d _ => if_congr
       ⟨fun h => exponent_inj n j N h, fun h => h ▸ rfl⟩ rfl rfl),
-      Finset.sum_ite_eq' p.support d₀ (fun d => p.coeff d), if_pos hd₀] at hcoef
+      Finset.sum_ite_eq p.support d₀ (fun d => p.coeff d), if_pos hd₀] at hcoef
     exact hcoef.trans rfl
   · exact (MvPolynomial.notMem_support_iff.mp hd₀).trans rfl
 
+attribute [-instance] HomogeneousLocalization.instSMul HomogeneousLocalization.instAdd HomogeneousLocalization.instMul in
+set_option backward.isDefEq.respectTransparency false in
 def awayChartEquiv :
     MvPolynomial {k // k ≠ j} S ≃ₐ[S] Away 𝒜S (MvPolynomial.X j) :=
   AlgEquiv.ofBijective
@@ -232,6 +238,7 @@ def awayChartEquiv :
       · exact ratio_self S n k ▸ one_mem _
       · exact ⟨MvPolynomial.X ⟨k, hk⟩, MvPolynomial.aeval_X _ _⟩⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem awayChartEquiv_X (k : {k // k ≠ j}) :
     (awayChartEquiv (S := S) n j) (MvPolynomial.X k)
       = ratio S n j k.1 :=
@@ -274,6 +281,7 @@ theorem scalarRTensor_one_tmul {σ : Type*} [DecidableEq σ] (a : A) :
     Algebra.TensorProduct.comm_tmul, MvPolynomial.algebraTensorAlgEquiv_tmul, map_one,
     MvPolynomial.smul_eq_C_mul, mul_one]
 
+attribute [-instance] HomogeneousLocalization.instSMul HomogeneousLocalization.instAdd HomogeneousLocalization.instMul in
 theorem awayMapX_chart_compat :
     (awayMapXₐ R A n j).comp
         (awayChartEquiv (S := R) n j).toAlgHom
@@ -290,6 +298,7 @@ theorem awayMapX_chart_compat :
   rw [awayMapX_ratio]
   exact (awayChartEquiv_X (S := A) n j k).symm
 
+attribute [-instance] HomogeneousLocalization.instSMul HomogeneousLocalization.instAdd HomogeneousLocalization.instMul in
 def awayMvPolyBaseChangeEquiv :
     (Away 𝒜R (MvPolynomial.X j)) ⊗[R] A ≃+* Away 𝒜A (MvPolynomial.X j) := by
   classical
@@ -555,4 +564,3 @@ theorem solution (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] (n : ℕ
 
 end
 
-#print axioms P2MW.S_AlgebraicGeometry_ProjSpace_isPullback_map.solution

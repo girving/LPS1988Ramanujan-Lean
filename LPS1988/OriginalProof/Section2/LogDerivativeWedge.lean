@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
@@ -322,8 +323,8 @@ theorem fderiv_Φ_div {z : ℂ} (hz : z ∈ ball a r) (hza : z ≠ a) (w : ℂ) 
     filter_upwards [isOpen_ball.mem_nhds hz] with w hw using hΦ w hw
   have hΦd : HasFDerivAt Φ _ z := hmodel.congr_of_eventuallyEq hev
   rw [hΦd.fderiv, hΦ z hz, fderiv_Ψ_eq hΨ hΨ1 hΨa hz]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul]
+  simp only [_root_.add_apply, _root_.smul_apply,
+    one_apply_eq_self, smul_eq_mul]
   have hp' : (z - a) ^ (n - 1) = (z - a) ^ n / (z - a) := by
     rw [zpow_sub_one₀ hd, div_eq_mul_inv]
   rw [hp']

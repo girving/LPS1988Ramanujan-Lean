@@ -13,6 +13,7 @@ module
 public import LPS1988.OriginalProof.Section2.SeparablePoleBasis
 public import LPS1988.OriginalProof.Section2.AdelicSpecialtyIndex
 public import Mathlib.Data.Int.LeastGreatest
+public import Mathlib.Order.Int.LeastGreatest
 
 /-! # Reached genus and Riemann inequality over perfect constants
 

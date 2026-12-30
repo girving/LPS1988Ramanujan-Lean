@@ -41,4 +41,3 @@ theorem fullPackage_of_isAlgClosed
   rw [hn, Nat.cast_mul, hp, zero_mul]
 
 end ModularCurve
-#print axioms ModularCurve.fullPackage_of_isAlgClosed

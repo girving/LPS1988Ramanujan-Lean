@@ -167,7 +167,7 @@ theorem F_replicate (r : ℕ) (h : ℝ) :
 
 theorem one_apply_of_ne {v : ℝ} (hv : v ≠ 0) : (1 : AddMonoidAlgebra ℂ ℝ) v = 0 := by
   rw [AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single, Finsupp.single_apply,
-    if_neg (Ne.symm hv)]
+    if_neg hv]
 
 theorem one_apply_zero : (1 : AddMonoidAlgebra ℂ ℝ) 0 = 1 := by
   rw [AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_pos rfl]
@@ -391,7 +391,7 @@ theorem chi_apply (u : Multiset ℂˣ) (μ : ℂˣ) : chi u μ = (u.count μ : �
       MonoidAlgebra.coeff_single, Finsupp.single_apply]
     by_cases hz : z = μ
     · subst hz; simp [add_comm]
-    · rw [if_neg hz, if_neg (Ne.symm hz)]; simp
+    · rw [if_neg (Ne.symm hz), if_neg (Ne.symm hz)]; simp
 
 theorem support_chi (u : Multiset ℂˣ) : ∀ μ ∈ (chi u).coeff.support, μ ∈ u := by
   classical
@@ -569,5 +569,4 @@ theorem sourceTheorem
   P2mRigid.filter_ne_zero_eq s t c hc ht h
 
 alias _root_.Multiset.filter_ne_zero_eq_of_forall_prod_one_sub_pow_eq := sourceTheorem
-#print axioms _root_.Multiset.filter_ne_zero_eq_of_forall_prod_one_sub_pow_eq
 

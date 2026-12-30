@@ -8,6 +8,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.CurvePicardGeometricCube
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_geometricallyConnected
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse
+public import Mathlib.Algebra.Order.Star.Int
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -204,4 +205,3 @@ end LPS1988.OriginalProof.Vendor.PicardScheme.SymmetricPower
 
 end
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.SymmetricPower.nonempty_pullback_zpow_iso_tensorPow_of_symmetric_of_curvePicard

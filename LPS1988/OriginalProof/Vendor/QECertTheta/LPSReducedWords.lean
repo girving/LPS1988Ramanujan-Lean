@@ -646,6 +646,7 @@ theorem coeff_lpsReducedWordElement
     Finsupp.finsetSum_apply]
   simp only [MonoidAlgebra.coeff_single, Finsupp.single_apply]
   rw [Finset.sum_boole]
+  simp only [eq_comm]
 
 /-- Reduced words of length `n` that close at the identity in the finite LPS
 Cayley graph. -/

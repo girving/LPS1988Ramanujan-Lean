@@ -8,6 +8,8 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 -/
 module
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 set_option maxHeartbeats 1200000

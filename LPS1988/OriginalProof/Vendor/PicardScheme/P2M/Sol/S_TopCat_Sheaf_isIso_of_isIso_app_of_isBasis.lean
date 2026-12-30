@@ -9,6 +9,7 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -33,4 +34,3 @@ theorem solution {C : Type u} [Category.{v} C] {X : TopCat.{w}}
     exact h i.unop
   exact Functor.IsCoverDense.iso_of_restrict_iso φ this
 
-#print axioms P2MW.S_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis.solution

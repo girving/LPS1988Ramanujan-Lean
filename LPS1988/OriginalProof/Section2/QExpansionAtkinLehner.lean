@@ -92,4 +92,3 @@ theorem exists_atkinLehner_top (M : ℕ) [NeZero M] (p : ℕ) [Fact p.Prime]
 
 end ModularCurve.HeckeCorrespondence
 
-#print axioms ModularCurve.HeckeCorrespondence.exists_atkinLehner_top

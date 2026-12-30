@@ -9,6 +9,7 @@ this project's actual Fricke generators and proved Fourier coefficient field.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.LevelOneJCoefficientPrinciple
 public import LPS1988.OriginalProof.Section2.FrickeIndexAction
 

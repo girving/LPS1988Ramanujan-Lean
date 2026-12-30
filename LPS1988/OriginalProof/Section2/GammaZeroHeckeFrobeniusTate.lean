@@ -83,5 +83,3 @@ theorem gammaZero_tate_quadratic_end
 
 end ModularCurve.HeckeReduction
 
-#print axioms ModularCurve.HeckeReduction.gammaZero_tate_quadratic
-#print axioms ModularCurve.HeckeReduction.gammaZero_tate_quadratic_end

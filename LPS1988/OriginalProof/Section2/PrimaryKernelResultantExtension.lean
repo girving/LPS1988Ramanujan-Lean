@@ -49,7 +49,7 @@ theorem natCard_primaryComponent_eq_pow :
   rw [Finsupp.single_apply]
   by_cases hr : ℓ = r
   · subst hr; simp
-  · rw [if_neg hr]
+  · rw [if_neg (Ne.symm hr)]
     by_cases hrp : r.Prime
     · apply Nat.factorization_eq_zero_of_not_dvd
       intro hdvd
@@ -547,5 +547,4 @@ theorem sourceTheorem
   ⟨P2mLGlue.clause_one T ℓ P hP R hℓ h G hG, P2mLGlue.clause_two T ℓ P hP R hℓ h G hG⟩
 
 alias _root_.AddCommGroup.natCard_primaryComponent_ker_aeval_of_forall_natCard_ker_aeval_eq_natAbs_resultant := sourceTheorem
-#print axioms _root_.AddCommGroup.natCard_primaryComponent_ker_aeval_of_forall_natCard_ker_aeval_eq_natAbs_resultant
 

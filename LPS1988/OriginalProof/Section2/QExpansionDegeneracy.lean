@@ -7,6 +7,7 @@ Group conjugation and integral level raising adapt the fixed commit
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.QExpansionJacobian
 public import LPS1988.OriginalProof.Section2.LaurentQExpansion
 public import LPS1988.OriginalProof.Vendor.TianyiHecke.HeckeOperator
@@ -162,7 +163,7 @@ theorem coeff_qExpansion_levelRaise {k : ℤ}
   rw [levelRaise_apply]
   have hq : Function.Periodic.qParam 1 ((ModularForm.heckeDiagMatrix ℓ • τ : ℍ) : ℂ) =
       Function.Periodic.qParam 1 τ ^ ℓ := by
-    simp only [Function.Periodic.qParam, ← Complex.exp_nat_mul,
+    simp only [Function.Periodic.qParam, ← Complex.exp_natCast_mul,
       ModularForm.coe_heckeDiagMatrix_smul (NeZero.ne ℓ)]
     congr 1
     push_cast

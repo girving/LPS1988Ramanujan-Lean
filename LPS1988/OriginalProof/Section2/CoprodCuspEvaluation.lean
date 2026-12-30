@@ -65,7 +65,7 @@ theorem edgeChainHom_genAt_apply (g : Gp) (e : X H) :
         - (if cusp H e = cusp H (g : X H) then 1 else 0) := by
   rw [edgeChainHom_genAt_raw]
   simp only [Finsupp.coe_sub, Finsupp.finsetSum_apply, Pi.sub_apply,
-    Finsupp.single_apply, Finset.sum_sub_distrib]
+    Finsupp.single_apply, Finset.sum_sub_distrib, eq_comm (a := e)]
   rw [sum_enum_succ H g (fun x => if x = e then (1 : ℤ) else 0), sum_ite_enum_eq]
   congr 1
   calc ∑ j ∈ Finset.range (wd H (g : X H)),

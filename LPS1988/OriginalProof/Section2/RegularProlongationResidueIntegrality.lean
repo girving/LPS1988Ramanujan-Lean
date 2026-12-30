@@ -104,5 +104,4 @@ theorem sourceTheorem
   exact heqbar
 
 alias _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.isIntegral_adjoin_residue_of_exists_monic_bivariate_eval_eq_zero := sourceTheorem
-#print axioms _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.isIntegral_adjoin_residue_of_exists_monic_bivariate_eval_eq_zero
 

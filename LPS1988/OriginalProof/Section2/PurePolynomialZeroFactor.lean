@@ -89,4 +89,3 @@ theorem exists_zero_factor_of_kernel_counts
 
 end LPS1988.OriginalProof.Section2.PurePolynomialZeroFactor
 
-#print axioms LPS1988.OriginalProof.Section2.PurePolynomialZeroFactor.exists_zero_factor_of_kernel_counts

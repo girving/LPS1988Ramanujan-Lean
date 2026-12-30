@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.Regular.IsSMulRegular
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Ideal.Prime
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -51,4 +52,3 @@ theorem solution {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (
   · exact h₁ hp
   · exact h₂ hp
 
-#print axioms P2MW.S_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular.solution

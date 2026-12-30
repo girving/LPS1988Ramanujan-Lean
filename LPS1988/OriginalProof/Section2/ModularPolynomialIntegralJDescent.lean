@@ -311,15 +311,12 @@ open LPS1988.OriginalProof.Section2.ModularPolynomialIntegralJDescent.Source.Mod
 end
 open LPS1988.OriginalProof.Section2.ModularPolynomialIntegralJDescent.Source.ModularCurve.PhiGen LPS1988.OriginalProof.Section2.ModularPolynomialIntegralJDescent.Source.ModularCurve
 
-#print axioms ModularCurve.PhiGen.aeval_jq_intCoeffs_descent
 
 open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.ModularPolynomialIntegralJDescent.Source.ModularCurve _root_.ModularCurve.PhiGen _root_.LPS1988.OriginalProof.Section2.ModularPolynomialIntegralJDescent.Source.ModularCurve.PhiGen in
 
 theorem sourceTheorem (P : Polynomial ℚ) (hP : IntCoeffs (Polynomial.aeval jq P)) (k : ℕ) : ∃ z : ℤ, P.coeff k = (z : ℚ) :=
   ModularCurve.PhiGen.aeval_jq_intCoeffs_descent P hP k
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.aeval_jq_intCoeffs_descent := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.aeval_jq_intCoeffs_descent
 

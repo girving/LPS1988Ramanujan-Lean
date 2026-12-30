@@ -275,5 +275,4 @@ theorem sourceTheorem
     exact ⟨fun a => ⟨g a, hgA a (Finset.mem_univ a)⟩, hgsum⟩
 
 alias _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_basis_mem_integers_piResidue_linearIndependent_of_sum_finrank_eq := sourceTheorem
-#print axioms _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_basis_mem_integers_piResidue_linearIndependent_of_sum_finrank_eq
 

@@ -35,4 +35,3 @@ theorem AlgebraicGeometry.Scheme.Modules.projective_sections_of_locallyTrivial
     Module.Projective Γ(X, U.1) Γ(M, U.1) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial.solution
 
 
-#print axioms AlgebraicGeometry.Scheme.Modules.projective_sections_of_locallyTrivial

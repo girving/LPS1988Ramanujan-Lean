@@ -5,6 +5,7 @@ Full proof retained; exact upstream blob is recorded in modular-degree/manifest.
 -/
 module
 
+import Mathlib.Algebra.GCDMonoid.FinsetLemmas
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import Mathlib.NumberTheory.Bernoulli
 public import Mathlib.Data.Rat.Lemmas
@@ -164,6 +165,5 @@ theorem sourceTheorem {ℓ : ℕ} [Fact ℓ.Prime] (hℓ5 : 5 ≤ ℓ) :
     ¬ (ℓ : ℤ) ∣ (bernoulli (ℓ - 1)).num :=
   ModularCurve.StarBank.eisInt_not_dvd_num hℓ5
 
-#print axioms sourceTheorem
 
 end LPS1988.OriginalProof.Section2.EisensteinBernoulliNumerator.Source

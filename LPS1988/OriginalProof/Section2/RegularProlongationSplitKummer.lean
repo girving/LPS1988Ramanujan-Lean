@@ -629,5 +629,4 @@ theorem sourceTheorem
   exact lift_residue_incl R (O' i) (hO'comap i) (hf1 i) (he1 i) y
 
 alias _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_prolongation_of_card_roots_eq := sourceTheorem
-#print axioms _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_prolongation_of_card_roots_eq
 

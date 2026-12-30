@@ -9,6 +9,7 @@ TianyiPeng/fermats-last-theorem, commit
 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 
+import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Vendor.TianyiPeriods.Basic
 public import Mathlib.Analysis.Complex.HasPrimitives
 public import Mathlib.Analysis.Complex.RemovableSingularity

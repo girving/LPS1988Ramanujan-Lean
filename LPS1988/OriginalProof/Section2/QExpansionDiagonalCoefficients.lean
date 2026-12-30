@@ -75,7 +75,7 @@ theorem qCoeff_comp_smul {F : ℍ → ℂ} (hper : Periodic (F ∘ ofComplex) 1)
   have hsum : ∀ τ : ℍ, HasSum (fun m ↦ c m • Periodic.qParam 1 τ ^ m) (G τ) := by
     intro τ
     have hq : Periodic.qParam 1 ((heckeDiagMatrix d • τ : ℍ) : ℂ) = Periodic.qParam 1 τ ^ d := by
-      simp only [Periodic.qParam, ← Complex.exp_nat_mul, coe_heckeDiagMatrix_smul hd]
+      simp only [Periodic.qParam, ← Complex.exp_natCast_mul, coe_heckeDiagMatrix_smul hd]
       congr 1
       push_cast
       ring
@@ -118,4 +118,3 @@ theorem ModularFormClass.qCoeff_comp_heckeDiagMatrix_smul
       if d ∣ n then (qExpansion 1 f).coeff (n / d) else 0 :=
   UpperHalfPlane.DegeneracyQExp.qCoeff_comp_smul_of_modularFormClass f hΓ hd n
 
-#print axioms ModularFormClass.qCoeff_comp_heckeDiagMatrix_smul

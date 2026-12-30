@@ -14,6 +14,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Properties
+public import Mathlib.Tactic.Lemma
 
 @[expose] public section
 set_option maxHeartbeats 1200000

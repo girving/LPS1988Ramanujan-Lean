@@ -58,4 +58,3 @@ theorem ModularCurve.exists_isIntegralQExp_smul_of_ratCast_qExpansion
   have : ((D : ℂ) • (⇑f : ℍ → ℂ)) = ⇑((D : ℂ) • f) := by rw [IsGLPos.coe_smul]
   rw [this, ← ModularForm.qExpansion_smul one_pos (X1BoundedDenominators.one_mem_strictPeriods M)]
   rfl
-#print axioms ModularCurve.exists_isIntegralQExp_smul_of_ratCast_qExpansion

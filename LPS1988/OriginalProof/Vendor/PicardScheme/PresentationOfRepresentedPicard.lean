@@ -31,4 +31,3 @@ theorem presentation_of_represented_picard_with_degree
 
 end LPS1988.OriginalProof.PicardFrobenius
 end
-#print axioms LPS1988.OriginalProof.PicardFrobenius.presentation_of_represented_picard_with_degree

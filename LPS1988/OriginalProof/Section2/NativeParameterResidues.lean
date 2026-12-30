@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 public import LPS1988.OriginalProof.Section2.CompletionParameterResidues
+public import LPS1988.OriginalProof.Section2.TateResidueDerivation
 
 /-! # Native differential residues in every local parameter
 

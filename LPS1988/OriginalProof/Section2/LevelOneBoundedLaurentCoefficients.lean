@@ -203,5 +203,4 @@ theorem sourceTheorem {F : UpperHalfPlane → ℂ} {c : ℕ → ℂ} (hF : ∀ �
 end
 
 alias _root_.ModularCurve.coeff_eq_zero_of_hasSum_of_slash_invariant := sourceTheorem
-#print axioms _root_.ModularCurve.coeff_eq_zero_of_hasSum_of_slash_invariant
 

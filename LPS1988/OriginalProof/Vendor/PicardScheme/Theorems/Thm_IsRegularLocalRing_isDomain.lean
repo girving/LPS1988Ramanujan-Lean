@@ -21,4 +21,3 @@ theorem IsRegularLocalRing.isDomain (R : Type*) [CommRing R] [IsRegularLocalRing
     IsDomain R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_isDomain.solution
 
 
-#print axioms IsRegularLocalRing.isDomain

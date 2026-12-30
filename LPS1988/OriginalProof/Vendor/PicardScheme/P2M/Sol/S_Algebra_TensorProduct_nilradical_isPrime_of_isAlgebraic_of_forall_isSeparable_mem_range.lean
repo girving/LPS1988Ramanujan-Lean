@@ -5,9 +5,9 @@ Pinned source: P2M/Sol/S_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isSeparable_mem_range
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Algebra.Lie.OfAssociative
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -119,4 +119,3 @@ theorem solution
     (nilradical (L ⊗[K] Ω)).IsPrime :=
   P2mGeomIrred.main hsc
 
-#print axioms P2MW.S_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range.solution

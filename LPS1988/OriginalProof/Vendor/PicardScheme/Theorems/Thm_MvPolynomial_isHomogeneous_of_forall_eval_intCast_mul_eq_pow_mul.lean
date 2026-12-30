@@ -30,4 +30,3 @@ theorem MvPolynomial.isHomogeneous_of_forall_eval_intCast_mul_eq_pow_mul
 
 end LPS1988.OriginalProof.Vendor.PicardScheme.NativePureInterfaces
 
-#print axioms LPS1988.OriginalProof.Vendor.PicardScheme.NativePureInterfaces.MvPolynomial.isHomogeneous_of_forall_eval_intCast_mul_eq_pow_mul

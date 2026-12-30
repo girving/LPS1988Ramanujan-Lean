@@ -5,7 +5,6 @@ Pinned source: P2M/Sol/S_ProjSpaceCech_GradedModule_finite_cohomology_pi_FD.lean
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_ProjSpaceCech_GradedModule_nonempty_HEquiv_pi
@@ -40,4 +39,3 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) {ι : Type} [Fintype ι] (d
 
 end
 
-#print axioms P2MW.S_ProjSpaceCech_GradedModule_finite_cohomology_pi_FD.solution

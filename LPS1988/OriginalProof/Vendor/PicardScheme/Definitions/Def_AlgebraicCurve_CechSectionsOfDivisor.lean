@@ -9,6 +9,9 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_Repartitions
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import LPS1988.OriginalProof.Section2.AlgebraicCurveCohomology
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -175,7 +178,7 @@ open Classical in
 
 def offChartIndicator (S : Set (Place K F)) : ↥(repartitions K F) :=
   ⟨fun v => if v ∈ S then 0 else 1, mem_repartitions_of_finite (by
-    convert Set.finite_empty
+    convert Set.finite_empty using 1
     ext v
     simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_not]
     split_ifs <;> simp)⟩

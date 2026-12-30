@@ -81,13 +81,13 @@ theorem exists_common {x y : F} (hx : x ∈ carrier' A' R) (hy : y ∈ carrier' 
   rcases le_total (A.valuation b) (A.valuation a) with hle | hle
   ·
     have hba : b / a ∈ A := by
-      rw [← A.valuation_le_one_iff, map_div₀]; exact div_le_one_of_le₀ hle zero_le'
+      rw [← A.valuation_le_one_iff, map_div₀]; exact div_le_one_of_le₀ hle zero_le
     refine ⟨b, hb, ?_, hby⟩
     have : b • x = (b / a) • (a • x) := by
       rw [smul_smul, div_mul_cancel₀ b ha0]
     rw [this]; exact smul_mem_of_mem R hba hax
   · have hab : a / b ∈ A := by
-      rw [← A.valuation_le_one_iff, map_div₀]; exact div_le_one_of_le₀ hle zero_le'
+      rw [← A.valuation_le_one_iff, map_div₀]; exact div_le_one_of_le₀ hle zero_le
     refine ⟨a, ha, hax, ?_⟩
     have : a • y = (a / b) • (b • y) := by
       rw [smul_smul, div_mul_cancel₀ a hb0]
@@ -312,7 +312,7 @@ theorem exists_normalize (P : L[X]) (hP : P ≠ 0) :
     by_cases hj : j < P.natDegree + 1
     · exact hmax j (Finset.mem_range.mpr hj)
     · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), map_zero]
-      exact zero_le'
+      exact zero_le
   set c := P.coeff d with hc
   have hc0 : c ≠ 0 := by
     intro h0

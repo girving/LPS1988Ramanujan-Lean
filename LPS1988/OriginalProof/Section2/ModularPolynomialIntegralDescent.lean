@@ -249,8 +249,6 @@ open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.ModularPolynomial
 theorem sourceTheorem {K : Type*} [Field K] [Algebra ℚ K] {ℓ : ℕ} [hℓ : Fact (Nat.Prime ℓ)] {ζ : Kˣ} {c : ℕ → LaurentSeries ℚ} (hc : PhiGenDescends ℓ ζ c) (hζ1 : ζ ^ ℓ = 1) (k : ℕ) : IntCoeffs (c k) :=
   ModularCurve.PhiGen.PhiGenDescends.intCoeffs hc hζ1 k
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.PhiGenDescends.intCoeffs := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.PhiGenDescends.intCoeffs
 

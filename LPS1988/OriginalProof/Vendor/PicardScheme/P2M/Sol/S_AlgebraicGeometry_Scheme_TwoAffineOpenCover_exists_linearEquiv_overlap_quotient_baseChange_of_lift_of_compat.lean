@@ -285,4 +285,3 @@ theorem solution
       exact hrbc1 _
     rw [he1, he2, he3, he4]
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_overlap_quotient_baseChange_of_lift_of_compat.solution

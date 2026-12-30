@@ -5,9 +5,9 @@ Pinned source: P2M/Sol/S_RingTheory_Sequence_isWeaklyRegular_of_free.lean
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free_aux
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.RingTheory.TotallySplit
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -24,4 +24,3 @@ theorem solution {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Modul
   have : Nontrivial R := Module.nontrivial R M
   rw [b.repr.isWeaklyRegular_congr, RingTheory.Sequence.isWeaklyRegular_of_free_aux]
 
-#print axioms P2MW.S_RingTheory_Sequence_isWeaklyRegular_of_free.solution

@@ -432,14 +432,14 @@ theorem exists_common {M N : Subalgebra A F} {x y : F}
   have hb0 := ne_zero_of_valuation_eq_one hb
   rcases le_total (A.valuation b) (A.valuation a) with hle | hle
   · have hba : b / a ∈ A := by
-      rw [← A.valuation_le_one_iff, map_div₀]; exact div_le_one_of_le₀ hle zero_le'
+      rw [← A.valuation_le_one_iff, map_div₀]; exact div_le_one_of_le₀ hle zero_le
     refine ⟨b, hbA, hb, ?_, hby⟩
     have : b • x = (⟨b / a, hba⟩ : A) • (a • x) := by
       rw [Algebra.smul_def (⟨b / a, hba⟩ : A), algebraMap_A_eq, ← Algebra.smul_def, smul_smul,
         div_mul_cancel₀ b ha0]
     rw [this]; exact M.smul_mem hax _
   · have hab : a / b ∈ A := by
-      rw [← A.valuation_le_one_iff, map_div₀]; exact div_le_one_of_le₀ hle zero_le'
+      rw [← A.valuation_le_one_iff, map_div₀]; exact div_le_one_of_le₀ hle zero_le
     refine ⟨a, haA, ha, hax, ?_⟩
     have : a • y = (⟨a / b, hab⟩ : A) • (b • y) := by
       rw [Algebra.smul_def (⟨a / b, hab⟩ : A), algebraMap_A_eq, ← Algebra.smul_def, smul_smul,
@@ -643,7 +643,7 @@ theorem exists_smul_of_valuation₁_lt [Nonempty ι] {g w : F} (hw : w ∈ Sg R 
   have hmem : ∀ i, c₀ • w ∈ (R i).integers := fun i => by
     have hq : c₀ / c i ∈ A := by
       rw [← A.valuation_le_one_iff, map_div₀]
-      exact div_le_one_of_le₀ (hmin i (Finset.mem_univ _)) zero_le'
+      exact div_le_one_of_le₀ (hmin i (Finset.mem_univ _)) zero_le
     have : c₀ • w = (c₀ / c i) • (c i • w) := by rw [smul_smul, div_mul_cancel₀ _ (hc0 i)]
     rw [this, Algebra.smul_def]
     exact mul_mem (constant_mem_integers (R i) hq) (hcw i)

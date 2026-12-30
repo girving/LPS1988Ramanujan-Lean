@@ -211,9 +211,8 @@ theorem linearIndependent_pow_mul (ht : t ∈ F₀) (htr : Transcendental ℚ t)
   · simpa using hco
   · intro q _ hqp
     by_cases h2 : q.2 = p.2
-    · rw [if_pos h2, coeff_monomial, if_neg]
-      intro h1
-      exact hqp (Prod.ext h1 h2)
+    · rw [if_pos h2, coeff_monomial]
+      exact Finsupp.single_eq_of_ne fun h1 => hqp (Prod.ext h1.symm h2)
     · rw [if_neg h2, coeff_zero]
   · intro hpS
     exact absurd hp hpS

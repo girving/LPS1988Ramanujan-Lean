@@ -3,10 +3,8 @@ Copyright 2026 Anthropic, PBC. Apache-2.0.
 Source P2M/Sol/S_AlgebraicGeometry_SmoothProperCurve_finrank_levelSet_field_of_twoChartPoleDatum.lean at 9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_isDomain_tensorProduct_sections_of_geometricallyIntegral
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_injective_aeval_tensor_of_twoChartPoleDatum
@@ -144,12 +142,14 @@ theorem finrank_quotient_tmul {R : Type u} [CommRing R] [Nontrivial R] {B : Type
     rw [this]
     exact LinearMap.lTensor_surjective L hq
   have hker : RingHom.ker θ.toRingHom = Ideal.span {(1 : L) ⊗ₜ[R] g} := by
-    have h1 : RingHom.ker θ.toRingHom = RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R L) q) := by
+    have h1 : RingHom.ker θ.toRingHom = RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R L) q).toRingHom := by
       ext z
       simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
       try rfl
-    rw [h1, Algebra.TensorProduct.lTensor_ker q hq]
-    have hkq : RingHom.ker q = Ideal.span {g} := Ideal.mk_ker
+    rw [h1]
+    refine (Algebra.TensorProduct.lTensor_ker q hq).trans ?_
+    change Ideal.map _ (RingHom.ker q.toRingHom) = _
+    have hkq : RingHom.ker q.toRingHom = Ideal.span {g} := Ideal.mk_ker
     rw [hkq, Ideal.map_span, Set.image_singleton]
     rfl
   have e₁ := Ideal.quotientKerAlgEquivOfSurjective hθ

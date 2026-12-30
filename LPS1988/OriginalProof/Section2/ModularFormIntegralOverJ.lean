@@ -96,7 +96,7 @@ noncomputable def restrict {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} (hle : Γ' ≤ �
   holo' := f.holo'
   bdd_at_cusps' hc := f.bdd_at_cusps' (hc.mono hle)
 
-@[scoped simp] lemma coe_restrict {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} (hle : Γ' ≤ Γ) {w : ℤ}
+@[scoped simp] lemma PenA.ALG.coe_restrict {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} (hle : Γ' ≤ Γ) {w : ℤ}
     (f : ModularForm Γ w) : ⇑(restrict hle f) = ⇑f := rfl
 
 lemma sigma_eq_id {A : GL (Fin 2) ℝ} (hA : A ∈ 𝒮ℒ) (c : ℂ) : σ A c = c := by
@@ -186,7 +186,7 @@ lemma Aform_apply [Fintype (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)] {w : ℤ} [�
   have hcoe : ⇑(Aform g₁ h₁ r) = ∑ i : Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1),
       ((Lagrange.basis Finset.univ (nodes (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1)) i).coeff r) •
         ⇑(ModularForm.norm 𝒮ℒ (g₁ - nodes (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1) i • h₁)) :=
-    map_sum (FunLike.coeAddMonoidHom (ModularForm _ _) UpperHalfPlane ℂ) _ _
+    map_sum (FunLike.coeAddMonoidHom (ModularForm _ _) UpperHalfPlane (fun _ ↦ ℂ)) _ _
   rw [show Aform g₁ h₁ r τ = ⇑(Aform g₁ h₁ r) τ from rfl, hcoe, Finset.sum_apply,
     coeff_eq_sum_lagrange (Pp g₁ h₁ τ) hdeg r _ (nodes_injOn _)]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -208,7 +208,7 @@ lemma Tform_apply [Fintype (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)] {K : ℕ} [�
       * (h₁ τ) ^ (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) - (r : ℕ)) := by
   show (⇑(Tform g₁ h₁ r)) τ = _
   unfold Tform
-  simp only [ModularForm.coe_mcast, ModularForm.coe_mul, ModularForm.coe_pow, coe_restrict,
+  simp only [ModularForm.coe_mcast, ModularForm.coe_mul, ModularForm.coe_pow, PenA.ALG.coe_restrict,
     Pi.mul_apply, Pi.pow_apply]
   rw [Aform_apply]
 
@@ -222,7 +222,7 @@ lemma qExpansion_Tform {K : ℕ} [𝒢.IsArithmetic] [𝒢.HasDetOne]
   unfold Tform
   rw [ModularForm.qExpansion_mcast, ModularForm.qExpansion_mul one_pos h1',
     ModularForm.qExpansion_mul one_pos h1', ModularForm.qExpansion_pow one_pos h1',
-    ModularForm.qExpansion_pow one_pos h1', coe_restrict, coe_restrict, coe_restrict]
+    ModularForm.qExpansion_pow one_pos h1', PenA.ALG.coe_restrict, PenA.ALG.coe_restrict, PenA.ALG.coe_restrict]
 
 noncomputable def Sform {K : ℕ} [𝒢.IsArithmetic] [𝒢.HasDetOne]
     (g₁ h₁ : ModularForm 𝒢 (12 * (K : ℤ))) :
@@ -236,7 +236,7 @@ lemma Sform_eq_zero [Fintype (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)] {K : ℕ} [�
     rw [Finset.card_univ, Nat.card_eq_fintype_card]
   ext τ
   have hcoe : ⇑(Sform g₁ h₁) = ∑ r : Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1),
-      ⇑(Tform g₁ h₁ r) := map_sum (FunLike.coeAddMonoidHom (ModularForm _ _) UpperHalfPlane ℂ) _ _
+      ⇑(Tform g₁ h₁ r) := map_sum (FunLike.coeAddMonoidHom (ModularForm _ _) UpperHalfPlane (fun _ ↦ ℂ)) _ _
   rw [show Sform g₁ h₁ τ = ⇑(Sform g₁ h₁) τ from rfl, hcoe, Finset.sum_apply]
   have hkv := key_vanish (Finset.univ : Finset (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ))
     (fun q => quotientFunc g₁ q τ) (fun q => quotientFunc h₁ q τ) ⟦1⟧ (Finset.mem_univ _)
@@ -292,10 +292,10 @@ theorem _root_.ModularForm.isIntegral_adjoin_qExpansion_div_discriminant_pow_of_
   set g' : ModularForm (𝒢 ⊓ 𝒮ℒ) (12 * (m : ℤ)) := restrict inf_le_left g with hg'def
   set D' : ModularForm (𝒢 ⊓ 𝒮ℒ) (12 * (m : ℤ)) := restrict inf_le_right Dsl with hD'def
   have hg'q : qExpansion 1 (g' : ℍ → ℂ) = qExpansion 1 (g : ℍ → ℂ) := by
-    rw [hg'def, coe_restrict]
+    rw [hg'def, PenA.ALG.coe_restrict]
   have hD'q : qExpansion 1 (D' : ℍ → ℂ)
       = (qExpansion 1 (ModularForm.discriminant : ℍ → ℂ)) ^ m := by
-    rw [hD'def, coe_restrict]
+    rw [hD'def, PenA.ALG.coe_restrict]
     exact hDSLq
   have hΔ0 : qExpansion 1 (ModularForm.discriminant : ℍ → ℂ) ≠ 0 := fun h0 => by
     simpa [h0] using ModularForm.discriminant_qExpansion_coeff_one
@@ -397,7 +397,7 @@ theorem _root_.ModularForm.isIntegral_adjoin_qExpansion_div_discriminant_pow_of_
     intro q τ
     induction q using Quotient.inductionOn with
     | h r =>
-      rw [quotientFunc_mk, hD'def, coe_restrict, slash_action_eqn Dsl _ (inv_mem r.2)]
+      rw [quotientFunc_mk, hD'def, PenA.ALG.coe_restrict, slash_action_eqn Dsl _ (inv_mem r.2)]
   have hnormD : ModularForm.norm 𝒮ℒ D' = ModularForm.mcast (by ring)
       (Dsl.pow (Nat.card (𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ).subgroupOf 𝒮ℒ))) := by
     ext τ

@@ -286,5 +286,4 @@ theorem sourceTheorem (ℓ : ℕ) (hℓ : ℓ.Prime) (F : UpperHalfPlane → ℂ
   ModularCurve.CosetPoly.cosetPoly_smul' ℓ hℓ F hF γ τ
 
 alias _root_.ModularCurve.cosetPoly_smul := sourceTheorem
-#print axioms _root_.ModularCurve.cosetPoly_smul
 

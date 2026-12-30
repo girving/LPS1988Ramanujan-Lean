@@ -26,4 +26,3 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.nonempty_E2I_equiv
       ∀ a b : ℕ, Nonempty (DoubleComplex.E₂I (OModulePresheaf.Leray.LerayDblCpx p πZ K K') (a + 1) b
         ≃ₗ[R] (OModulePresheaf.Leray.relHPresheaf p πZ K' b).HSucc K a) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.Leray.nonempty_E2I_equiv

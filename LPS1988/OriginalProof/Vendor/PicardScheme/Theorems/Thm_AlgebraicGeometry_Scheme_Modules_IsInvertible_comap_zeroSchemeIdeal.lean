@@ -25,4 +25,3 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.comap_zeroSchemeIdeal
     (Scheme.Modules.zeroSchemeIdeal s).comap F =
       Scheme.Modules.zeroSchemeIdeal (Scheme.Modules.pullbackSection F s) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.IsInvertible.comap_zeroSchemeIdeal

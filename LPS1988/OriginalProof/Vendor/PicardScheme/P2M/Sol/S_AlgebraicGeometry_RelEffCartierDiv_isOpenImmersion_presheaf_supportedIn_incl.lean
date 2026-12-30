@@ -7,6 +7,7 @@ public import Mathlib.AlgebraicGeometry.Sites.Representability
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
 @[expose] public section
 set_option maxHeartbeats 4000000

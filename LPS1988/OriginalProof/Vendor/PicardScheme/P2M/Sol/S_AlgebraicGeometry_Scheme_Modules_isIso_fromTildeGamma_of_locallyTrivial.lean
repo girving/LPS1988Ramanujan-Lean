@@ -34,4 +34,3 @@ theorem solution
     AlgebraicGeometry.Scheme.Modules.isLocalization_basicOpen_of_locallyTrivial M htriv
       ⟨⊤, isAffineOpen_top (Spec (.of R))⟩ g
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_locallyTrivial.solution

@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_Module_exists_twoTermComplex_kerMapBaseChange_biject
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_TwoChartCech
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_Module_exists_twoTermComplex_kerMapBaseChange_bijective_of_flat_complex
@@ -33,4 +32,3 @@ theorem Module.exists_twoTermComplex_kerMapBaseChange_bijective_of_flat_complex
       ∀ (A : Type u) [CommRing A] [Algebra R A],
         Function.Bijective (TwoChartCech.kerMapBaseChange G.d (d 0) ι0 ι1 comm A) := by p2m_exact_reverting @_root_.P2MW.S_Module_exists_twoTermComplex_kerMapBaseChange_bijective_of_flat_complex.solution
 
-#print axioms Module.exists_twoTermComplex_kerMapBaseChange_bijective_of_flat_complex

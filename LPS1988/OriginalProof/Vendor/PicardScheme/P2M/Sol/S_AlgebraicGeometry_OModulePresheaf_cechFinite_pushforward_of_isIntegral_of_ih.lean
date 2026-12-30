@@ -547,4 +547,3 @@ theorem solution
   exact OModulePresheaf.cechFinite_of_affSES_mid (OModulePresheaf.imCokerSES α).toAffSES K himα hcα
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_of_isIntegral_of_ih.solution

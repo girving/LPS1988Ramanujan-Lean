@@ -13,6 +13,9 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Category
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_AffineLimit
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.Linter.Style
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -531,4 +534,3 @@ theorem solution (R : Type u) [CommRing R] (G : (Over (Spec (CommRingCat.of R)))
     AlgebraicGeometry.AffineLimit.LFPExtend.isLocallySurjective f h⟩
 
 
-#print axioms P2MW.S_AlgebraicGeometry_AffineLimit_presheafULift_isOpenImmersion_and_isLocallySurjective_of_locallyOfFiniteType.solution

@@ -4,6 +4,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.NativeCore
 public import LPS1988.OriginalProof.Section2.PlaceApproximation
 public import LPS1988.OriginalProof.Section2.PlaceFiniteSupport
 public import LPS1988.OriginalProof.Section2.DivisorFunctionSpace
+public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 
 @[expose] public section
 p2m_native_aliases
@@ -56,10 +57,3 @@ theorem ord_algebraMap {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 end AlgebraicCurve.NativePlaceInterfaces
 
-#print axioms AlgebraicCurve.Place.exists_forall_ord_eq_finset
-#print axioms AlgebraicCurve.Place.ord_add_eq_of_lt
-#print axioms AlgebraicCurve.NativePlaceInterfaces.min_ord_le_ord_add
-#print axioms AlgebraicCurve.NativePlaceInterfaces.mem_of_ord_nonneg
-#print axioms AlgebraicCurve.NativePlaceInterfaces.ord_nonneg_of_mem
-#print axioms AlgebraicCurve.NativePlaceInterfaces.ord_neg
-#print axioms AlgebraicCurve.NativePlaceInterfaces.ord_algebraMap

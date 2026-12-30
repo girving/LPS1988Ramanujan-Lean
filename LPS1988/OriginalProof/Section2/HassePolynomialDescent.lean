@@ -415,8 +415,6 @@ theorem sourceTheorem {N : ℕ}
               * HahnSeries.ofPowerSeries ℤ ℤ ModularCurve.etaProd ^ 24) ^ N :=
   ModularCurve.StarBank.hassePolyDescent F hT h0
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.StarBank.hassePolyDescent := sourceTheorem
-#print axioms _root_.ModularCurve.StarBank.hassePolyDescent
 

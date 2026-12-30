@@ -14,6 +14,7 @@ public import LPS1988.OriginalProof.Section2.PlaceRamificationSum
 public import LPS1988.OriginalProof.Section2.PlaceAction
 public import Mathlib.Data.Finsupp.SMul
 public import Mathlib.RingTheory.Norm.Transitivity
+public import LPS1988.OriginalProof.Section2.AlgebraicCurveDivisors
 
 /-! # Principal divisors ascend through the actual finite Galois extension
 
@@ -45,7 +46,7 @@ theorem ord_algAut_smul (σ : F ≃ₐ[K] F) (v : Place K F) (f : F) :
 
 def algAutResidueEquiv (σ : F ≃ₐ[K] F) (v : Place K F) :
     v.ResidueField ≃ₐ[K] (σ • v).ResidueField :=
-  AlgEquiv.ofRingEquiv (f := IsLocalRing.ResidueField.mapEquiv
+  AlgEquiv.ofCommutes (IsLocalRing.ResidueField.mapEquiv
       (SemilinearAut.smulValuationSubringEquiv (SemilinearAut.ofAlgAut σ)
         v.toValuationSubring)) <| fun a => by
     have h : SemilinearAut.smulValuationSubringEquiv (SemilinearAut.ofAlgAut σ)

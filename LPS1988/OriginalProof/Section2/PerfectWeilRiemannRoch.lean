@@ -131,12 +131,12 @@ theorem adeleBdd_sup_le (A B : Divisor K F) :
     · have := hx v
       rwa [Finsupp.sup_apply, sup_eq_left.mpr h] at this
     · rw [map_zero]
-      exact zero_le'
+      exact zero_le
   have hz : x - y ∈ adeleBdd B := fun v => by
     simp only [Pi.sub_apply, y]
     split_ifs with h
     · rw [sub_self, map_zero]
-      exact zero_le'
+      exact zero_le
     · have := hx v
       rw [Finsupp.sup_apply, sup_eq_right.mpr (not_le.mp h).le] at this
       rwa [sub_zero]

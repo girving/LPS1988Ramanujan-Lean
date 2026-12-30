@@ -119,4 +119,3 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.o
   AlgebraicGeometry.OModulePresheaf.G4T.isQuasicoherent_idealPow π I F k hFq
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_idealPow.solution

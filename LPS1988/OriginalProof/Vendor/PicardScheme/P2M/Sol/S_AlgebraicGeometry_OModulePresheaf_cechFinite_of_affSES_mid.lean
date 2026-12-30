@@ -125,4 +125,3 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {V : Scheme.{u}}
         (LES.ker_HSuccMap_le_range K S i)⟩
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_mid.solution

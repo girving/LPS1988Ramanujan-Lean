@@ -394,17 +394,14 @@ end ModularCurve
 
 end
 
-#print axioms ModularCurve.PhiGen.phiProd_conj_coeff_eq_zero_of_le
 
 open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.ModularPolynomialConjugateCoefficients.Source.ModularCurve _root_.ModularCurve.PhiGen _root_.LPS1988.OriginalProof.Section2.ModularPolynomialConjugateCoefficients.Source.ModularCurve.PhiGen in
 
 theorem sourceTheorem {K : Type*} [Field K] [Algebra ℚ K] (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) ℓ) : ((phiProd ℓ (conj ℓ ζ)).coeff 0).coeff (-((ℓ * ℓ + ℓ : ℕ) : ℤ)) = 1 :=
   ModularCurve.PhiGen.phiProd_conj_coeff_zero_lead ℓ ζ hζ
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.phiProd_conj_coeff_zero_lead := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.phiProd_conj_coeff_zero_lead
 
 
 alias _root_.ModularCurve.PhiGen.phiProd_conj_coeff_eq_zero_of_le := LPS1988.OriginalProof.Section2.ModularPolynomialConjugateCoefficients.Source.ModularCurve.PhiGen.phiProd_conj_coeff_eq_zero_of_le

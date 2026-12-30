@@ -42,5 +42,3 @@ theorem cayley_spectral_and_generation_of_picard_model
     (geometric_kernel_counts_of_picard_model _ _ hmodel)
 
 end LPS1988.OriginalProof.Section2.LPS
-#print axioms LPS1988.OriginalProof.Section2.LPS.geometric_kernel_counts_of_picard_model
-#print axioms LPS1988.OriginalProof.Section2.LPS.cayley_spectral_and_generation_of_picard_model

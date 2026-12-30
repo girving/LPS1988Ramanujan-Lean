@@ -31,4 +31,3 @@ theorem exists_liesOverPrime_charZero
 
 end ValuationSubring
 end
-#print axioms ValuationSubring.exists_liesOverPrime_charZero

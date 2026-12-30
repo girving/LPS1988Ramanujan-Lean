@@ -175,4 +175,3 @@ theorem solution
     exact hnat φ.unop ψ
 
 
-#print axioms P2MW.S_AlgebraicGeometry_RelEffCartierDiv_isRepresentable_supportedIn.solution

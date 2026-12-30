@@ -423,7 +423,7 @@ theorem exists_max_coeff (r : κ → L[X]) {σ₁ : κ} (hσ₁ : r σ₁ ≠ 0)
     · exact hmax (σ, j) (Finset.mk_mem_product (Finset.mem_univ _) (Finset.mem_range.mpr hj))
     · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_lt_of_le (hlt σ) (not_lt.mp hj)),
         map_zero]
-      exact zero_le'
+      exact zero_le
 
 omit [Fintype κ] in
 
@@ -484,7 +484,7 @@ theorem isW_div_of_mul_aeval_eq_sum
     intro e
     by_cases he : e < s.natDegree + 1
     · exact hmaxs e (Finset.mem_range.mpr he)
-    · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), map_zero]; exact zero_le'
+    · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), map_zero]; exact zero_le
   have hce : s.coeff e₀ ≠ 0 := by
     intro h0
     have h := hmaxs _ hmem
@@ -824,7 +824,7 @@ theorem exists_smul_mem_forall (x : F) : ∃ c : L, c ≠ 0 ∧ ∀ i, c • x �
   refine ⟨c i₁, hc0 i₁, fun i => ?_⟩
   have hdiv : c i₁ / c i ∈ A := by
     rw [← A.valuation_le_one_iff, map_div₀]
-    exact div_le_one_of_le₀ (hmin i (Finset.mem_univ i)) zero_le'
+    exact div_le_one_of_le₀ (hmin i (Finset.mem_univ i)) zero_le
   have h : c i₁ • x = algebraMap L F (c i₁ / c i) * (c i • x) := by
     rw [Algebra.smul_def, Algebra.smul_def, ← mul_assoc, ← map_mul, div_mul_cancel₀ _ (hc0 i)]
   rw [h]
@@ -1130,5 +1130,4 @@ theorem sourceTheorem
   main R hR f hf htrL hfd htr heq
 
 alias _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_gaussBasis_forall_eq_sum_aeval_add_mul_of_sum_finrank_eq := sourceTheorem
-#print axioms _root_.LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.exists_gaussBasis_forall_eq_sum_aeval_add_mul_of_sum_finrank_eq
 

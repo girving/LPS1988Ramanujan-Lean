@@ -14,6 +14,8 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -420,4 +422,3 @@ theorem solution {R : Type u} [CommRing R] {n : ℕ} {ι : Type} [Fintype ι] (D
 end
 
 
-#print axioms P2MW.S_ProjSpaceCech_GradedModule_nonempty_HEquiv_pi.solution

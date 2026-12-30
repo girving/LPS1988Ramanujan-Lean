@@ -195,7 +195,7 @@ theorem weilSmul_mem_omegaSpace_of_mem_lSpace [HasPrincipalDivisors K F]
       refine omegaSpace_vanishBdd hφ ?_
       intro v
       simp only [adeleSpaceMul_coe, mulAdele_apply, zero_mul, Valuation.map_zero]
-      exact zero_le'
+      exact zero_le
     rw [h0]; exact (omegaSpace D).zero_mem
   ·
     obtain ⟨P, hPord, _⟩ := HasPrincipalDivisors.exists_divisor (K := K) g hg0

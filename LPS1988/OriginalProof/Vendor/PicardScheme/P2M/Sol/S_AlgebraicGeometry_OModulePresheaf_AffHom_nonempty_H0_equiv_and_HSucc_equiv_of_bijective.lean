@@ -108,4 +108,3 @@ theorem solution
   P2mCechIso.main φ hφ K
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_AffHom_nonempty_H0_equiv_and_HSucc_equiv_of_bijective.solution

@@ -33,4 +33,3 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.pullback_dual
         (AlgebraicGeometry.Scheme.Modules.dual L) ≅
       AlgebraicGeometry.Scheme.Modules.dual ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.IsInvertible.pullback_dual

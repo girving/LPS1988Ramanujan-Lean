@@ -5,9 +5,10 @@ Pinned source: P2M/Sol/S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPr
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -308,7 +309,7 @@ theorem main {d : ℕ} (z : Fin d → C) (hz : AlgebraicIndependent R z) (r : R)
       rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]
       exact zero_mem _
     have h3 : Q ≤ P'.comap (Ideal.Quotient.mk (p.map (algebraMap R C))) :=
-      hQ.2 ⟨Ideal.comap_isPrime _ P', h2⟩ h1
+      hQ.2 ⟨Ideal.comap_isPrime P' _, h2⟩ h1
     exact (Ideal.map_mono h3).trans Ideal.map_comap_le
   have hhtQ : Q.height ≤ p.height := by
     have := Ideal.height_le_height_add_of_liesOver p Q
@@ -368,4 +369,3 @@ theorem solution
     (d : WithBot ℕ∞) ≤ ringKrullDim (C ⧸ Q) :=
   P2mFibDim.main k z hz r hr hint p hrp Q hQ
 
-#print axioms P2MW.S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent.solution

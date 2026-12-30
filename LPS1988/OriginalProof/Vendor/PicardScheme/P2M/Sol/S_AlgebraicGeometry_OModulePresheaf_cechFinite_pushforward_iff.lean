@@ -12,6 +12,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.Finiteness.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -122,4 +123,3 @@ theorem solution
     (AlgebraicGeometry.OModulePresheaf.pushforwardCochainEquiv_d i H K)).symm
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_iff.solution

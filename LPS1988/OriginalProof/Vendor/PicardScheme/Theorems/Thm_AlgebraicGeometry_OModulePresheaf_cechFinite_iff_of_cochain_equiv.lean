@@ -28,4 +28,3 @@ theorem AlgebraicGeometry.OModulePresheaf.cechFinite_iff_of_cochain_equiv
     F.CechFinite K ↔ G.CechFinite K' := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_iff_of_cochain_equiv.solution
 
 
-#print axioms AlgebraicGeometry.OModulePresheaf.cechFinite_iff_of_cochain_equiv

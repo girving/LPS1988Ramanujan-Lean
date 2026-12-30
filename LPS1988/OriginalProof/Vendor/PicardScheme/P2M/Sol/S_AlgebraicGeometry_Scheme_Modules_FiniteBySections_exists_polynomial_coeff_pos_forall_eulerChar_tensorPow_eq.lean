@@ -5,9 +5,7 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exist
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
@@ -24,6 +22,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Topology.Algebra.Order.Polynomial
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -164,7 +163,7 @@ theorem coeff_pos_of_eventually_le (q : Polynomial ℚ) (d : ℕ) (hq : q.natDeg
       rw [Polynomial.degree_eq_natDegree hr0, hrdeg]
       exact_mod_cast hd
     have ht : Tendsto (fun x : ℚ => r.eval x) atTop atTop :=
-      Polynomial.tendsto_atTop_of_leadingCoeff_nonneg r hdeg (by rw [hlead]; exact hcpos.le)
+      Polynomial.tendsto_atTop_of_leadingCoeff_nonneg hdeg (by rw [hlead]; exact hcpos.le)
     have ht' : Tendsto (fun m : ℕ => r.eval (m : ℚ)) atTop atTop := ht.comp tendsto_natCast_atTop_atTop
     obtain ⟨M, hM⟩ := (ht'.eventually_gt_atTop 0).exists_forall_of_atTop
     have h1 := hM (max M m₀) (le_max_left _ _)
@@ -276,4 +275,3 @@ theorem solution
   haveI := hfin
   exact P2mAmplePos.main f d hd 𝓛 h𝓛 𝔓 𝒦
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq.solution

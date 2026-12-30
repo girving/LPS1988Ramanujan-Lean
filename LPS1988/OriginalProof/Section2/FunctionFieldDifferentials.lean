@@ -57,7 +57,9 @@ theorem jCoeff_D_j : jCoeff N (D ℂ (FunctionField N) (jField N)) = 1 := by
 
 theorem jCoeff_smul_D_j (ω : Ω[FunctionField N⁄ℂ]) :
     jCoeff N ω • D ℂ (FunctionField N) (jField N) = ω := by
-  simpa [jCoeff] using (jBasis N).sum_repr ω
+  have h : ((jBasis N).repr ω) PUnit.unit • D ℂ (FunctionField N) (jField N) = ω := by
+    simpa using (jBasis N).sum_repr ω
+  exact h
 
 theorem jCoeff_injective : Function.Injective (jCoeff N) := by
   intro ω η h

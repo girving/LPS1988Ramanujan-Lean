@@ -11,6 +11,8 @@ multiplicativity and injectivity of Frobenius directly.
 module
 
 public import LPS1988.OriginalProof.Section2.AlgebraicCurveFrobeniusDegree
+public import LPS1988.OriginalProof.Section2.AlgebraicCurveCorrespondence
+public import LPS1988.OriginalProof.Section2.AlgebraicCurveFrobenius
 
 /-! # Exact place ramification and the norm of Frobenius
 

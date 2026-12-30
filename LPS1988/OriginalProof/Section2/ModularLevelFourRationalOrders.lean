@@ -199,5 +199,3 @@ theorem two_dvd_ord_jZero_sub_1728_of_pos [IsAlgClosed K] (h2 : (2 : K) ≠ 0)
 
 end ModularCurve.LevelFour
 
-#print axioms ModularCurve.LevelFour.three_dvd_ord_jZero_of_pos
-#print axioms ModularCurve.LevelFour.two_dvd_ord_jZero_sub_1728_of_pos

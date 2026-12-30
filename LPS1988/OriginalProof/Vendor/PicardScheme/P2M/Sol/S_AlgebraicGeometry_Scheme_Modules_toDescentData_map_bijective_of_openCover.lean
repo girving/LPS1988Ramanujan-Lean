@@ -12,6 +12,7 @@ public import Mathlib.Tactic
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 
 @[expose] public section
 set_option maxHeartbeats 150000
@@ -439,4 +440,3 @@ theorem solution
       ((((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).toDescentData g).map : (L₁ ⟶ L₂) → _) :=
   AlgebraicGeometry.Scheme.Modules.HomZar.main g L₁ L₂ hg
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover.solution

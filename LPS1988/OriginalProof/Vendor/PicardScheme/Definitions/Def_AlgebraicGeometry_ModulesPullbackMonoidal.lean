@@ -98,4 +98,3 @@ end AlgebraicGeometry.Scheme.Modules
 
 end
 
-#print axioms AlgebraicGeometry.Scheme.Modules.pullback_monoidal

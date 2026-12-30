@@ -14,4 +14,3 @@ theorem solution
   P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim.Ws14Port.Module.depth_quotSMulTop_succ_eq M hx hxreg
 
 end P2MW.S_Module_depth_quotSMulTop_succ_eq
-#print axioms P2MW.S_Module_depth_quotSMulTop_succ_eq.solution

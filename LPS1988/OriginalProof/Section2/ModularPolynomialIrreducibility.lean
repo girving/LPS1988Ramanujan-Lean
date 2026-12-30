@@ -5,6 +5,7 @@ Git blob identity are retained in verification/resume-work/arithmetic/upstream.
 -/
 module
 
+import Mathlib.Algebra.Polynomial.Basic
 public import LPS1988.OriginalProof.Section2.ModularPolynomialBasic
 public import LPS1988.OriginalProof.Section2.JPositiveCoefficients
 public import Mathlib.Algebra.Polynomial.Roots
@@ -284,7 +285,7 @@ private theorem sum_conj_succ_eq_ratC_of_aeval_jq_eq (hζ : IsPrimitiveRoot (ζ 
           (by rw [Polynomial.degree_eq_natDegree hAmonic.ne_zero,
                 Polynomial.degree_eq_natDegree hBmonic.ne_zero, hAdeg, hBdeg])
           hAmonic.ne_zero (by rw [hAmonic.leadingCoeff, hBmonic.leadingCoeff])
-  have hcoeff := congrArg (fun p => Polynomial.coeff p (ℓ - 1)) key
+  have hcoeff := congrArg (fun p : Polynomial _ => p.coeff (ℓ - 1)) key
   have hℓ2 : 2 ≤ ℓ := hℓ.out.two_le
   simp only [Polynomial.coeff_sub, Polynomial.coeff_C,
     if_neg (by omega : ¬(ℓ - 1 = 0))] at hcoeff
@@ -894,21 +895,17 @@ open LPS1988.OriginalProof.Section2.ModularPolynomialIrreducibility.Source.Modul
 end
 open LPS1988.OriginalProof.Section2.ModularPolynomialIrreducibility.Source.ModularCurve
 
-#print axioms ModularCurve.PhiGen.evalSymm_of_splits
 
 open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.ModularPolynomialIrreducibility.Source.ModularCurve _root_.ModularCurve.PhiGen _root_.LPS1988.OriginalProof.Section2.ModularPolynomialIrreducibility.Source.ModularCurve.PhiGen in
 
 theorem sourceTheorem {K : Type*} [Field K] [Algebra ℚ K] (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) ℓ) (data : ModularPolynomialData ℓ) (hsplit : data.Φ.map (((coeffEmb K).comp (qExpand ℚ ℓ)).comp evalAtJ) = phiProd ℓ (conj ℓ ζ)) : PhiIrreducible data :=
   ModularCurve.PhiGen.phiIrreducible_of_splits ℓ ζ ModularCurve.one_le_coeff_jq hζ data hsplit
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.phiIrreducible_of_splits := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.phiIrreducible_of_splits
 
 
 alias _root_.ModularCurve.ModularPolynomialData.transposeToAdjoin_monic_of_qExpansion := LPS1988.OriginalProof.Section2.ModularPolynomialIrreducibility.Source.ModularCurve.ModularPolynomialData.transposeToAdjoin_monic_of_qExpansion
-#print axioms _root_.ModularCurve.ModularPolynomialData.transposeToAdjoin_monic_of_qExpansion
 
 open _root_.ModularCurve _root_.ModularCurve.PhiGen in
 theorem _root_.ModularCurve.PhiGen.evalSymm_of_splits
@@ -921,4 +918,3 @@ theorem _root_.ModularCurve.PhiGen.evalSymm_of_splits
     EvalSymm data.Φ :=
   LPS1988.OriginalProof.Section2.ModularPolynomialIrreducibility.Source.ModularCurve.PhiGen.evalSymm_of_splits
     ℓ ζ _root_.ModularCurve.one_le_coeff_jq hζ data hsplit hTmonic hTdeg
-#print axioms _root_.ModularCurve.PhiGen.evalSymm_of_splits

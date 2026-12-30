@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.MeasureTheory.MeasurableSpace.Defs
 public import LPS1988.OriginalProof.Section2.SmoothedFundamentalPartition
 public import LPS1988.OriginalProof.Section2.ModularDomainMultiplicity
 
@@ -83,7 +85,7 @@ theorem measurable_HT (T : ℝ) : Measurable (HT Γ T) := by
         (continuous_const_smul (γ : SL(2, ℤ))).measurable))
   have hsum : Measurable fun τ : ℍ =>
       ∑' γ : Γ, ENNReal.ofReal (hT Γ T (((γ : SL(2, ℤ)) • τ : ℍ) : ℂ)) :=
-    Measurable.ennreal_tsum hterm
+    Measurable.tsum hterm
   have heq : HT Γ T = fun τ =>
       (∑' γ : Γ, ENNReal.ofReal (hT Γ T (((γ : SL(2, ℤ)) • τ : ℍ) : ℂ))).toReal := by
     funext τ
@@ -112,7 +114,7 @@ theorem integral_plane_eq_integral_uhp (P : ℍ → ℂ) (T : ℝ) :
     ⟨measurable_coe, by rw [measurableEmbedding_coe.map_comap]⟩
   have hmeas : Measurable fun z : ℍ => (1 / NNReal.mk z.im z.im_pos.le : ℝ≥0) ^ 2 := by
     refine Measurable.pow_const (Measurable.const_div ?_ 1) 2
-    exact UpperHalfPlane.continuous_im.measurable.subtype_mk
+    fun_prop
   symm
   calc ∫ τ : ℍ, P τ * (hT Γ T τ : ℂ)
       = ∫ τ : ℍ, (1 / NNReal.mk τ.im τ.im_pos.le : ℝ≥0) ^ 2 • (P τ * (hT Γ T τ : ℂ))
@@ -386,7 +388,7 @@ theorem two_mul_integral_eq :
     mem_ae_iff.2 FLT.ModularFundamentalDomain.volume_compl_goodSet
   have hA : 2 * ∫ τ : ℍ, P τ * (hT Γ T τ : ℂ) =
       ∑ δ ∈ Dfin Γ T, ∫ τ : ℍ, (δ⁻¹ • (𝒟 : Set ℍ)).indicator (fun τ => P τ * (hT Γ T τ : ℂ)) τ := by
-    rw [← integral_const_mul, ← integral_finset_sum _ fun δ _ => hint δ]
+    rw [← integral_const_mul, ← integral_finsetSum _ fun δ _ => hint δ]
     refine integral_congr_ae ?_
     filter_upwards [hae] with τ hτ
     rw [two_mul_eq_sum Γ T P hτ]
@@ -428,7 +430,7 @@ theorem two_mul_integral_eq :
       · refine Eventually.of_forall fun w => ?_
         rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hT_nonneg Γ T _)]
         exact hT_le_one Γ T _
-    rw [← integral_finset_sum _ hintq]
+    rw [← integral_finsetSum _ hintq]
     refine setIntegral_congr_fun measurableSet_fd' fun w hw => ?_
     have hrew : ∀ δ ∈ (Dfin Γ T).filter (fun δ => (QuotientGroup.mk δ : SL(2, ℤ) ⧸ Γ) = q),
         P ((Quotient.out (QuotientGroup.mk δ : SL(2, ℤ) ⧸ Γ))⁻¹ • w) *

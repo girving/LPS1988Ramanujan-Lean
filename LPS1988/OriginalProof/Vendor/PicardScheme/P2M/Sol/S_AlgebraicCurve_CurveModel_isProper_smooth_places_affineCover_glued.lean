@@ -864,4 +864,3 @@ end
 p2m_reactivate "P2MW.S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued.S7A8SM P2MW.S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued.S7bP"
 
 
-#print axioms P2MW.S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued.solution

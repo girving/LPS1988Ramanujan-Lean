@@ -111,5 +111,4 @@ theorem sourceTheorem {Φ : Polynomial (Polynomial ℤ)} (h : EvalSymm Φ) :
   SepFibre.swapBivar_eq_of_evalSymm' h
 
 alias _root_.ModularCurve.swapBivar_eq_of_evalSymm := sourceTheorem
-#print axioms _root_.ModularCurve.swapBivar_eq_of_evalSymm
 

@@ -5,6 +5,8 @@ Authors: Xizhi Liu
 -/
 module
 
+public import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import LPS1988.OriginalProof.Section2.HeckePureRoots
 
 @[expose] public section

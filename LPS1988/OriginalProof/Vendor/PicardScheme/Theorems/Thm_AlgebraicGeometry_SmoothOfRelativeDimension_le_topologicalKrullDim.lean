@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topol
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
 
@@ -24,4 +23,3 @@ theorem AlgebraicGeometry.SmoothOfRelativeDimension.le_topologicalKrullDim
     [SmoothOfRelativeDimension n f] [Nonempty X] :
     (n : WithBot ℕ∞) ≤ topologicalKrullDim X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim.solution
 
-#print axioms AlgebraicGeometry.SmoothOfRelativeDimension.le_topologicalKrullDim

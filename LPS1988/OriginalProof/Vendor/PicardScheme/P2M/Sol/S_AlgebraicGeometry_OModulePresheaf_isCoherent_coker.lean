@@ -62,4 +62,3 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.o
   AlgebraicGeometry.OModulePresheaf.G4T.isCoherent_coker φ hG
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_isCoherent_coker.solution

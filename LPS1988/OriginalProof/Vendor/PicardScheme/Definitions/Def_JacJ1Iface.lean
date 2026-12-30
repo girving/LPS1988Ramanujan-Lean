@@ -11,6 +11,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -154,4 +155,3 @@ def JacobianSchemeData.ofCore (A : Type*) [AddCommGroup A]
 end MilneJVScheme
 
 
-#print axioms GoodReductionJacobian.AvatarSchemeBridge.law_one_eq_pts_zero

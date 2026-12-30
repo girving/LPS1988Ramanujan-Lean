@@ -15,6 +15,8 @@ public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -231,4 +233,3 @@ theorem solution {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
     (P := fun Y : Scheme.{u} => IrreducibleSpace Y)).mpr fun K _ _ => ?_⟩
   exact IsAlgClosed.BaseChangeIrreducible.irreducibleSpace_pullback f K
 
-#print axioms P2MW.S_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed.solution

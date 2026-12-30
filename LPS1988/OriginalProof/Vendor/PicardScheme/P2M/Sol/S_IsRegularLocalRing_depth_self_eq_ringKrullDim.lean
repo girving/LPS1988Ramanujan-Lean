@@ -69,4 +69,3 @@ theorem solution
 
 end P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim
 
-#print axioms P2MW.S_IsRegularLocalRing_depth_self_eq_ringKrullDim.solution

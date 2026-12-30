@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.Monotonicity.Lemmas
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -838,4 +841,3 @@ theorem solution : AlgebraicGeometry.OModulePresheaf.HasDevissageStep.{u} :=
   AlgebraicGeometry.OModulePresheaf.G5B.hasDevissageStep
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_hasDevissageStep.solution

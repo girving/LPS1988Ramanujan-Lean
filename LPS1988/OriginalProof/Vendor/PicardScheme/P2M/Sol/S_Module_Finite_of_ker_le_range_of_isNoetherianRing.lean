@@ -9,6 +9,8 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 module
 public import Mathlib.RingTheory.Noetherian.Basic
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -34,4 +36,3 @@ theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] {M N₁ N₂ : Ty
     rwa [Submodule.map_comap_subtype, inf_eq_right.mpr h] at hmap
 
 
-#print axioms P2MW.S_Module_Finite_of_ker_le_range_of_isNoetherianRing.solution

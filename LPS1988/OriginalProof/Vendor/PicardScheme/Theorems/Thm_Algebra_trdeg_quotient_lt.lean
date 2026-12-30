@@ -23,4 +23,3 @@ theorem Algebra.trdeg_quotient_lt {K : Type u} {R : Type v} [Field K] [CommRing 
     Algebra.trdeg K (R ⧸ I) < Algebra.trdeg K R := by p2m_exact_reverting @_root_.P2MW.S_Algebra_trdeg_quotient_lt.solution
 
 
-#print axioms Algebra.trdeg_quotient_lt

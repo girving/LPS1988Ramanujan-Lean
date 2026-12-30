@@ -71,5 +71,3 @@ theorem minpoly_jqFour [IsAlgClosed K] (h2 : (2 : K) ≠ 0) :
   rw [fourPolynomial_natDegree, hd]
 
 end ModularCurve.LevelFour
-#print axioms ModularCurve.LevelFour.twoValue_jqN
-#print axioms ModularCurve.LevelFour.minpoly_jqFour

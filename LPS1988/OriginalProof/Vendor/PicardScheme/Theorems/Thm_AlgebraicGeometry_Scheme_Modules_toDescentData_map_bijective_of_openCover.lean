@@ -28,4 +28,3 @@ theorem AlgebraicGeometry.Scheme.Modules.toDescentData_map_bijective_of_openCove
     Function.Bijective
       ((((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).toDescentData g).map : (L₁ ⟶ L₂) → _) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover.solution
 
-#print axioms AlgebraicGeometry.Scheme.Modules.toDescentData_map_bijective_of_openCover

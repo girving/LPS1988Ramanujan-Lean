@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_UniqueFactorizationMonoid_of_isLocalization_away_of_
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
 
@@ -20,4 +19,3 @@ theorem UniqueFactorizationMonoid.of_isLocalization_away_of_prime
     (S : Type*) [CommRing S] [IsDomain S] [Algebra R S] [IsLocalization.Away x S]
     [UniqueFactorizationMonoid S] : UniqueFactorizationMonoid R := by p2m_exact_reverting @_root_.P2MW.S_UniqueFactorizationMonoid_of_isLocalization_away_of_prime.solution
 
-#print axioms UniqueFactorizationMonoid.of_isLocalization_away_of_prime

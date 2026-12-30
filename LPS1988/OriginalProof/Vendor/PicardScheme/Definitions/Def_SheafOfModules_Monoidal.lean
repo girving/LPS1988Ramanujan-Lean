@@ -145,6 +145,3 @@ end AlgebraicGeometry
 
 end
 
-#print axioms SheafOfModules.monoidalCategory
-#print axioms SheafOfModules.monoidalClosed
-#print axioms AlgebraicGeometry.Scheme.Modules.monoidalClosed

@@ -41,4 +41,3 @@ theorem AlgebraicGeometry.OModulePresheaf.exists_affSES_tensor_of_flat
             (show (F₃.tensor G).obj U.1 from S.proj.app U x ⊗ₜ[Γ(V, U.1)] y)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_affSES_tensor_of_flat.solution
 
 
-#print axioms AlgebraicGeometry.OModulePresheaf.exists_affSES_tensor_of_flat

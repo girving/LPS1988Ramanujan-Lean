@@ -34,4 +34,3 @@ theorem solution
   fun U => Scheme.Modules.finite_sections_of_locallyTrivial M htriv U
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial.solution

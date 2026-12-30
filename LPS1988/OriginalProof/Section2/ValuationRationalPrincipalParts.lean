@@ -153,5 +153,4 @@ theorem sourceTheorem
   ring
 
 alias _root_.ValuationSubring.exists_aeval_div_eq_aeval_div_add_inv_pow_mul_add_aeval_inv := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_aeval_div_eq_aeval_div_add_inv_pow_mul_add_aeval_inv
 

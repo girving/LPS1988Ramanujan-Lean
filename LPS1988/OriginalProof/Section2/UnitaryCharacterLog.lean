@@ -162,14 +162,14 @@ variable (Γ : Subgroup SL(2, ℤ))
 
 def Ell : Set Γ := {γ | ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 ≤ 4}
 
-def Msub : Subgroup (Abelianization Γ) :=
-  Subgroup.closure (Abelianization.of '' Ell Γ)
+def Msub : Subgroup (Group.Abelianization Γ) :=
+  Subgroup.closure (Group.Abelianization.of '' Ell Γ)
 
-abbrev Qm := Abelianization Γ ⧸ Msub Γ
+abbrev Qm := Group.Abelianization Γ ⧸ Msub Γ
 
 abbrev Q := Additive (Qm Γ)
 
-def piM : Γ →* Qm Γ := (QuotientGroup.mk' (Msub Γ)).comp Abelianization.of
+def piM : Γ →* Qm Γ := (QuotientGroup.mk' (Msub Γ)).comp Group.Abelianization.of
 
 def piA : Additive Γ →+ Q Γ := MonoidHom.toAdditive (piM Γ)
 
@@ -194,9 +194,9 @@ theorem piA_eq_zero {γ : Γ} (hγ : γ ∈ Ell Γ) : piA Γ (Additive.ofMul γ)
 variable {Γ} in
 
 def desc {A : Type*} [CommGroup A] (f : Γ →* A) (hf : ∀ γ ∈ Ell Γ, f γ = 1) : Qm Γ →* A :=
-  QuotientGroup.lift (Msub Γ) (Abelianization.lift f) ((Subgroup.closure_le _).mpr (by
+  QuotientGroup.lift (Msub Γ) (Group.Abelianization.lift f) ((Subgroup.closure_le _).mpr (by
     rintro _ ⟨γ, hγ, rfl⟩
-    rw [SetLike.mem_coe, MonoidHom.mem_ker, Abelianization.lift_apply_of, hf γ hγ]))
+    rw [SetLike.mem_coe, MonoidHom.mem_ker, Group.Abelianization.lift_apply_of, hf γ hγ]))
 
 theorem desc_piM {A : Type*} [CommGroup A] (f : Γ →* A) (hf : ∀ γ ∈ Ell Γ, f γ = 1)
     (γ : Γ) : desc f hf (piM Γ γ) = f γ := rfl

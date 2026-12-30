@@ -153,7 +153,7 @@ theorem IsGood.one_lt_valuation_of_isRoot {t : L[X]} (ht : IsGood A t) {ρ : L}
     calc A.valuation (t.coeff (j + 1)) * A.valuation ρ ^ (j + 1)
         ≤ A.valuation (t.coeff (j + 1)) * 1 := by
           gcongr
-          exact pow_le_one₀ zero_le' hle
+          exact pow_le_one₀ zero_le hle
       _ < 1 := by rw [mul_one]; exact ht.2 (j + 1) (Nat.succ_ne_zero j)
   have h1 := ht.1
   rw [h0, Valuation.map_neg] at h1
@@ -211,7 +211,7 @@ theorem IsGood.exists_eq_C_mul_prod {s : L[X]} (hs : IsGood A s) :
     hs.one_lt_valuation_of_isRoot A ((mem_roots hs0).mp hρ)
   have hroots0 : ∀ ρ ∈ s.roots, ρ ≠ 0 := by
     intro ρ hρ h; have := hroots ρ hρ; rw [h, map_zero] at this
-    exact absurd this (not_lt.mpr zero_le')
+    exact absurd this (not_lt.mpr zero_le)
   refine ⟨s.roots.map fun ρ => ρ⁻¹, ?_, ?_⟩
   · intro r hr
     rw [Multiset.mem_map] at hr
@@ -251,7 +251,7 @@ theorem exists_eq_C_mul_prod_mul_prod {t : L[X]} {d : ℕ} (hd : A.valuation (t.
     exact lt_of_le_of_ne (not_lt.mp hρ.2) (Ne.symm hne)
   have hlg0 : ∀ ρ ∈ lg, ρ ≠ 0 := by
     intro ρ hρ h; have := hlg1 ρ hρ; rw [h, map_zero] at this
-    exact absurd this (not_lt.mpr zero_le')
+    exact absurd this (not_lt.mpr zero_le)
   set u : L := t.leadingCoeff * (lg.map fun ρ => -ρ).prod with hu
   set cs : Multiset L := lg.map fun ρ => ρ⁻¹ with hcs
   have hcs1 : ∀ c ∈ cs, A.valuation c < 1 := by
@@ -692,5 +692,4 @@ theorem sourceTheorem
 
 
 alias _root_.ValuationSubring.exists_aeval_div_eq_aeval_div_add_aeval_inv_div := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_aeval_div_eq_aeval_div_add_aeval_inv_div
 

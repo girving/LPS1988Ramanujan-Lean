@@ -97,5 +97,4 @@ theorem sourceTheorem (h : ℝ) (hh : 0 < h) (A B : PowerSeries ℂ) (F G : Uppe
   ModularCurve.Realized.hasSum_qParam_mul' h hh A B F G hA hB τ
 
 alias _root_.ModularCurve.hasSum_qParam_mul := sourceTheorem
-#print axioms _root_.ModularCurve.hasSum_qParam_mul
 

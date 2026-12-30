@@ -10,6 +10,9 @@ public import LPS1988.OriginalProof.Section2.PerfectConstantCurve
 public import LPS1988.OriginalProof.Section2.CurveSeparatingParameter
 public import LPS1988.OriginalProof.Section2.SeparableRiemannGenus
 public import LPS1988.OriginalProof.Section2.DivisorFunctionSpaceFinite
+public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
 
 @[expose] public section
 p2m_native_aliases
@@ -82,9 +85,3 @@ theorem constantsAreBase_of_deg_eq_one
 
 end AlgebraicCurve
 
-#print axioms AlgebraicCurve.isCurveOver_of_transcendental
-#print axioms AlgebraicCurve.hasPrincipalDivisors_of_transcendental_of_isSeparable
-#print axioms AlgebraicCurve.kaehlerRankOne_of_transcendental
-#print axioms AlgebraicCurve.Place.finite_residueField_of_finiteDimensional
-#print axioms AlgebraicCurve.stichtenothGenusExists_of_isCurveOver
-#print axioms AlgebraicCurve.constantsAreBase_of_deg_eq_one

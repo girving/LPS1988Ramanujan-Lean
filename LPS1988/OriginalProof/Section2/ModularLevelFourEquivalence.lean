@@ -72,4 +72,3 @@ theorem exists_actual_model [IsAlgClosed K] (h2 : (2 : K) ≠ 0) :
   · exact hgen
 
 end ModularCurve.LevelFour
-#print axioms ModularCurve.LevelFour.exists_actual_model

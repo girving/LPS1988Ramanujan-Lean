@@ -19,6 +19,8 @@ public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_CurveModel
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_JacJ1_ChartAlgebra
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicCurve_CurveModelSmooth
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 1200000

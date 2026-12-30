@@ -83,6 +83,3 @@ theorem σ₀_apply_levelRaise_top {M : ℕ} [NeZero M] {ℓ : ℕ} [NeZero ℓ]
 end A2K1A
 
 
-#print axioms A2K1A.σ₀_apply_bot
-#print axioms A2K1A.σ₀_apply_levelRaise
-#print axioms A2K1A.σ₀_apply_levelRaise_top

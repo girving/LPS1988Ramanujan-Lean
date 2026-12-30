@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import LPS1988.OriginalProof.Section2.SmoothedFundamental
 public import LPS1988.OriginalProof.Section2.ModularFundamentalUnfolding
 public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous

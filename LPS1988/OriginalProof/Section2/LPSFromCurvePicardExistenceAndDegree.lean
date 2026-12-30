@@ -31,4 +31,3 @@ theorem cayley_spectral_and_generation_of_curve_picard_existence_and_degree
     (exists_place_picardPresentation_of_existence_and_degree ((4*q)^2) ⊤ 137 geometry)
 
 end LPS1988.OriginalProof.Section2.LPS
-#print axioms LPS1988.OriginalProof.Section2.LPS.cayley_spectral_and_generation_of_curve_picard_existence_and_degree

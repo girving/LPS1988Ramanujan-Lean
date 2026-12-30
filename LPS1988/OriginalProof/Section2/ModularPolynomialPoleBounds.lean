@@ -329,27 +329,20 @@ end ModularCurve
 
 end
 
-#print axioms ModularCurve.PhiGen.evalAtJ_injective
 
 open _root_.ModularCurve _root_.LPS1988.OriginalProof.Section2.ModularPolynomialPoleBounds.Source.ModularCurve _root_.ModularCurve.PhiGen _root_.LPS1988.OriginalProof.Section2.ModularPolynomialPoleBounds.Source.ModularCurve.PhiGen in
 
 theorem sourceTheorem {K : Type*} [Field K] [Algebra ℚ K] {ℓ : ℕ} [hℓ : Fact (Nat.Prime ℓ)] {ζ : Kˣ} {c : ℕ → LaurentSeries ℚ} (hc : PhiGenDescends ℓ ζ c) : c (ℓ + 1) = 1 :=
   ModularCurve.PhiGen.PhiGenDescends.c_top hc
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.PhiGen.PhiGenDescends.c_top := sourceTheorem
-#print axioms _root_.ModularCurve.PhiGen.PhiGenDescends.c_top
 
 
 alias _root_.ModularCurve.PhiGen.PhiGenDescends.c_eq_zero := LPS1988.OriginalProof.Section2.ModularPolynomialPoleBounds.Source.ModularCurve.PhiGen.PhiGenDescends.c_eq_zero
-#print axioms _root_.ModularCurve.PhiGen.PhiGenDescends.c_eq_zero
 
 alias _root_.ModularCurve.PhiGen.PhiGenDescends.poleOrderLE := LPS1988.OriginalProof.Section2.ModularPolynomialPoleBounds.Source.ModularCurve.PhiGen.PhiGenDescends.poleOrderLE
-#print axioms _root_.ModularCurve.PhiGen.PhiGenDescends.poleOrderLE
 
 alias _root_.ModularCurve.PhiGen.PhiGenDescends.sum_mul_jqN_pow_eq_zero := LPS1988.OriginalProof.Section2.ModularPolynomialPoleBounds.Source.ModularCurve.PhiGen.PhiGenDescends.sum_mul_jqN_pow_eq_zero
-#print axioms _root_.ModularCurve.PhiGen.PhiGenDescends.sum_mul_jqN_pow_eq_zero
 
 alias _root_.ModularCurve.PhiGen.evalAtJ_injective := LPS1988.OriginalProof.Section2.ModularPolynomialPoleBounds.Source.ModularCurve.PhiGen.evalAtJ_injective
-#print axioms _root_.ModularCurve.PhiGen.evalAtJ_injective

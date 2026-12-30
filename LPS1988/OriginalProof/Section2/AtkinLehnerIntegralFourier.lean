@@ -6,6 +6,7 @@ Adapted from fixed commit 9e5f05a13048588eeef806e16f4cb2161801bc8a,
 S_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even.
 -/
 module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.AtkinLehnerRationalFunctions
 public import LPS1988.OriginalProof.Section2.ModularFormIntegralFourier
 public import LPS1988.OriginalProof.Section2.QExpansionDiagonalCoefficients
@@ -175,7 +176,7 @@ theorem conj_mem_Gamma1 {γ A : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hA : A ∈ 
   haveI : (Gamma1' M).Normal := by
     change ((Gamma0Map M).ker).Normal
     infer_instance
-  have hconj : γ₀ * A₀ * γ₀⁻¹ ∈ Gamma1' M := Subgroup.Normal.conj_mem inferInstance A₀ hA1 γ₀
+  have hconj : γ₀ * A₀ * γ₀⁻¹ ∈ Gamma1' M := Subgroup.Normal.conj_mem A₀ hA1 γ₀
   rw [Gamma1_to_Gamma0_mem] at hconj
   rw [Gamma1_mem]
   exact hconj
@@ -589,4 +590,3 @@ theorem ModularCurve.exists_isIntegralQExp_smul_atkinLehnerSlash_of_even (M ℓ 
           ((⇑f : UpperHalfPlane → ℂ) ∣[k] γ) (ModularForm.heckeDiagMatrix ℓ • τ)) p₁ :=
   A2ALInt.cardK M ℓ hk f hp γ hγ hγℓ
 
-#print axioms ModularCurve.exists_isIntegralQExp_smul_atkinLehnerSlash_of_even

@@ -5,9 +5,13 @@ Pinned source: P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_exists_projPresentatio
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+public import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.ExtremalEpi
+public import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -813,4 +817,3 @@ theorem solution
     ∃ 𝔓 : M.ProjPresentation f N, 𝔓.σ = σ ∧ ∀ i, U i ≤ 𝔓.toProj ⁻¹ᵁ Proj.basicOpen _ (MvPolynomial.X i) :=
   AlgebraicGeometry.Scheme.Modules.exists_projPresentation_of_iSup_eq_top' f M N σ U hU hframe
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top.solution

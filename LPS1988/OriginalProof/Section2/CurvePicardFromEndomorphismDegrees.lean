@@ -30,4 +30,3 @@ theorem curvePicardExistenceAndDegree_of_abelian_endomorphism_degrees
   exact ⟨D, h, hsm, hpr, hgc, degrees D.toBase L hc hA⟩
 
 end ModularCurve.ResidualCurve
-#print axioms ModularCurve.ResidualCurve.curvePicardExistenceAndDegree_of_abelian_endomorphism_degrees

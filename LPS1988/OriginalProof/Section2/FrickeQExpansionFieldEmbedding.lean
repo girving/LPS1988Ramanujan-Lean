@@ -217,7 +217,7 @@ theorem qParam_pow_mul (τ : ℍ) (n : ℕ) :
   have hN : (N : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne N
   rw [pow_mul]
   congr 1
-  rw [Periodic.qParam, Periodic.qParam, ← Complex.exp_nat_mul]
+  rw [Periodic.qParam, Periodic.qParam, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   field_simp
@@ -458,7 +458,7 @@ theorem famS_stable (γ : SL(2, ℤ)) : ∀ G ∈ famS M, (G ∘ (γ • ·)) �
   haveI : (CongruenceSubgroup.Gamma M).Normal := CongruenceSubgroup.Gamma_normal M
   refine ⟨hG.comp (mdifferentiable_sl_smul γ), fun δ hδ τ => ?_, fun γ' => ?_⟩
   · change G (γ • δ • τ) = G (γ • τ)
-    have hconj : γ * δ * γ⁻¹ ∈ CongruenceSubgroup.Gamma M := Subgroup.Normal.conj_mem inferInstance δ hδ γ
+    have hconj : γ * δ * γ⁻¹ ∈ CongruenceSubgroup.Gamma M := Subgroup.Normal.conj_mem δ hδ γ
     have := hinv _ hconj (γ • τ)
     rw [← this, ← mul_smul, ← mul_smul]
     congr 1

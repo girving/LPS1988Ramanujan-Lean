@@ -168,4 +168,3 @@ theorem solution
       Scheme.Modules.zeroSchemeIdeal s * Scheme.Modules.zeroSchemeIdeal s' :=
   Ws31C4.main hL hM s s'
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_tensorHom.solution

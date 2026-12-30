@@ -175,7 +175,7 @@ theorem level_facts (n : ℕ) (hn : 0 < n) :
     have hsplitK : ((Polynomial.X ^ Nat.card k' - Polynomial.X : Polynomial K).map
         (algebraMap K F)).Splits := (IsAlgClosed.splits _).map _
     rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X] at hsplitK
-    exact hsplitK.of_dvd (FiniteField.X_pow_card_sub_X_ne_zero F hq1') hdvd'
+    exact hsplitK.of_dvd (Polynomial.X_pow_sub_X_ne_zero hq1') hdvd'
   obtain ⟨ψ₀⟩ := Polynomial.lift_of_splits S hsplit
   let e : F' ≃ₐ[F₀] Algebra.adjoin F₀ (S : Set F') :=
     (Subalgebra.topEquiv (R := F₀) (A := F')).symm.trans (Subalgebra.equivOfEq _ _ hadjS.symm)

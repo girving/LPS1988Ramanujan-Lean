@@ -333,4 +333,3 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.finite_sections_of_locallyTrivial' M htriv U
 
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial.solution

@@ -8,6 +8,8 @@ proved suppliers in AnalyticJOrbitSeparation.
 -/
 module
 
+import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.AnalyticJOrbitSeparation
 
 /-! # Modular forms separate Gamma-zero orbits

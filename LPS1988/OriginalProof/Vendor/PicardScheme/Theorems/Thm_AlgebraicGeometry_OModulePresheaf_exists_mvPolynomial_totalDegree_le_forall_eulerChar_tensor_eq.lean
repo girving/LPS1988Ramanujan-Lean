@@ -5,9 +5,7 @@ Pinned source: Theorems/Thm_AlgebraicGeometry_OModulePresheaf_exists_mvPolynomia
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_SheafOfModules_Monoidal
-public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
@@ -41,4 +39,3 @@ theorem AlgebraicGeometry.OModulePresheaf.exists_mvPolynomial_totalDegree_le_for
           ((OModulePresheaf.ofModules π (M ⊗ N)).eulerChar K : ℚ) =
             MvPolynomial.eval (fun i => (a i : ℚ) - (b i : ℚ)) P := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_mvPolynomial_totalDegree_le_forall_eulerChar_tensor_eq.solution
 
-#print axioms AlgebraicGeometry.OModulePresheaf.exists_mvPolynomial_totalDegree_le_forall_eulerChar_tensor_eq

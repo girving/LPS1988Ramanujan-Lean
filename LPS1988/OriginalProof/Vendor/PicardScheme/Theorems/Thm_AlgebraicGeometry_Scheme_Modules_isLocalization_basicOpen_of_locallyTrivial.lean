@@ -35,4 +35,3 @@ theorem AlgebraicGeometry.Scheme.Modules.isLocalization_basicOpen_of_locallyTriv
             ∃ n : ℕ, (f ^ n : Γ(X, U.1)) • y = 0)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.solution
 
 
-#print axioms AlgebraicGeometry.Scheme.Modules.isLocalization_basicOpen_of_locallyTrivial

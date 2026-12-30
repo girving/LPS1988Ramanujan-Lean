@@ -430,7 +430,7 @@ theorem mem_range_algebraMap_of_pow_card_eq {y : K} (hy : y ^ Nat.card k = y) :
       Nat.card_eq_fintype_card]
   have hsub : Z.val ⊆ (Polynomial.X ^ Nat.card k - Polynomial.X : Polynomial K).roots := by
     intro z hz
-    rw [Polynomial.mem_roots (FiniteField.X_pow_card_sub_X_ne_zero _ hq)]
+    rw [Polynomial.mem_roots (Polynomial.X_pow_sub_X_ne_zero hq)]
     simp only [Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
       sub_eq_zero]
     rcases Finset.mem_insert.mp (Finset.mem_val.mp hz) with rfl | hz''
@@ -438,7 +438,7 @@ theorem mem_range_algebraMap_of_pow_card_eq {y : K} (hy : y ^ Nat.card k = y) :
     · obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hz''
       rw [← map_pow, Nat.card_eq_fintype_card, FiniteField.pow_card]
   have hle := Polynomial.card_le_degree_of_subset_roots hsub
-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq _ hq, hcardZ] at hle
+  rw [Polynomial.natDegree_X_pow_sub_X hq, hcardZ] at hle
   omega
 
 variable [Algebra k F] [IsScalarTower k K F] [IsScalarTower k F₀ F]
@@ -606,7 +606,7 @@ theorem exists_ord_pos_of_fixed (k : Type*) [Field k] [Finite k] [Algebra k F₀
     rw [h1, h2, hres _ (hall f)]
 
   set P : Polynomial W.ResidueField := Polynomial.X ^ Q - Polynomial.X with hP
-  have hP0 : P ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero _ hQ
+  have hP0 : P ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hQ
   let g : F₀ → {y // y ∈ P.roots.toFinset} := fun f => ⟨ρ f, by
     rw [Multiset.mem_toFinset, Polynomial.mem_roots hP0]
     simp only [hP, Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow,

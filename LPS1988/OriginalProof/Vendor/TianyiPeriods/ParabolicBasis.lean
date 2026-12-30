@@ -43,14 +43,14 @@ open ModularCurve.Period
 
 variable (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
 
-abbrev A : Type := Additive (Abelianization ↥Γ)
+abbrev A : Type := Additive (Group.Abelianization ↥Γ)
 
 scoped instance : AddGroup.FG (A Γ) := by
-  haveI : Group.FG (Abelianization ↥Γ) :=
-    Group.fg_of_surjective (f := Abelianization.of) (QuotientGroup.mk_surjective)
+  haveI : Group.FG (Group.Abelianization ↥Γ) :=
+    Group.fg_of_surjective (f := Group.Abelianization.of) (QuotientGroup.mk_surjective)
   infer_instance
 
-def cls (γ : ↥Γ) : A Γ := Additive.ofMul (Abelianization.of γ)
+def cls (γ : ↥Γ) : A Γ := Additive.ofMul (Group.Abelianization.of γ)
 
 theorem cls_mul (γ δ : ↥Γ) : cls Γ (γ * δ) = cls Γ γ + cls Γ δ := by
   simp [cls, ofMul_mul]
@@ -84,7 +84,7 @@ theorem π_surjective : Function.Surjective (π Γ) := by
   intro q
   induction q using QuotientAddGroup.induction_on with
   | H a =>
-    obtain ⟨x, rfl⟩ : ∃ x : Abelianization ↥Γ, Additive.ofMul x = a := ⟨Additive.toMul a, rfl⟩
+    obtain ⟨x, rfl⟩ : ∃ x : Group.Abelianization ↥Γ, Additive.ofMul x = a := ⟨Additive.toMul a, rfl⟩
     obtain ⟨γ, rfl⟩ := QuotientGroup.mk_surjective x
     exact ⟨γ, rfl⟩
 
@@ -93,10 +93,10 @@ section Factor
 variable {Γ} {R : Type*} [AddCommGroup R]
 
 def liftA (φ : Additive ↥Γ →+ R) : A Γ →+ R :=
-  MonoidHom.toAdditiveLeft (Abelianization.lift (AddMonoidHom.toMultiplicativeRight φ))
+  MonoidHom.toAdditiveLeft (Group.Abelianization.lift (AddMonoidHom.toMultiplicativeRight φ))
 
 theorem liftA_cls (φ : Additive ↥Γ →+ R) (γ : ↥Γ) : liftA φ (cls Γ γ) = φ (Additive.ofMul γ) := by
-  simp [liftA, cls, Abelianization.lift_apply_of]
+  simp [liftA, cls, Group.Abelianization.lift_apply_of]
 
 theorem P_le_ker (φ : Additive ↥Γ →+ R) (hφ : IsParabolicHom Γ φ) : P Γ ≤ (liftA φ).ker := by
   rw [P, AddSubgroup.closure_le]
@@ -115,9 +115,7 @@ theorem liftQ_π (φ : Additive ↥Γ →+ R) (hφ : IsParabolicHom Γ φ) (γ :
 
 theorem apply_eq_zero_of_isOfFinAddOrder [IsAddTorsionFree R] {G : Type*} [AddCommGroup G]
     (f : G →+ R) (x : G) (hx : IsOfFinAddOrder x) : f x = 0 := by
-  obtain ⟨n, hn, hnx⟩ := hx.exists_nsmul_eq_zero
-  have h : n • f x = n • (0 : R) := by rw [← map_nsmul, hnx, map_zero, nsmul_zero]
-  exact nsmul_right_injective hn.ne' h
+  exact (f.isOfFinAddOrder hx).eq_zero'
 
 end Factor
 
@@ -228,9 +226,7 @@ theorem exists_coord_eq_single (j : Fin D.n) :
   obtain ⟨γ, hγ⟩ := π_surjective Γ (sect D (Finsupp.single j 1))
   refine ⟨γ, fun i => ?_⟩
   rw [hγ, coord_sect, Finsupp.single_apply]
-  by_cases h : i = j
-  · subst h; simp
-  · rw [if_neg (Ne.symm h), if_neg h]
+  try exact if_congr eq_comm rfl rfl
 
 theorem Θ_injective : Function.Injective (Θ D R) := by
   intro c c' h

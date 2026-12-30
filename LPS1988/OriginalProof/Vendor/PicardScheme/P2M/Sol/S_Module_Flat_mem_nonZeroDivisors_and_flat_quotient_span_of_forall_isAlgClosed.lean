@@ -22,6 +22,10 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.Tactic.TypeStar
+public import Std.Internal.Order.Automation
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -290,12 +294,11 @@ noncomputable def fiberEquivQuotient :
     letI pSp := pRp.map (algebraMap Rp Sp)
     p.Fiber B ≃ₐ[B] Sp ⧸ pSp :=
   (commRight A B p.ResidueField).symm.trans <| (tensorQuotientEquiv B _ B _).trans <|
-    { __ := Ideal.quotientEquiv _ _ (Localization.tensorLeftAlgEquiv p.primeCompl B) (by
-        rw [← Ideal.map_coe includeRight, Ideal.map_map]
+    AlgEquiv.ofCommutes (Ideal.quotientEquiv _ _ (Localization.tensorLeftAlgEquiv p.primeCompl B).toRingEquiv (by
+        erw [Ideal.map_map]
         congr
         ext
-        simp [Localization.tensorLeftAlgEquiv_apply_one_tmul p.primeCompl])
-      commutes' := by simp }
+        simp [Localization.tensorLeftAlgEquiv_apply_one_tmul p.primeCompl])) (by simp)
 
 theorem exists_smul_mem_of_one_tmul_eq_zero (b : B)
     (h : ((1 : p.ResidueField) ⊗ₜ[A] b : p.Fiber B) = 0) :

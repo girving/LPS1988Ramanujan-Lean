@@ -114,7 +114,7 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
     rcases lt_or_eq_of_le (((R j).valuation_le_one_iff x).mpr hxj) with hlt | heq
     · have h1 : (R j).valuation (x ^ m - x) < 1 := by
         apply Valuation.map_sub_lt
-        · rw [map_pow]; exact pow_lt_one₀ zero_le' hlt (by omega)
+        · rw [map_pow]; exact pow_lt_one₀ zero_le hlt (by omega)
         · exact hlt
       have : P = 1 + (x ^ m - x) := by rw [hP]; ring
       rw [this]
@@ -146,8 +146,8 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
     have hQv : (R j).valuation Q = 1 := by
       apply Valuation.map_one_add_of_lt
       apply Valuation.map_sub_lt
-      · rw [map_pow]; exact pow_lt_one₀ zero_le' hylt (by omega)
-      · rw [map_pow]; exact pow_lt_one₀ zero_le' hylt (by omega)
+      · rw [map_pow]; exact pow_lt_one₀ zero_le hylt (by omega)
+      · rw [map_pow]; exact pow_lt_one₀ zero_le hylt (by omega)
     have h1 : x ^ (n + 2) * x⁻¹ ^ (n + 2) = 1 := by
       rw [← mul_pow, mul_inv_cancel₀ hx0, one_pow]
     have h2 : x ^ (n + 2) * x⁻¹ ^ (n + 1) = x := by
@@ -164,9 +164,9 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
       rw [ht, mul_right_comm, h3]
     refine ⟨?_, ?_⟩
     · rw [ht, map_mul, map_inv₀, hQv, inv_one, mul_one, map_pow]
-      exact pow_lt_one₀ zero_le' hylt (by omega)
+      exact pow_lt_one₀ zero_le hylt (by omega)
     · rw [htx, map_mul, map_inv₀, hQv, inv_one, mul_one, map_pow]
-      exact pow_lt_one₀ zero_le' hylt (by omega)
+      exact pow_lt_one₀ zero_le hylt (by omega)
   refine ⟨P⁻¹, fun j => ?_, fun j => ?_, fun j hxj => ?_⟩
   · by_cases hxj : x ∈ R j
     · rw [← (R j).valuation_le_one_iff, map_inv₀, hA j hxj, inv_one]
@@ -334,5 +334,4 @@ theorem sourceTheorem
   exists_forall_mem_and_sub_mem_nonunits' R hR a ha
 
 alias _root_.ValuationSubring.exists_forall_mem_and_sub_mem_nonunits := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_forall_mem_and_sub_mem_nonunits
 

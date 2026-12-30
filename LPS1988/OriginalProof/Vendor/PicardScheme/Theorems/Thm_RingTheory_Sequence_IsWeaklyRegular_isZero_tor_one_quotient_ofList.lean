@@ -27,4 +27,3 @@ theorem RingTheory.Sequence.IsWeaklyRegular.isZero_tor_one_quotient_ofList
       (ModuleCat.of R M)) := by p2m_exact_reverting @_root_.P2MW.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList.solution
 
 
-#print axioms RingTheory.Sequence.IsWeaklyRegular.isZero_tor_one_quotient_ofList

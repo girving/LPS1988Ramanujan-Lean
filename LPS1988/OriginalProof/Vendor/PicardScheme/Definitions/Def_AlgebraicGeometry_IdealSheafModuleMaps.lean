@@ -8,6 +8,7 @@ Mathematical body initially retained verbatim; import paths and visibility adapt
 -/
 module
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Std.Internal.Order.Automation
 
 
 @[expose] public section

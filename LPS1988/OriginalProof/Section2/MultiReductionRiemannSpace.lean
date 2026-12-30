@@ -109,4 +109,3 @@ theorem AlgebraicCurve.RegularProlongation.span_residue_lSpace_le_residueSpan_in
 
 end LPS1988.OriginalProof.Section2
 
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.RegularProlongation.span_residue_lSpace_le_residueSpan_inf

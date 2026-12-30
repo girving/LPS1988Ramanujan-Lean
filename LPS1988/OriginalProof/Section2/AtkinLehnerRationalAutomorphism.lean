@@ -480,8 +480,7 @@ theorem σHom_inv_apply (x : xHTopFunctionFieldC ℚ M H (M * ℓ)) :
   exact (isImg_σHom hq hW x).symm hq (mem_S_of_mem (σHom hq hW x).2)
 
 def σAlgEquiv : xHTopFunctionFieldC ℚ M H (M * ℓ) ≃ₐ[ℚ] xHTopFunctionFieldC ℚ M H (M * ℓ) :=
-  AlgEquiv.ofRingEquiv (f :=
-    { σHom hq hW with
+  AlgEquiv.ofCommutes ({ σHom hq hW with
       invFun := σHom hq' hW'
       left_inv := σHom_inv_apply hq hW hq' hW'
       right_inv := σHom_inv_apply hq' hW' hq hW }) fun c => by
@@ -619,5 +618,3 @@ end Expand
 
 end A2K1A
 
-#print axioms A2K1A.σ₀
-#print axioms A2K1A.σ₀_spec

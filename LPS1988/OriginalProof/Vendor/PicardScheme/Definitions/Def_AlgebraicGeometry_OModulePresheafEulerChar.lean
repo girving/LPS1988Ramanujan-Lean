@@ -50,4 +50,3 @@ end AlgebraicGeometry.OModulePresheaf
 end
 
 
-#print axioms AlgebraicGeometry.OModulePresheaf.eulerChar_def

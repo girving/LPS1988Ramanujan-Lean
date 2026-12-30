@@ -131,5 +131,4 @@ theorem sourceTheorem
   exact hint2 ⟨V, fun x hx => hx.elim (fun ⟨c, hc⟩ => hc ▸ hL c) (fun hx => hx ▸ hfinv)⟩
 
 alias _root_.ValuationSubring.exists_mul_pow_inv_mem_of_finiteDimensional_adjoin := sourceTheorem
-#print axioms _root_.ValuationSubring.exists_mul_pow_inv_mem_of_finiteDimensional_adjoin
 

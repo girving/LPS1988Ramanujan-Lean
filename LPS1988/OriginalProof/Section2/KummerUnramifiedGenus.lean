@@ -100,4 +100,3 @@ theorem genusFF_sub_one_eq_of_isSplittingField_of_forall_dvd_ord_of_natCast_ne_z
 
 end LPS1988.OriginalProof.Section2.AlgebraicCurve
 
-#print axioms LPS1988.OriginalProof.Section2.AlgebraicCurve.genusFF_sub_one_eq_of_isSplittingField_of_forall_dvd_ord_of_natCast_ne_zero

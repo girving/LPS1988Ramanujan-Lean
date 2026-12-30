@@ -100,5 +100,4 @@ theorem sourceTheorem (h : ℝ) (hh : 0 < h) (A B : LaurentSeries ℂ) (F G : Up
   ModularCurve.Realized.hasSum_qParam_mul_laurent' h hh A B F G hA hB τ
 
 alias _root_.ModularCurve.hasSum_qParam_mul_laurent := sourceTheorem
-#print axioms _root_.ModularCurve.hasSum_qParam_mul_laurent
 

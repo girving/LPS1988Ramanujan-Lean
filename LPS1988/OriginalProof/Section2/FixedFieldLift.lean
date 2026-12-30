@@ -11,6 +11,7 @@ module
 
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Fixed simple subfields and lifted algebra automorphisms
@@ -91,7 +92,7 @@ section Lift
 variable {L : Type*} [Field L] [Algebra ℂ L]
 
 def liftE (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) : L ≃ₐ[E'] L :=
-  { φ.toRingEquiv with commutes' := fun e => hφ e e.2 }
+  AlgEquiv.ofCommutes φ.toRingEquiv fun e => hφ e e.2
 
 @[scoped simp]
 theorem liftE_apply (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) (x : L) :

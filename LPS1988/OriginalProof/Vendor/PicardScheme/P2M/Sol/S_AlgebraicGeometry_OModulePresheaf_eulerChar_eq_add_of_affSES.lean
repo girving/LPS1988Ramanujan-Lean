@@ -17,6 +17,8 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGe
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_LinearMap_sum_neg_one_pow_mul_finrank_eq_zero_of_exact
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Theorems.Thm_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_and_eulerChar_eq_sum_range_of_card_le
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ReduceModChar
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -62,7 +64,7 @@ noncomputable def cxMap {F G : OModulePresheaf π} (φ : AffHom F G) (K : V.Orde
     cx F K ⟶ cx G K :=
   CochainComplex.ofHom (fun i => ModuleCat.ofHom (φ.cochainMap K i)) (fun i => ModuleCat.hom_ext (by
     simp only [ModuleCat.hom_comp, cx_d_hom]
-    exact (φ.cochainMap_comp_d K i).symm))
+    first | exact φ.cochainMap_comp_d K i | exact (φ.cochainMap_comp_d K i).symm))
 
 theorem cxMap_f_hom {F G : OModulePresheaf π} (φ : AffHom F G) (K : V.OrderedAffineCover) (i : ℕ) :
     ((cxMap φ K).f i).hom = φ.cochainMap K i := rfl
@@ -220,4 +222,3 @@ theorem solution
   P2mEulerAdd.main S K h₁ h₂ h₃
 
 
-#print axioms P2MW.S_AlgebraicGeometry_OModulePresheaf_eulerChar_eq_add_of_affSES.solution

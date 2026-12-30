@@ -5,7 +5,6 @@ Pinned source: Theorems/Thm_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_
 TianyiPeng/fermats-last-theorem@9e5f05a13048588eeef806e16f4cb2161801bc8a.
 -/
 module
-public import Mathlib
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Sol.S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
 
@@ -31,4 +30,3 @@ theorem IntermediateField.mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndepend
       (IntermediateField.adjoin k (Set.range x ∪ {∑ i, algebraMap K _ (g i) * x i})) θ) :
     θ ∈ IntermediateField.adjoin k (Set.range x ∪ {∑ i, algebraMap K _ (g i) * x i}) := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent.solution
 
-#print axioms IntermediateField.mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent

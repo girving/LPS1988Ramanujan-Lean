@@ -8,6 +8,7 @@ Exact supplier sources retained in verification/resume-work/torsion/reduction-up
 -/
 module
 
+public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import LPS1988.OriginalProof.Section2.ModularFormIntegralOverJ
 public import LPS1988.OriginalProof.Section2.IntegralJFunction
 public import Mathlib.Analysis.Complex.RemovableSingularity
@@ -300,7 +301,7 @@ theorem exists_qParam_pow_le_slash [Γ.FiniteIndex] (h : ModularForm (Γ : Subgr
     have h1 : (⇑h ∣[k] A) = 0 := by
       rw [← coe_translateSL Γ h A, h0]; rfl
     rw [SlashAction.slash_eq_zero_iff] at h1
-    exact (ModularForm.coe_eq_zero_iff h).mp h1
+    exact FunLike.coe_zero_iff.mp h1
   exact exists_qParam_pow_le (wd_pos Γ) (wd_mem_strictPeriods Γ)
     (translateSL Γ h A) hne
 
@@ -393,7 +394,7 @@ def Δ₁ : ModularForm 𝒮ℒ 12 := restrict le_rfl CuspForm.discriminant
 @[scoped simp] theorem coe_Δ₁ : ((Δ₁ : ModularForm _ 12) : ℍ → ℂ) = ModularForm.discriminant := rfl
 
 theorem coe_ne_zero {k : ℤ} (h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) (hh : h ≠ 0) :
-    (h : ℍ → ℂ) ≠ 0 := fun e => hh ((ModularForm.coe_eq_zero_iff h).mp e)
+    (h : ℍ → ℂ) ≠ 0 := fun e => hh (FunLike.coe_zero_iff.mp e)
 
 theorem eventually_ne_zero_coe {k : ℤ} (h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)
     (hh : h ≠ 0) (c : ℂ) (hc : 0 < c.im) : ∀ᶠ z in 𝓝[≠] c, h (ofComplex z) ≠ 0 :=
@@ -501,8 +502,8 @@ theorem T_mem_SL : ModularGroup.T ∈ (⊤ : Subgroup SL(2, ℤ)) := Subgroup.me
 theorem Δ₀_ne_zero : Δ₀ (⊤ : Subgroup SL(2, ℤ)) ≠ 0 := by
   intro e
   have := congrArg (fun f : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) 12 =>
-    (f : ℍ → ℂ) I) e
-  exact ModularForm.discriminant_ne_zero I (by simpa using this)
+    (f : ℍ → ℂ) UpperHalfPlane.I) e
+  exact ModularForm.discriminant_ne_zero UpperHalfPlane.I (by simpa using this)
 
 theorem qL_discriminant_ne_zero : qL ModularForm.discriminant ≠ 0 := by
   rw [← coe_Δ₀ (⊤ : Subgroup SL(2, ℤ))]

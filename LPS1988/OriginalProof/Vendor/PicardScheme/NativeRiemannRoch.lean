@@ -11,6 +11,7 @@ public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_Algebrai
 public import LPS1988.OriginalProof.Section2.AlgebraicallyClosedNativeRiemannRoch
 public import LPS1988.OriginalProof.Section2.CurveSeparatingParameter
 public import Mathlib.RingTheory.EssentialFiniteness
+public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
 @[expose] public section
 p2m_native_aliases
 noncomputable section

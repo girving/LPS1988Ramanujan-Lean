@@ -4,6 +4,7 @@ Complete proofs adapted from TianyiPeng/fermats-last-theorem at
 Git blob identities retained in verification/resume-work/torsion/reduction-upstream.
 -/
 module
+import Mathlib.Data.Finsupp.Defs
 public import LPS1988.OriginalProof.Section2.RegularProlongation
 public import LPS1988.OriginalProof.Section2.ValuationSubringSimultaneousApproximation
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
@@ -134,6 +135,7 @@ theorem aeval_eq_linearCombination {K B : Type*} [CommRing K] [Ring B] [Algebra 
   simp only [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.sum_def,
     Polynomial.support_ofFinsupp, Polynomial.coeff_ofFinsupp, Finsupp.linearCombination_apply,
     Finsupp.sum, Algebra.smul_def]
+  rfl
 
 theorem linearIndependent_pow_iff_transcendental {K B : Type*} [Field K] [Ring B] [Algebra K B]
     (x : B) : LinearIndependent K (fun j : ℕ => x ^ j) ↔ Transcendental K x := by
@@ -143,7 +145,7 @@ theorem linearIndependent_pow_iff_transcendental {K B : Type*} [Field K] [Ring B
     have := h p.toFinsupp.coeff (by rw [← aeval_eq_linearCombination]; exact hp)
     exact Polynomial.toFinsupp_eq_zero.mp (AddMonoidAlgebra.coeff_eq_zero.mp this)
   · intro h l hl
-    have := h ⟨.ofCoeff l⟩ (by rw [aeval_eq_linearCombination]; exact hl)
+    have := h (Polynomial.ofFinsupp (AddMonoidAlgebra.ofCoeff l)) (by rw [aeval_eq_linearCombination]; exact hl)
     exact AddMonoidAlgebra.ofCoeff_eq_zero.mp (Polynomial.ofFinsupp_eq_zero.mp this)
 
 end single

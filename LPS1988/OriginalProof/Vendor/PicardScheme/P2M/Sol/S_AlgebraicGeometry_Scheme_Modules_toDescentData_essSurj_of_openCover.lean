@@ -209,6 +209,7 @@ theorem commZ₀_formal {X₀ X₁ X₂ S : Scheme.{u}} (p₁ : X₀ ⟶ X₁) (
 theorem gluedIso_hom (k : ι) : (gluedIso U D k).hom =
     (restrictFunctorIsoPullback (incl U k)).inv.app (glued U D) ≫ restrictGluedHom U D k := rfl
 
+set_option maxHeartbeats 8000000 in
 theorem commZ₀ (i j : ι) :
     (MOD.map (p₁ U i j).op.toLoc).toFunctor.map (gluedIso U D i).hom ≫
         D.hom (U i ⊓ U j).ι (p₁ U i j) (p₂ U i j) (Y.homOfLE_ι inf_le_left) (Y.homOfLE_ι inf_le_right) =
@@ -227,6 +228,7 @@ theorem commZ₀ (i j : ι) :
     (Y.homOfLE_ι inf_le_right) (glued U D) (Dobj U D i) (Dobj U D j) (restrictGluedHom U D i) (restrictGluedHom U D j)
     (ρ U D i j).hom φ₀ hφ₀ (comm_sections U D i j)
 
+set_option maxHeartbeats 8000000 in
 theorem gluedIso_comm ⦃Z : Scheme.{u}⦄ (q : Z ⟶ Y) ⦃i j : ι⦄ (f₁ : Z ⟶ (U i : Scheme.{u})) (f₂ : Z ⟶ (U j : Scheme.{u}))
     (h₁ : f₁ ≫ incl U i = q) (h₂ : f₂ ≫ incl U j = q) :
     (MOD.map f₁.op.toLoc).toFunctor.map (gluedIso U D i).hom ≫ D.hom q f₁ f₂ h₁ h₂ =
@@ -280,4 +282,3 @@ theorem solution
     (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).toDescentData g).EssSurj :=
   ObjGlue.toDescentData_essSurj_of_openCover' g hg
 
-#print axioms P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover.solution

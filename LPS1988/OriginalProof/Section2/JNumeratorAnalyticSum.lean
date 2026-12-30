@@ -252,5 +252,4 @@ theorem sourceTheorem (τ : UpperHalfPlane) : HasSum (fun m : ℕ => ((PowerSeri
 end
 
 alias _root_.ModularCurve.hasSum_jNum_qParam := sourceTheorem
-#print axioms _root_.ModularCurve.hasSum_jNum_qParam
 

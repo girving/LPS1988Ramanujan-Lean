@@ -12,6 +12,8 @@ public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 public import LPS1988.OriginalProof.Vendor.PicardScheme.Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import LPS1988.OriginalProof.Vendor.PicardScheme.P2M.Util
+public import Mathlib.Tactic.Lemma
+public import Std.Internal.Order.Automation
 
 @[expose] public section
 set_option maxHeartbeats 1200000
@@ -223,4 +225,3 @@ theorem solution
     ((Category.assoc (F.map φ.hom) (F.map (smulIso sP M'.L).hom) α'.hom).trans
       ((congrArg (fun h => F.map φ.hom ≫ h) hk).trans hc))
 
-#print axioms P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq.solution

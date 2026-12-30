@@ -96,4 +96,3 @@ theorem gammaZero_exists_pure_tate_annihilator_of_geometric_kernel_counts
 
 end ModularCurve.ResidualCurve
 
-#print axioms ModularCurve.ResidualCurve.gammaZero_exists_pure_tate_annihilator_of_geometric_kernel_counts

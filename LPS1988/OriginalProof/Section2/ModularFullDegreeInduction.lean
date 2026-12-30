@@ -1001,8 +1001,6 @@ theorem sourceTheorem {K : Type*} [Field K] (M : ℕ) [NeZero M] (ζ : Kˣ) (hζ
             {x : LaurentSeries K | ∃ (d' : ℕ) (_ : NeZero d'), d' ∣ d ∧ x = jqNModC K d'} :=
   ModularCurve.package_of_socket M ζ hζ hbase
 
-#print axioms sourceTheorem
 
 alias _root_.ModularCurve.package_of_socket := sourceTheorem
-#print axioms _root_.ModularCurve.package_of_socket
 
